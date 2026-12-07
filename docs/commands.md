@@ -98,6 +98,9 @@ Observacoes de validacao:
 | `readmode hid`                           | Saida em modo teclado                                                       | `#READ_MODE:HID`                             |
 | `readmode normal`                        | Saida normal (USB CDC)                                                      | `#READ_MODE:USB`                             |
 | `#buzzer:on` / `#buzzer:off`             | Liga/desliga buzzer                                                         | `#BUZZER:on/off`                             |
+| `#buzzer_pwm:on` / `#buzzer_pwm:off`     | Buzzer passivo (PWM/tom) ou ativo (nivel DC)                                | `#BUZZER_PWM:on/off`                         |
+| `#set_buzzer_freq:[100-10000]`           | Frequencia do tom (Hz) quando `buzzer_pwm` ligado                           | `#BUZZER_FREQ:[hz]`                          |
+| `#get_buzzer_freq`                       | Le a frequencia do buzzer                                                   | `#BUZZER_FREQ:[hz]`                          |
 | `#decode_gtin:on` / `#decode_gtin:off`   | Liga/desliga conversao EPC para GTIN                                        | `#DECODE_GTIN:on/off`                        |
 | `#keyboard:on` / `#keyboard:off`         | Liga/desliga envio em teclado HID                                           | `#KEYBOARD:on/off`                           |
 | `#always_send:on` / `#always_send:off`   | Forca envio continuo de tags                                                | `#ALWAYS_SEND:on/off`                        |

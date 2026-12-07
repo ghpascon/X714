@@ -55,6 +55,10 @@ int gpi_stop_delay = 0;
 bool hotspot_on = true;
 String hotspot_name = "";
 bool buzzer_on = false;
+bool buzzer_pwm = false; // false = buzzer ativo (nivel DC), true = buzzer passivo (PWM/tom)
+int buzzer_freq = 2700;  // frequencia do tom (Hz) usada quando buzzer_pwm = true
+const int min_buzzer_freq = 100;
+const int max_buzzer_freq = 10000;
 int indicator_time = 1000;
 bool decode_gtin = true;
 bool fs_loaded = true;

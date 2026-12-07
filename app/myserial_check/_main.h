@@ -339,6 +339,21 @@ public:
             buzzer_on = cmd.endsWith("on");
             myserial.write("#BUZZER:" + String(buzzer_on ? "on" : "off"));
         }
+        else if (cmd.startsWith("#buzzer_pwm:"))
+        {
+            buzzer_pwm = cmd.endsWith("on");
+            myserial.write("#BUZZER_PWM:" + String(buzzer_pwm ? "on" : "off"));
+        }
+        else if (cmd.startsWith("#set_buzzer_freq:"))
+        {
+            String val = cmd.substring(17);
+            buzzer_freq = constrain(val.toInt(), min_buzzer_freq, max_buzzer_freq);
+            myserial.write("#BUZZER_FREQ:" + String(buzzer_freq));
+        }
+        else if (cmd == "#get_buzzer_freq")
+        {
+            myserial.write("#BUZZER_FREQ:" + String(buzzer_freq));
+        }
         else if (cmd.startsWith("#set_indicator_time:"))
         {
             String val = cmd.substring(20);

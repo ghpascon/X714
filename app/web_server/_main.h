@@ -278,6 +278,8 @@ public:
                       data["simple_send_format"] = simple_send_format;
                       data["keyboard"] = keyboard;
                       data["buzzer_on"] = buzzer_on;
+                      data["buzzer_pwm"] = buzzer_pwm;
+                      data["buzzer_freq"] = buzzer_freq;
                       data["decode_gtin"] = decode_gtin;
                       data["indicator_time"] = indicator_time;
                       send_json_response(200, doc); });
@@ -338,6 +340,20 @@ public:
 
                       if (!body["buzzer_on"].isNull())
                           buzzer_on = body["buzzer_on"].as<bool>();
+
+                      if (!body["buzzer_pwm"].isNull())
+                          buzzer_pwm = body["buzzer_pwm"].as<bool>();
+
+                      if (!body["buzzer_freq"].isNull())
+                      {
+                          const int next_buzzer_freq = body["buzzer_freq"].as<int>();
+                          if (next_buzzer_freq < min_buzzer_freq || next_buzzer_freq > max_buzzer_freq)
+                          {
+                              send_status_error(400, "invalid buzzer_freq");
+                              return;
+                          }
+                          buzzer_freq = next_buzzer_freq;
+                      }
 
                       if (!body["decode_gtin"].isNull())
                           decode_gtin = body["decode_gtin"].as<bool>();

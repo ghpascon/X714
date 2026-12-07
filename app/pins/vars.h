@@ -13,6 +13,8 @@ bool gpo[gpo_qtd] = {false, false, false};
 
 extern MySerial myserial;
 extern bool buzzer_on;
+extern bool buzzer_pwm;
+extern int buzzer_freq;
 
 extern bool setup_done;
 extern String wifi_ssid;

@@ -256,6 +256,19 @@ private:
 			handled = true;
 			return true;
 		}
+		else if (parameter.startsWith("buzzer_pwm:"))
+		{
+			buzzer_pwm = parameter.endsWith("on");
+			handled = true;
+			return true;
+		}
+		else if (parameter.startsWith("buzzer_freq:"))
+		{
+			parameter.replace("buzzer_freq:", "");
+			buzzer_freq = constrain(parameter.toInt(), min_buzzer_freq, max_buzzer_freq);
+			handled = true;
+			return true;
+		}
 		else if (parameter.startsWith("indicator_time:"))
 		{
 			parameter.replace("indicator_time:", "");
@@ -428,6 +441,8 @@ public:
 		new_config += "hotspot_name:" + hotspot_name + "\n";
 		new_config += "keyboard:" + String(keyboard ? "on" : "off") + "\n";
 		new_config += "buzzer_on:" + String(buzzer_on ? "on" : "off") + "\n";
+		new_config += "buzzer_pwm:" + String(buzzer_pwm ? "on" : "off") + "\n";
+		new_config += "buzzer_freq:" + String(buzzer_freq) + "\n";
 		new_config += "indicator_time:" + String(indicator_time) + "\n";
 		new_config += "decode_gtin:" + String(decode_gtin ? "on" : "off") + "\n";
 		new_config += "dhcp_on:" + String(dhcp_on ? "on" : "off") + "\n";

@@ -30,6 +30,36 @@ public:
 		buzzer_need_on = true;
 	}
 
+	// Aciona o pino do buzzer: ativo = nivel DC; passivo (buzzer_pwm) = tom na frequencia buzzer_freq
+	void buzzer_write(bool on)
+	{
+		if (buzzer_pwm)
+		{
+			if (on)
+			{
+				tone(buzzer_pin, buzzer_freq);
+				prev_buzzer_freq = buzzer_freq;
+			}
+			else
+			{
+				noTone(buzzer_pin);
+				pinMode(buzzer_pin, OUTPUT);
+				digitalWrite(buzzer_pin, LOW);
+			}
+		}
+		else
+		{
+			if (prev_buzzer_pwm)
+			{
+				// Saindo do modo PWM: libera o pino antes de voltar ao nivel DC
+				noTone(buzzer_pin);
+				pinMode(buzzer_pin, OUTPUT);
+			}
+			digitalWrite(buzzer_pin, on ? HIGH : LOW);
+		}
+		prev_buzzer_pwm = buzzer_pwm;
+	}
+
 	void set_buzzer()
 	{
 		const unsigned long now = millis();
@@ -45,10 +75,12 @@ public:
 		// prev_buzzer_state and prev_indicator_output are now members
 
 		bool buzzer_should_be_on = (now - buzzer_time < (unsigned long)buzzer_time_on) && buzzer_on;
-		if (buzzer_should_be_on != prev_buzzer_state)
+		// Reaplica se o modo (ativo/PWM) ou a frequencia mudou com o buzzer ligado
+		const bool buzzer_cfg_changed = prev_buzzer_state && (buzzer_pwm != prev_buzzer_pwm || (buzzer_pwm && buzzer_freq != prev_buzzer_freq));
+		if (buzzer_should_be_on != prev_buzzer_state || buzzer_cfg_changed)
 		{
 			prev_buzzer_state = buzzer_should_be_on;
-			digitalWrite(buzzer_pin, buzzer_should_be_on ? HIGH : LOW);
+			buzzer_write(buzzer_should_be_on);
 		}
 
 		bool indicator_should_be_output = (now - buzzer_time < indicator_time) && buzzer_on;
@@ -66,12 +98,12 @@ public:
 	{
 		if (on)
 		{
-			digitalWrite(buzzer_pin, HIGH);
+			buzzer_write(true);
 			pinMode(indicator_pin, OUTPUT);
 		}
 		else
 		{
-			digitalWrite(buzzer_pin, LOW);
+			buzzer_write(false);
 			pinMode(indicator_pin, INPUT_PULLUP);
 		}
 	}
@@ -106,7 +138,7 @@ public:
 		}
 
 		// Activate buzzer and indicator
-		digitalWrite(buzzer_pin, HIGH);
+		buzzer_write(true);
 		pinMode(indicator_pin, OUTPUT);
 
 		// Activate antenna LEDs
@@ -128,7 +160,7 @@ public:
 		// Deactivate buzzer and indicator
 		buzzer_on = false;
 		prev_buzzer_state = false;
-		digitalWrite(buzzer_pin, LOW);
+		buzzer_write(false);
 		prev_indicator_output = false;
 		pinMode(indicator_pin, INPUT_PULLUP);
 
@@ -145,6 +177,8 @@ private:
 	bool prev_gpo_output[gpo_qtd] = {};
 	bool prev_led_state[ant_qtd] = {};
 	bool prev_buzzer_state = false;
+	bool prev_buzzer_pwm = false;
+	int prev_buzzer_freq = 0;
 	bool prev_indicator_output = false;
 	unsigned long last_ant_led_update[ant_qtd] = {};
 	const int ant_led_time = 200;

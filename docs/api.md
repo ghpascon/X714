@@ -123,6 +123,8 @@ Retorna:
 - `simple_send_format` (formato `inicio;fim`, com fim exclusivo; exemplo `3;14`)
 - `keyboard`
 - `buzzer_on`
+- `buzzer_pwm` (`false` = buzzer ativo, `true` = passivo via PWM)
+- `buzzer_freq` (Hz, 100-10000; usado com `buzzer_pwm`)
 - `decode_gtin`
 - `indicator_time`
 

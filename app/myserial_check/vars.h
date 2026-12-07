@@ -29,6 +29,10 @@ extern bool hotspot_on;
 extern MySerial myserial;
 extern bool keyboard;
 extern bool buzzer_on;
+extern bool buzzer_pwm;
+extern int buzzer_freq;
+extern const int min_buzzer_freq;
+extern const int max_buzzer_freq;
 extern int indicator_time;
 extern bool decode_gtin;
 
