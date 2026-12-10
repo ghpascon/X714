@@ -20,7 +20,7 @@ public:
             }
             rf_mode = (uint16_t)value.toInt();
             myserial.write("#RF_MODE:" + String(rf_mode));
-            reader_module.setup_reader(); // reaplica o perfil no leitor
+            reader_module.request_setup();
         }
         else if (cmd == "#get_rf_mode")
         {
@@ -116,7 +116,7 @@ public:
             }
             write_retry = (byte)value.toInt();
             myserial.write("#WRITE_RETRY:" + String(write_retry));
-            reader_module.setup_reader();
+            reader_module.request_setup();
         }
         else if (cmd.startsWith("#write_power:"))
         {
@@ -131,7 +131,7 @@ public:
                 return true;
             }
             myserial.write("#WRITE_POWER:" + write_power_text());
-            reader_module.setup_reader();
+            reader_module.request_setup();
         }
         else if (cmd.startsWith("#ant_check:"))
         {
@@ -143,7 +143,7 @@ public:
             }
             ant_check = value;
             myserial.write("#ANT_CHECK:" + String(ant_check ? "on" : "off"));
-            reader_module.setup_reader();
+            reader_module.request_setup();
         }
         else if (cmd.startsWith("#read_interval:"))
         {

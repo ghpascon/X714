@@ -218,6 +218,7 @@ public:
         cmd.trim();
         if (cmd.length() == 0)
             return;
+        last_command_ms = millis();
         // ================= Comandos Gerais =================
         if (cmd == "#ping" || cmd == "ping")
         {

@@ -23,6 +23,9 @@ public:
 
 	void functions()
 	{
+		if (setup_pending && millis() - last_command_ms >= SETUP_IDLE_MS)
+			setup_reader(); // zera setup_pending
+
 		check_update_antena();
 		check_serial();
 		reader_verify();
@@ -63,8 +66,16 @@ public:
 			read_on_functions();
 	}
 
+	// Agenda o setup: roda quando ficar 1 s sem receber comandos (ou ao chegar #setup_reader)
+	void request_setup()
+	{
+		setup_pending = true;
+		last_command_ms = millis();
+	}
+
 	void setup_reader()
 	{
+		setup_pending = false;
 		setup_done = false;
 		step = 0x00;
 		setup_fail_count = 0;

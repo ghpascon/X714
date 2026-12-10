@@ -68,6 +68,10 @@ bool request_clear_serial_buffers = false;
 bool had_valid_frame = false; // set once setup completes at 115200; prevents unnecessary baud change
 byte reconnect_count = 0;     // counts reconnect attempts when had_valid_frame; reset on successful setup
 unsigned long setup_transition_until_ms = 0;
+// Setup adiado: comandos de configuracao so reaplicam o setup apos 1 s sem receber comandos
+bool setup_pending = false;
+unsigned long last_command_ms = 0;
+const unsigned long SETUP_IDLE_MS = 1000;
 byte setup_fail_count = 0;              // falhas consecutivas do passo atual do setup
 unsigned long setup_retry_after_ms = 0; // impede reenvio imediato de um passo que falhou
 
