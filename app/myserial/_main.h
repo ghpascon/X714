@@ -61,9 +61,24 @@ public:
         }
     }
 
+    // ----- Historico das ultimas respostas (#...) para a interface web -----
+    // Guarda as ultimas EVENT_CAPACITY linhas de resposta; o fluxo de tags (#T+) fica de fora.
+    static const uint32_t EVENT_CAPACITY = 16;
+
+    uint32_t event_seq() const { return events_seq; }
+
+    // Linha de numero n (1..event_seq). Vazio se ja foi sobrescrita ou nao existe.
+    String event_at(uint32_t n) const
+    {
+        if (n == 0 || n > events_seq || events_seq - n >= EVENT_CAPACITY)
+            return "";
+        return events[(n - 1) % EVENT_CAPACITY];
+    }
+
     void write(const String &data, bool all = false)
     {
         Serial.println(data);
+        record_event(data);
 
         if (!all && simple_send)
             return;
@@ -132,6 +147,17 @@ public:
     }
 
 private:
+    String events[EVENT_CAPACITY];
+    uint32_t events_seq = 0;
+
+    void record_event(const String &data)
+    {
+        if (data.length() == 0 || data.charAt(0) != '#' || data.startsWith("#T+"))
+            return;
+        events[events_seq % EVENT_CAPACITY] = data.length() > 220 ? data.substring(0, 220) : data;
+        events_seq++;
+    }
+
     static constexpr unsigned long USB_HEALTH_INTERVAL_MS = 1000;
     static constexpr uint8_t USB_MAX_RESET_ATTEMPTS = 3;
     static constexpr unsigned long USB_RESET_DELAY_MS = 80;

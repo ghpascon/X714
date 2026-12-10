@@ -1,0 +1,64 @@
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.5\english\Demo\c#\UHFReader288Demo_eng V6.6(Export csv)\obj\x64\Release\ResolveAssemblyReference.cache
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.5\english\Demo\c#\UHFReader288Demo_eng V6.6(Export csv)\obj\x64\Release\UHFReader288Demo.ConfigForm.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.5\english\Demo\c#\UHFReader288Demo_eng V6.6(Export csv)\obj\x64\Release\UHFReader288Demo.Form1.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.5\english\Demo\c#\UHFReader288Demo_eng V6.6(Export csv)\obj\x64\Release\UHFReader288Demo.LoginForm.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.5\english\Demo\c#\UHFReader288Demo_eng V6.6(Export csv)\obj\x64\Release\UHFReader288Demo.ChangeIPdlg.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.5\english\Demo\c#\UHFReader288Demo_eng V6.6(Export csv)\obj\x64\Release\UHFReader288Demo.fNhSetDlg.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.5\english\Demo\c#\UHFReader288Demo_eng V6.6(Export csv)\obj\x64\Release\UHFReader288Demo.fPhSetDlg.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.5\english\Demo\c#\UHFReader288Demo_eng V6.6(Export csv)\obj\x64\Release\UHFReader288Demo.fSetdlg.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.5\english\Demo\c#\UHFReader288Demo_eng V6.6(Export csv)\obj\x64\Release\UHFReader288Demo.locateForm.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.5\english\Demo\c#\UHFReader288Demo_eng V6.6(Export csv)\obj\x64\Release\UHFReader288Demo.ParamSetting.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.5\english\Demo\c#\UHFReader288Demo_eng V6.6(Export csv)\obj\x64\Release\UHFReader288Demo.Properties.Resources.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.5\english\Demo\c#\UHFReader288Demo_eng V6.6(Export csv)\obj\x64\Release\UHFReader288Demo.csproj.GenerateResource.Cache
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7\english\Demo\c#\UHFReader288Demo_eng V6.7\bin\x64\Release\UHFReader288Demo.exe
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7\english\Demo\c#\UHFReader288Demo_eng V6.7\bin\x64\Release\UHFReader288Demo.pdb
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7\english\Demo\c#\UHFReader288Demo_eng V6.7\bin\x64\Release\CustomControl.dll
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\ResolveAssemblyReference.cache
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.ConfigForm.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.Form1.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.LoginForm.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.ChangeIPdlg.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.fNhSetDlg.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.fPhSetDlg.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.fSetdlg.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.locateForm.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.ParamSetting.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.Properties.Resources.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.csproj.GenerateResource.Cache
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.exe
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.pdb
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7(20250523)\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.exe
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7(20250523)\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.pdb
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7(20250523)\english\Demo\c#\UHFReader288Demo_eng V6.7\bin\x64\Release\UHFReader288Demo.exe
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7(20250523)\english\Demo\c#\UHFReader288Demo_eng V6.7\bin\x64\Release\UHFReader288Demo.pdb
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7(20250523)\english\Demo\c#\UHFReader288Demo_eng V6.7\bin\x64\Release\CustomControl.dll
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7(20250523)\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\ResolveAssemblyReference.cache
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7(20250523)\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.ConfigForm.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7(20250523)\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.Form1.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7(20250523)\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.LoginForm.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7(20250523)\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.ChangeIPdlg.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7(20250523)\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.fNhSetDlg.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7(20250523)\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.fPhSetDlg.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7(20250523)\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.fSetdlg.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7(20250523)\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.locateForm.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7(20250523)\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.ParamSetting.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7(20250523)\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.Properties.Resources.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.7(20250523)\english\Demo\c#\UHFReader288Demo_eng V6.7\obj\x64\Release\UHFReader288Demo.csproj.GenerateResource.Cache
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.8\english\Demo\c#\UHFReader288Demo_eng V6.8\obj\x64\Release\UHFReader288Demo.exe
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.8\english\Demo\c#\UHFReader288Demo_eng V6.8\obj\x64\Release\UHFReader288Demo.pdb
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.8\english\Demo\c#\UHFReader288Demo_eng V6.8\obj\x64\Release\ResolveAssemblyReference.cache
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.8\english\Demo\c#\UHFReader288Demo_eng V6.8\obj\x64\Release\UHFReader288Demo.ConfigForm.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.8\english\Demo\c#\UHFReader288Demo_eng V6.8\obj\x64\Release\UHFReader288Demo.Form1.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.8\english\Demo\c#\UHFReader288Demo_eng V6.8\obj\x64\Release\UHFReader288Demo.Infor.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.8\english\Demo\c#\UHFReader288Demo_eng V6.8\obj\x64\Release\UHFReader288Demo.LoginForm.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.8\english\Demo\c#\UHFReader288Demo_eng V6.8\obj\x64\Release\UHFReader288Demo.ChangeIPdlg.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.8\english\Demo\c#\UHFReader288Demo_eng V6.8\obj\x64\Release\UHFReader288Demo.fNhSetDlg.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.8\english\Demo\c#\UHFReader288Demo_eng V6.8\obj\x64\Release\UHFReader288Demo.fPhSetDlg.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.8\english\Demo\c#\UHFReader288Demo_eng V6.8\obj\x64\Release\UHFReader288Demo.fSetdlg.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.8\english\Demo\c#\UHFReader288Demo_eng V6.8\obj\x64\Release\UHFReader288Demo.locateForm.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.8\english\Demo\c#\UHFReader288Demo_eng V6.8\obj\x64\Release\UHFReader288Demo.ParamSetting.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.8\english\Demo\c#\UHFReader288Demo_eng V6.8\obj\x64\Release\UHFReader288Demo.Properties.Resources.resources
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.8\english\Demo\c#\UHFReader288Demo_eng V6.8\obj\x64\Release\UHFReader288Demo.csproj.GenerateResource.Cache
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.8\english\Demo\c#\UHFReader288Demo_eng V6.8\bin\x64\Release\UHFReader288Demo.exe
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.8\english\Demo\c#\UHFReader288Demo_eng V6.8\bin\x64\Release\UHFReader288Demo.pdb
+C:\Users\zoudeyong\Desktop\768E\以UHFReader288命名的开发包V6.8\english\Demo\c#\UHFReader288Demo_eng V6.8\bin\x64\Release\CustomControl.dll

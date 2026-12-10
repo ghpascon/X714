@@ -1,10 +1,9 @@
-class reader_verifications : public setup_commands_reader
+class reader_verifications : public virtual setup_commands_reader
 {
 public:
 	void reader_verify()
 	{
 		check_read();
-		check_timeout();
 		check_reader_connection();
 		reset_no_read();
 	}
@@ -26,30 +25,6 @@ public:
 		else
 		{
 			clear_buffer();
-		}
-	}
-
-	void check_timeout(bool force = false)
-	{
-		const int answer_timeout = 200;
-		static unsigned long current_answer_timeout = 0;
-		if (setup_done && read_on && (millis() - current_answer_timeout > answer_timeout))
-			answer_rec = true;
-		if (answer_rec)
-			current_answer_timeout = millis();
-
-		if (force || (millis() - current_answer_timeout > answer_timeout && setup_done))
-		{
-			myserial.write("#TIMEOUT");
-			answer_rec = true;
-			setup_done = false;
-			step = 0;
-			expected_setup_ack_cmd = 0x00;
-			last_wait_cmd_sent_ms = 0;
-			setup_transition_until_ms = millis() + 120;
-			// Flush stale UART bytes so they don't corrupt the first frame
-			// of the new setup sequence.
-			request_clear_serial_buffers = true;
 		}
 	}
 
@@ -90,7 +65,8 @@ public:
 		const unsigned long BETWEEN_BYTE_TIMEOUT_MS = 100;
 		const int MAX_ATTEMPTS = 2;
 
-		byte start[] = {0x05, 0xff, 0x28, (byte)BAUD_PARAM};
+		ReaderFrame baud_frame(0x28);
+		baud_frame.u8((byte)BAUD_PARAM);
 
 		// Try a couple times to be more robust
 		for (int attempt = 0; attempt < MAX_ATTEMPTS; ++attempt)
@@ -105,11 +81,8 @@ public:
 			while (Serial2.available())
 				Serial2.read();
 
-			// Prepare CRC and send frame (don't toggle global answer_rec here)
-			crcValue = uiCrc16Cal(start, sizeof(start));
-			crc1 = crcValue & 0xFF;
-			crc2 = (crcValue >> 8) & 0xFF;
-			write_bytes(start, sizeof(start), crc1, crc2, false);
+			// Envia o comando sem armar espera de resposta (a resposta e lida aqui mesmo)
+			send_frame(baud_frame, false);
 			Serial2.flush();
 
 			// Wait and parse incoming frame (simple one-shot parser similar to check_serial())
@@ -143,13 +116,13 @@ public:
 					if (expected_size > 0 && rx_size == expected_size)
 					{
 						// validate CRC
-						uint16_t crc = uiCrc16Cal(rx_buffer, rx_size - 2);
+						uint16_t crc = reader_crc16(rx_buffer, rx_size - 2);
 						byte rcrc1 = crc & 0xFF;
 						byte rcrc2 = (crc >> 8) & 0xFF;
 						if (rx_buffer[rx_size - 2] == rcrc1 && rx_buffer[rx_size - 1] == rcrc2)
 						{
-							// Check it's the response for cmd 0x28 and status == 0x00
-							if (rx_size >= 5 && rx_buffer[2] == 0x28 && rx_buffer[1] == 0x00)
+							// Resposta do comando 0x28 (Len Adr reCmd Status ...) com Status = 0x00
+							if (rx_size >= 6 && rx_buffer[2] == 0x28 && rx_buffer[3] == 0x00)
 							{
 								got_valid_response = true;
 							}
@@ -193,7 +166,15 @@ public:
 				else
 				{
 					myserial.write("change_baudrate_nok");
-					ESP.restart(); // restart to try again on next boot
+					// Sem resposta a 57600: volta para 115200 e deixa o setup tentar de novo.
+					// (O ciclo 115200 -> 57600 se repete enquanto o leitor nao responder.)
+					Serial2.end();
+					delay(50);
+					Serial2.begin(BAUD_NEW, SERIAL_8N1, rx_reader_module, tx_reader_module);
+					delay(100);
+					while (Serial2.available())
+						Serial2.read();
+					return;
 				}
 			}
 		}
@@ -201,24 +182,35 @@ public:
 
 	void check_reader_connection()
 	{
-		const int timeout_reader_connection = 4000;
-		static unsigned long current_timeout_reader_connection = 0;
+		const unsigned long timeout_reader_connection = 4000;
+		// Ultimo instante em que o leitor foi visto vivo (setup concluido ou qualquer frame valido).
+		// Comeca no primeiro uso, para dar 4 s a 115200 antes de tentar trocar o baudrate.
+		static unsigned long last_alive_ms = 0;
+		const unsigned long now = millis();
+
+		if (last_alive_ms == 0)
+			last_alive_ms = now;
+
 		if (setup_done)
 		{
-			current_timeout_reader_connection = millis();
+			last_alive_ms = now;
 			reconnect_count = 0; // reset on healthy setup
+			return;
 		}
 
-		// Don't run reconnect logic while setup is actively transitioning or
-		// waiting for a step ACK. Let the setup watchdog/resend path handle it.
-		if (!setup_done && (setup_transition_until_ms > 0 || expected_setup_ack_cmd != 0x00))
+		// Leitor respondendo (mesmo com erro em algum passo do setup): link vivo, nao e problema de baudrate.
+		if (last_rx_valid_ms > last_alive_ms)
+			last_alive_ms = last_rx_valid_ms;
+
+		// Janela de transicao do setup: ainda nao ha o que avaliar.
+		if (setup_transition_until_ms > 0)
 			return;
 
-		if (millis() - current_timeout_reader_connection > timeout_reader_connection)
+		if (now - last_alive_ms > timeout_reader_connection)
 		{
 			try_change_baudrate();
-			check_timeout(true);
-			current_timeout_reader_connection = millis();
+			restart_setup_after_timeout();
+			last_alive_ms = millis();
 		}
 	}
 

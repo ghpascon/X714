@@ -1,7 +1,8 @@
 #include "vars.h"
 #include "serial_write_commands.h"
+#include "serial_reader_commands.h"
 
-class MySerialCheck : private serial_port_write
+class MySerialCheck : private serial_port_write, private serial_port_reader_commands
 {
 public:
     void loop()
@@ -301,17 +302,26 @@ public:
             const String sep = ",";
             int idx = ant_cmd.indexOf(sep);
             if (idx == -1)
+            {
+                myserial.write("#ERROR:Invalid command format (use #set_ant:n,on/off,power,rssi)");
                 return;
+            }
             int current_ant = ant_cmd.substring(0, idx).toInt();
             ant_cmd = ant_cmd.substring(idx + 1);
             idx = ant_cmd.indexOf(sep);
             if (idx == -1)
+            {
+                myserial.write("#ERROR:Invalid command format (use #set_ant:n,on/off,power,rssi)");
                 return;
+            }
             String current_active = ant_cmd.substring(0, idx);
             ant_cmd = ant_cmd.substring(idx + 1);
             idx = ant_cmd.indexOf(sep);
             if (idx == -1)
+            {
+                myserial.write("#ERROR:Invalid command format (use #set_ant:n,on/off,power,rssi)");
                 return;
+            }
             byte current_power = ant_cmd.substring(0, idx).toInt();
             ant_cmd = ant_cmd.substring(idx + 1);
             byte current_rssi = ant_cmd.toInt();
@@ -368,6 +378,7 @@ public:
         {
             String val = cmd.substring(16);
             gpi_stop_delay = val.toInt();
+            myserial.write("#GPI_STOP_DELAY:" + String(gpi_stop_delay));
         }
         else if (cmd.startsWith("#decode_gtin:"))
         {
@@ -498,6 +509,12 @@ public:
             myserial.write("#SETUP_STARTED");
         }
 
+        else if (cmd.startsWith("#hotspot_name:"))
+        {
+            hotspot_name = original_cmd.substring(original_cmd.indexOf(':') + 1);
+            hotspot_name.trim();
+            myserial.write("#HOTSPOT_NAME:" + hotspot_name); // vale apos reiniciar
+        }
         else if (cmd.startsWith("#hotspot"))
         {
             hotspot_on = cmd.endsWith("on");
@@ -512,7 +529,10 @@ public:
             const String sep = ",";
             int idx = gpo_cmd.indexOf(sep);
             if (idx == -1)
+            {
+                myserial.write("#ERROR:Invalid command format (use #gpo:n,on/off)");
                 return;
+            }
             int gpo_index = gpo_cmd.substring(0, idx).toInt();
             String state_str = gpo_cmd.substring(idx + 1);
             state_str.toLowerCase();
@@ -614,6 +634,10 @@ public:
             reader_module.measure_rl(cmd.substring(idx + 1, idx_sep).toInt(), cmd.substring(idx_sep + 1).toInt());
         }
         // ================= Fallback =================
+        else if (handle_reader_command(cmd))
+        {
+            // comando de configuracao/operacao do leitor tratado em serial_reader_commands.h
+        }
         else
         {
             myserial.write("#INVALID_CMD: " + cmd);

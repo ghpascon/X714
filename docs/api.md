@@ -45,6 +45,7 @@ Todas as rotas HTML e API exigem autenticacao HTTP Basic.
 - `GET /ant_config`
 - `GET /reader_config`
 - `GET /reader_modes`
+- `GET /tag_tools`
 - `GET /gpo_test`
 - `GET /eth_config`
 - `GET /webhook_config`
@@ -110,6 +111,38 @@ Retorna snapshot de tags em `data`:
 - `antenna`
 - `rssi`
 
+- `GET /api/v1/reader/rf-modes`
+
+Lista os RF modes validos em `data` (array), a descricao de cada um em `descriptions` (mesma ordem) e o padrao em `default`.
+
+- `GET /api/v1/reader/info`
+
+Informacoes do modulo leitor em `data`: `setup_done`, `valid`, `fw`, `type`, `protocols`, `freq_max`, `freq_min`, `power`, `scan_time`, `ant_mask`, `check_ant`, `temperature`. Os campos do modulo ficam validos depois de `#get_reader_info` (feito no setup).
+
+- `POST /api/v1/reader/command`
+
+Executa um comando do parser serial (mesma sintaxe, iniciando com `#`; ate 300 caracteres). A resposta nao vem no corpo: leia em `/events` usando `since`.
+
+```json
+{ "cmd": "#read_data:user;0;4;00000000;epc;E2801170200000000000AAAA" }
+```
+
+Resposta: `{ "status": "ok", "since": 41 }`. Comando sem `#` retorna `400`.
+
+- `GET /api/v1/reader/events?since=N`
+
+Retorna as respostas `#...` geradas pelo equipamento (exceto o fluxo de tags) com numero de sequencia maior que `N`:
+
+```json
+{
+  "status": "ok",
+  "seq": 45,
+  "events": ["#READ_DATA:OK:user;0;0011223344556677"]
+}
+```
+
+Guarde `seq` e use como `since` na proxima chamada. O buffer e circular; eventos antigos sao descartados. Usado pela pagina `/tag_tools`.
+
 ### Reader Modes
 
 - `GET /api/v1/reader/modes`
@@ -124,7 +157,8 @@ Retorna:
 - `keyboard`
 - `buzzer_on`
 - `buzzer_pwm` (`false` = buzzer ativo, `true` = passivo via PWM)
-- `buzzer_freq` (Hz, 100-10000; usado com `buzzer_pwm`)
+- `buzzer_freq` (Hz; usado com `buzzer_pwm`)
+- `buzzer_freq_min` / `buzzer_freq_max` (somente leitura: limites, 100 e 10000)
 - `decode_gtin`
 - `indicator_time`
 
@@ -152,15 +186,37 @@ Retorna:
 - `simple_send_format`
 - `session`
 - `gpi_stop_delay`
+- `read_interval` (ms, minimo 50)
+- `rf_mode` (padrao 5)
+- `read_tid` (bool; `false` le somente EPC)
+- `q_value` (0-15)
+- `inv_target` (`a` ou `b`)
+- `scan_time` (0-255, x100 ms)
+- `inv_mask` (`off`, `mem;hex` ou `mem;addr_bits;hex`; tamanho em bits calculado pelo hex; GET retorna sempre a forma completa)
+- `write_retry` (0-7)
+- `write_power` (0 = auto)
+- `ant_check` (bool)
 
 - `POST /api/v1/reader/config`
+
+Todos os campos sao opcionais; valores invalidos retornam `400`. O setup do modulo e reaplicado ao salvar.
 
 Exemplo:
 
 ```json
 {
   "session": 2,
-  "gpi_stop_delay": 1000
+  "gpi_stop_delay": 1000,
+  "read_interval": 100,
+  "rf_mode": 5,
+  "read_tid": false,
+  "q_value": 6,
+  "inv_target": "a",
+  "scan_time": 0,
+  "inv_mask": "epc;32;e280",
+  "write_retry": 3,
+  "write_power": 0,
+  "ant_check": false
 }
 ```
 
@@ -238,6 +294,7 @@ Retorna:
 
 - `wifi_ssid`
 - `wifi_password`
+- `hotspot_name` (vale apos reiniciar; vazio = nome padrao)
 - `connected`
 - `current_ip`
 
@@ -248,7 +305,8 @@ Exemplo:
 ```json
 {
   "wifi_ssid": "MinhaRede",
-  "wifi_password": "MinhaSenha"
+  "wifi_password": "MinhaSenha",
+  "hotspot_name": "X714-BANCADA"
 }
 ```
 

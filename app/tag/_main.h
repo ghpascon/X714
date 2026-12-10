@@ -8,9 +8,12 @@
 struct TagRecord
 {
 	char epc[25];	   // hex EPC null-terminated  (24 chars)
-	char tid[25];	   // hex TID null-terminated  (24 chars) — chave unica
+	char tid[25];	   // hex TID null-terminated  (24 chars) — chave unica (vazio se read_tid estiver OFF)
 	int8_t ant_number; // porta de antena (1-4)
 	int8_t rssi;	   // valor de RSSI
+
+	// Chave unica da tag: TID quando existe, senao o EPC (leitura somente EPC).
+	const char *key() const { return tid[0] ? tid : epc; }
 };
 
 // ==================== TagStore ====================
@@ -26,17 +29,18 @@ public:
 
 	TagStore() { _clear_tables(); }
 
-	// Insere tag com chave no TID.
-	// Retorna true se TID e novo e o registro foi salvo.
-	// Retorna false se TID ja existe (duplicata) ou store esta cheio.
+	// Insere tag com chave no TID (ou no EPC quando o TID e vazio).
+	// Retorna true se a chave e nova e o registro foi salvo.
+	// Retorna false se a chave ja existe (duplicata) ou store esta cheio.
 	bool upsert(const char *epc, const char *tid, int ant, int rssi)
 	{
-		if (!tid || tid[0] == '\0')
+		const char *key = (tid && tid[0] != '\0') ? tid : epc;
+		if (!key || key[0] == '\0')
 			return false;
 		if (_count >= CAPACITY)
 			return false;
 
-		uint16_t idx = _hash(tid);
+		uint16_t idx = _hash(key);
 		for (uint16_t probe = 0; probe < HASH_CAP; probe++, idx = (idx + 1) & (HASH_CAP - 1))
 		{
 			const int16_t slot = _htid[idx];
@@ -52,28 +56,28 @@ public:
 				_count++;
 				return true;
 			}
-			if (strcmp(_pool[slot].tid, tid) == 0)
-				return false; // TID duplicado
+			if (strcmp(_pool[slot].key(), key) == 0)
+				return false; // chave duplicada
 		}
 		return false; // hash cheia (nao deve ocorrer com dimensionamento correto)
 	}
 
-	bool containsTid(const char *tid) const
+	bool containsKey(const char *key) const
 	{
-		return _find_pool_index_by_tid(tid) >= 0;
+		return _find_pool_index_by_key(key) >= 0;
 	}
 
-	const TagRecord *findByTid(const char *tid) const
+	const TagRecord *findByKey(const char *key) const
 	{
-		const int idx = _find_pool_index_by_tid(tid);
+		const int idx = _find_pool_index_by_key(key);
 		if (idx < 0)
 			return nullptr;
 		return &_pool[idx];
 	}
 
-	bool removeByTid(const char *tid)
+	bool removeByKey(const char *key)
 	{
-		const int idx = _find_pool_index_by_tid(tid);
+		const int idx = _find_pool_index_by_key(key);
 		if (idx < 0)
 			return false;
 		return _remove_by_pool_index((int16_t)idx);
@@ -105,7 +109,7 @@ public:
 
 private:
 	TagRecord _pool[CAPACITY];
-	int16_t _htid[HASH_CAP];  // TID hash → indice no pool (-1 = vazio)
+	int16_t _htid[HASH_CAP];  // chave (TID ou EPC) hash → indice no pool (-1 = vazio)
 	int16_t _order[CAPACITY]; // ordem de insercao → indice no pool
 	int _count = 0;
 
@@ -120,7 +124,7 @@ private:
 		_clear_tables();
 		for (int i = 0; i < _count; i++)
 		{
-			uint16_t idx = _hash(_pool[i].tid);
+			uint16_t idx = _hash(_pool[i].key());
 			for (uint16_t probe = 0; probe < HASH_CAP; probe++, idx = (idx + 1) & (HASH_CAP - 1))
 			{
 				if (_htid[idx] == SLOT_EMPTY)
@@ -132,18 +136,18 @@ private:
 		}
 	}
 
-	int _find_pool_index_by_tid(const char *tid) const
+	int _find_pool_index_by_key(const char *key) const
 	{
-		if (!tid || tid[0] == '\0')
+		if (!key || key[0] == '\0')
 			return -1;
 
-		uint16_t idx = _hash(tid);
+		uint16_t idx = _hash(key);
 		for (uint16_t probe = 0; probe < HASH_CAP; probe++, idx = (idx + 1) & (HASH_CAP - 1))
 		{
 			const int16_t slot = _htid[idx];
 			if (slot == SLOT_EMPTY)
 				return -1;
-			if (strcmp(_pool[slot].tid, tid) == 0)
+			if (strcmp(_pool[slot].key(), key) == 0)
 				return slot;
 		}
 		return -1;

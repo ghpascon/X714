@@ -56,6 +56,18 @@
                     />
                   </td>
                 </tr>
+
+                <tr>
+                  <td><label>HOTSPOT NAME (apos reiniciar):</label></td>
+                  <td>
+                    <input
+                      class="placeholder_style"
+                      type="text"
+                      name="hotspot_name"
+                      id="hotspot_name"
+                    />
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -104,6 +116,8 @@
           document.getElementById("wifi_ssid").value = data.wifi_ssid || "";
           document.getElementById("wifi_password").value =
             data.wifi_password || "";
+          document.getElementById("hotspot_name").value =
+            data.hotspot_name || "";
         })
         .catch((error) => {
           console.error("Error fetching wifi config:", error);
@@ -121,6 +135,9 @@
             body: JSON.stringify({
               wifi_ssid: document.getElementById("wifi_ssid").value.trim(),
               wifi_password: document.getElementById("wifi_password").value,
+              hotspot_name: document
+                .getElementById("hotspot_name")
+                .value.trim(),
             }),
           });
 
@@ -151,6 +168,7 @@
 
           const rows = [
             ["SSID", data.wifi_ssid || "-"],
+            ["HOTSPOT NAME", data.hotspot_name || "(padrao)"],
             ["CONNECTION", data.connected ? "CONNECTED" : "DISCONNECTED"],
             ["CURRENT IP", data.current_ip || "-"],
           ];

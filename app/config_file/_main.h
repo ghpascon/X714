@@ -387,6 +387,80 @@ private:
 			return true;
 		}
 
+		// ==================== Parametros do leitor ====================
+		else if (parameter.startsWith("rf_mode:"))
+		{
+			const String value = trimStr(parameter.substring(parameter.indexOf(":") + 1));
+			if (!is_decimal_string(value) || !rf_mode_is_valid(value.toInt()))
+				return false;
+			rf_mode = (uint16_t)value.toInt();
+			return true;
+		}
+		else if (parameter.startsWith("read_tid:"))
+		{
+			read_tid = parameter.endsWith("on");
+			return true;
+		}
+		else if (parameter.startsWith("q_value:"))
+		{
+			const String value = trimStr(parameter.substring(parameter.indexOf(":") + 1));
+			if (!is_decimal_string(value))
+				return false;
+			q_value = (byte)constrain(value.toInt(), 0, 15);
+			return true;
+		}
+		else if (parameter.startsWith("inv_target:"))
+		{
+			inv_target = parameter.endsWith("b") || parameter.endsWith("1") ? 1 : 0;
+			return true;
+		}
+		else if (parameter.startsWith("scan_time:"))
+		{
+			const String value = trimStr(parameter.substring(parameter.indexOf(":") + 1));
+			if (!is_decimal_string(value))
+				return false;
+			scan_time = (byte)constrain(value.toInt(), 0, 255);
+			return true;
+		}
+		else if (parameter.startsWith("inv_mask:"))
+		{
+			byte mask_mem;
+			uint16_t mask_addr;
+			String mask_data;
+			if (!parse_inventory_mask(parameter.substring(parameter.indexOf(":") + 1), mask_mem, mask_addr, mask_data))
+				return false;
+			inv_mask_mem = mask_mem;
+			inv_mask_addr = mask_addr;
+			inv_mask_data = mask_data;
+			return true;
+		}
+		else if (parameter.startsWith("write_retry:"))
+		{
+			const String value = trimStr(parameter.substring(parameter.indexOf(":") + 1));
+			if (!is_decimal_string(value))
+				return false;
+			write_retry = (byte)constrain(value.toInt(), 0, 7);
+			return true;
+		}
+		else if (parameter.startsWith("write_power:"))
+		{
+			const String value = trimStr(parameter.substring(parameter.indexOf(":") + 1));
+			if (value == "auto")
+			{
+				write_power = 0;
+				return true;
+			}
+			if (!is_decimal_string(value))
+				return false;
+			write_power = (byte)constrain(value.toInt(), 0, (int)max_power);
+			return true;
+		}
+		else if (parameter.startsWith("ant_check:"))
+		{
+			ant_check = parameter.endsWith("on");
+			return true;
+		}
+
 		return handled;
 	}
 
@@ -464,6 +538,17 @@ public:
 
 		// write_prefix
 		new_config += "write_prefix:" + write_prefix + "\n";
+
+		// Parametros do leitor
+		new_config += "rf_mode:" + String(rf_mode) + "\n";
+		new_config += "read_tid:" + String(read_tid ? "on" : "off") + "\n";
+		new_config += "q_value:" + String(q_value) + "\n";
+		new_config += "inv_target:" + String(inv_target ? "b" : "a") + "\n";
+		new_config += "scan_time:" + String(scan_time) + "\n";
+		new_config += "inv_mask:" + inventory_mask_to_string(inv_mask_mem, inv_mask_addr, inv_mask_data) + "\n";
+		new_config += "write_retry:" + String(write_retry) + "\n";
+		new_config += "write_power:" + (write_power == 0 ? String("auto") : String(write_power)) + "\n";
+		new_config += "ant_check:" + String(ant_check ? "on" : "off") + "\n";
 
 		// Na primeira chamada, apenas inicializa a referência e não salva
 		if (first_time)

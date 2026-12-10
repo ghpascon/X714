@@ -54,38 +54,41 @@ public:
 		if (!validate_prefix(current_epc))
 			return "";
 
+		// Chave da tag: TID quando existe (FastID), senao o proprio EPC
+		const String &tag_key = current_tid.length() > 0 ? current_tid : current_epc;
+
 		// SET ANT LED
 		pins.trigger_ant_led(current_ant);
 
 		// TARGET MAP
 		if (check_target_map_condition(current_epc))
 		{
-			String target = get_target_from_tid(current_tid);
+			String target = get_target_from_tid(tag_key);
 
 			if (target != "")
 				return target;
 
 			target = write_prefix + current_epc.substring(write_prefix.length());
-			add_new_target(current_tid, target);
+			add_new_target(tag_key, target);
 
 			return target;
 		}
 		else
 		{
-			remove_from_target_map(current_tid);
+			remove_from_target_map(tag_key);
 		}
 
 		// always_send: emite antes do check de duplicata
 		if (always_send)
 			display_current_tag(current_epc, current_tid, String(current_ant), String(current_rssi));
 
-		// Se o TID ja existe, compara EPC: igual ignora; diferente substitui o registro.
-		const TagRecord *existing = store.findByTid(current_tid.c_str());
+		// Se a chave ja existe, compara EPC: igual ignora; diferente substitui o registro.
+		const TagRecord *existing = store.findByKey(tag_key.c_str());
 		if (existing)
 		{
 			if (current_epc.equals(existing->epc))
 				return "";
-			store.removeByTid(current_tid.c_str());
+			store.removeByKey(tag_key.c_str());
 		}
 
 		// Se estiver cheio, remove o mais antigo para abrir espaco ao novo.

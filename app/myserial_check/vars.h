@@ -52,3 +52,20 @@ extern String webhook_url;
 extern int webhook_interval;
 
 extern String write_prefix;
+extern int read_interval;
+extern String hotspot_name;
+extern String wifi_ssid;
+extern bool protected_inventory_enabled;
+extern byte temperatura;
+// ==================== Parametros do leitor ====================
+extern uint16_t rf_mode;
+extern bool read_tid;
+extern byte q_value;
+extern byte inv_target;
+extern byte scan_time;
+extern byte inv_mask_mem;
+extern uint16_t inv_mask_addr;
+extern String inv_mask_data;
+extern byte write_retry;
+extern byte write_power;
+extern bool ant_check;

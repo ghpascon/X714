@@ -169,6 +169,9 @@ public:
         server.on("/wifi_config", HTTP_GET, []()
                   { serve_fs_file("/html/wifi_config.html", "text/html"); });
 
+        server.on("/tag_tools", HTTP_GET, []()
+                  { serve_fs_file("/html/tag_tools.html", "text/html"); });
+
         // API health
         server.on("/api/v1/status", HTTP_GET, []()
                   {
@@ -280,6 +283,8 @@ public:
                       data["buzzer_on"] = buzzer_on;
                       data["buzzer_pwm"] = buzzer_pwm;
                       data["buzzer_freq"] = buzzer_freq;
+                      data["buzzer_freq_min"] = min_buzzer_freq;
+                      data["buzzer_freq_max"] = max_buzzer_freq;
                       data["decode_gtin"] = decode_gtin;
                       data["indicator_time"] = indicator_time;
                       send_json_response(200, doc); });
@@ -371,19 +376,116 @@ public:
 
                       send_status_ok(); });
 
+        // Lista de RF modes validos
+        server.on("/api/v1/reader/rf-modes", HTTP_GET, []()
+                  {
+                      if (!ensure_html_route_auth())
+                          return;
+
+                      DynamicJsonDocument doc(3584);
+                      doc["status"] = "ok";
+                      doc["default"] = RF_MODE_DEFAULT;
+                      JsonArray data = doc.createNestedArray("data");
+                      JsonArray descriptions = doc.createNestedArray("descriptions"); // mesma ordem de data
+                      for (int i = 0; i < RF_MODE_COUNT; i++)
+                      {
+                          data.add(RF_MODE_TABLE[i].id);
+                          descriptions.add(RF_MODE_TABLE[i].desc);
+                      }
+                      send_json_response(200, doc); });
+
+        // Informacoes do modulo leitor (preenchidas apos #get_reader_info)
+        server.on("/api/v1/reader/info", HTTP_GET, []()
+                  {
+                      if (!ensure_html_route_auth())
+                          return;
+
+                      StaticJsonDocument<384> doc;
+                      doc["status"] = "ok";
+                      JsonObject data = doc.createNestedObject("data");
+                      data["setup_done"] = setup_done;
+                      data["valid"] = reader_info.valid;
+                      data["fw"] = String(reader_info.fw_major) + "." + String(reader_info.fw_minor);
+                      data["type"] = reader_info.type;
+                      data["protocols"] = reader_info.protocols;
+                      data["freq_max"] = reader_info.freq_max;
+                      data["freq_min"] = reader_info.freq_min;
+                      data["power"] = reader_info.power;
+                      data["scan_time"] = reader_info.scan_time;
+                      data["ant_mask"] = reader_info.ant_mask;
+                      data["check_ant"] = reader_info.check_ant;
+                      data["temperature"] = temperatura;
+                      send_json_response(200, doc); });
+
+        // Executa um comando do parser serial (mesmo formato de #comando). A resposta vem em /events.
+        server.on("/api/v1/reader/command", HTTP_POST, []()
+                  {
+                      if (!ensure_html_route_auth())
+                          return;
+
+                      StaticJsonDocument<512> body;
+                      if (!parse_json_body(body))
+                          return;
+
+                      String command = body["cmd"].as<String>();
+                      command.trim();
+                      if (command.length() < 2 || command.length() > 300 || command.charAt(0) != '#')
+                      {
+                          send_status_error(400, "invalid cmd (must start with #)");
+                          return;
+                      }
+
+                      const uint32_t seq_before = myserial.event_seq();
+                      myserialcheck.check_commands(command);
+
+                      StaticJsonDocument<96> doc;
+                      doc["status"] = "ok";
+                      doc["since"] = seq_before;
+                      send_json_response(200, doc); });
+
+        // Ultimas respostas (#...) geradas pelo equipamento, exceto o fluxo de tags.
+        server.on("/api/v1/reader/events", HTTP_GET, []()
+                  {
+                      if (!ensure_html_route_auth())
+                          return;
+
+                      const uint32_t last = myserial.event_seq();
+                      uint32_t first = server.hasArg("since") ? (uint32_t)server.arg("since").toInt() + 1 : 1;
+                      if (last >= MySerial::EVENT_CAPACITY && first <= last - MySerial::EVENT_CAPACITY)
+                          first = last - MySerial::EVENT_CAPACITY + 1;
+
+                      DynamicJsonDocument doc(6144);
+                      doc["status"] = "ok";
+                      doc["seq"] = last;
+                      JsonArray events = doc.createNestedArray("events");
+                      for (uint32_t n = first; n <= last; n++)
+                          events.add(myserial.event_at(n));
+
+                      send_json_response(200, doc); });
+
         // Reader config
         server.on("/api/v1/reader/config", HTTP_GET, []()
                   {
                       if (!ensure_html_route_auth())
                           return;
 
-                      StaticJsonDocument<256> doc;
+                      StaticJsonDocument<768> doc;
                       doc["status"] = "ok";
                       JsonObject data = doc.createNestedObject("data");
                       data["simple_send"] = simple_send;
                       data["simple_send_format"] = simple_send_format;
                       data["session"] = session;
                       data["gpi_stop_delay"] = gpi_stop_delay;
+                      data["read_interval"] = read_interval;
+                      data["rf_mode"] = rf_mode;
+                      data["read_tid"] = read_tid;
+                      data["q_value"] = q_value;
+                      data["inv_target"] = inv_target ? "b" : "a";
+                      data["scan_time"] = scan_time;
+                      data["inv_mask"] = inventory_mask_to_string(inv_mask_mem, inv_mask_addr, inv_mask_data);
+                      data["write_retry"] = write_retry;
+                      data["write_power"] = write_power;
+                      data["ant_check"] = ant_check;
                       send_json_response(200, doc); });
 
         server.on("/api/v1/reader/config", HTTP_POST, []()
@@ -391,7 +493,7 @@ public:
                       if (!ensure_html_route_auth())
                           return;
 
-                      StaticJsonDocument<256> body;
+                      StaticJsonDocument<768> body;
                       if (!parse_json_body(body))
                           return;
 
@@ -426,6 +528,116 @@ public:
 
                       if (!body["gpi_stop_delay"].isNull())
                           gpi_stop_delay = body["gpi_stop_delay"].as<int>();
+
+                      if (!body["read_interval"].isNull())
+                      {
+                          const int parsed_interval = body["read_interval"].as<int>();
+                          if (parsed_interval < 50)
+                          {
+                              send_status_error(400, "invalid read_interval (min 50)");
+                              return;
+                          }
+                          read_interval = parsed_interval;
+                      }
+
+                      // ---- Parametros do leitor (RF mode, inventario e escrita) ----
+                      if (!body["rf_mode"].isNull())
+                      {
+                          const long parsed_rf_mode = body["rf_mode"].as<long>();
+                          if (!rf_mode_is_valid(parsed_rf_mode))
+                          {
+                              send_status_error(400, "invalid rf_mode");
+                              return;
+                          }
+                          rf_mode = (uint16_t)parsed_rf_mode;
+                      }
+
+                      if (!body["read_tid"].isNull())
+                      {
+                          const bool parsed_read_tid = body["read_tid"].as<bool>();
+                          if (parsed_read_tid != read_tid)
+                          {
+                              read_tid = parsed_read_tid;
+                              tag_commands.clear_tags();
+                          }
+                      }
+
+                      if (!body["q_value"].isNull())
+                      {
+                          const int parsed_q = body["q_value"].as<int>();
+                          if (parsed_q < 0 || parsed_q > 15)
+                          {
+                              send_status_error(400, "invalid q_value");
+                              return;
+                          }
+                          q_value = (byte)parsed_q;
+                      }
+
+                      if (!body["inv_target"].isNull())
+                      {
+                          String parsed_target = body["inv_target"].as<String>();
+                          parsed_target.toLowerCase();
+                          if (parsed_target == "a" || parsed_target == "0")
+                              inv_target = 0;
+                          else if (parsed_target == "b" || parsed_target == "1")
+                              inv_target = 1;
+                          else
+                          {
+                              send_status_error(400, "invalid inv_target");
+                              return;
+                          }
+                      }
+
+                      if (!body["scan_time"].isNull())
+                      {
+                          const int parsed_scan_time = body["scan_time"].as<int>();
+                          if (parsed_scan_time < 0 || parsed_scan_time > 255)
+                          {
+                              send_status_error(400, "invalid scan_time");
+                              return;
+                          }
+                          scan_time = (byte)parsed_scan_time;
+                      }
+
+                      if (!body["inv_mask"].isNull())
+                      {
+                          byte mask_mem;
+                          uint16_t mask_addr;
+                          String mask_data;
+                          if (!parse_inventory_mask(body["inv_mask"].as<String>(), mask_mem, mask_addr, mask_data))
+                          {
+                              send_status_error(400, "invalid inv_mask");
+                              return;
+                          }
+                          inv_mask_mem = mask_mem;
+                          inv_mask_addr = mask_addr;
+                          inv_mask_data = mask_data;
+                      }
+
+                      if (!body["write_retry"].isNull())
+                      {
+                          const int parsed_retry = body["write_retry"].as<int>();
+                          if (parsed_retry < 0 || parsed_retry > 7)
+                          {
+                              send_status_error(400, "invalid write_retry");
+                              return;
+                          }
+                          write_retry = (byte)parsed_retry;
+                      }
+
+                      if (!body["write_power"].isNull())
+                      {
+                          const int parsed_power = body["write_power"].as<int>();
+                          if (parsed_power < 0 || parsed_power > (int)max_power)
+                          {
+                              send_status_error(400, "invalid write_power");
+                              return;
+                          }
+                          write_power = (byte)parsed_power;
+                      }
+
+                      if (!body["ant_check"].isNull())
+                          ant_check = body["ant_check"].as<bool>();
 
                       reader_module.setup_reader();
                       send_status_ok(); });
@@ -590,6 +802,7 @@ public:
                       JsonObject data = doc.createNestedObject("data");
                       data["wifi_ssid"] = wifi_ssid;
                       data["wifi_password"] = wifi_password;
+                      data["hotspot_name"] = hotspot_name;
                       data["connected"] = wifi_connected;
                       data["current_ip"] = wifi_connected ? WiFi.localIP().toString() : "-";
                       send_json_response(200, doc); });
@@ -607,6 +820,11 @@ public:
                           wifi_ssid = body["wifi_ssid"].as<String>();
                       if (!body["wifi_password"].isNull())
                           wifi_password = body["wifi_password"].as<String>();
+                      if (!body["hotspot_name"].isNull())
+                      {
+                          hotspot_name = body["hotspot_name"].as<String>(); // vale apos reiniciar
+                          hotspot_name.trim();
+                      }
 
                       if (wifi_ssid.length() > 0)
                       {

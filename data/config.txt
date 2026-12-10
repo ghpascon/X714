@@ -31,3 +31,13 @@ wifi_password:
 write_prefix:
 read_interval:50
 hotspot_name:
+rf_mode:5
+read_tid:on
+q_value:4
+inv_target:a
+scan_time:0
+inv_mask:off
+_inv_mask_example:epc;e280
+write_retry:3
+write_power:auto
+ant_check:off

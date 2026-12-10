@@ -1,0 +1,16 @@
+[tool.poetry]
+name = "x714-tester"
+version = "0.1.0"
+description = "Validador interativo via serial do firmware X714"
+authors = ["Gabriel Henrique Pascon <gh.pascon@gmail.com>"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.11"
+pyserial = "^3.5"
+rich = "^13.7"
+questionary = "^2.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

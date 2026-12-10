@@ -4,6 +4,23 @@ WebServer server(80);
 #include <Update.h>
 
 extern READER reader_module;
+extern MySerial myserial;
+extern MySerialCheck myserialcheck;
+extern bool setup_done;
+extern int read_interval;
+
+// Parametros do leitor
+extern uint16_t rf_mode;
+extern bool read_tid;
+extern byte q_value;
+extern byte inv_target;
+extern byte scan_time;
+extern byte inv_mask_mem;
+extern uint16_t inv_mask_addr;
+extern String inv_mask_data;
+extern byte write_retry;
+extern byte write_power;
+extern bool ant_check;
 
 extern ANTENA antena[];
 extern ANTENA_COMMANDS antena_commands;

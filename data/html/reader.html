@@ -157,7 +157,7 @@
 
     function att_table() {
       const splitInHalf = (value) => {
-        const text = String(value ?? "-");
+        const text = value ? String(value) : "-";
         if (text.length <= 1) return text;
         const mid = Math.ceil(text.length / 2);
         return text.substring(0, mid) + "<br>" + text.substring(mid);

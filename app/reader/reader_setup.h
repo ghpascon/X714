@@ -1,317 +1,186 @@
-class setup_commands_reader : public commands_reader
+// ============================================================================
+// Comandos de configuracao (setup) do leitor.
+// Cada comando e montado com ReaderFrame (Len e CRC calculados automaticamente).
+// ============================================================================
+
+// Comando 0xEA (subcomando 0x0E): modo de inventario protegido.
+static ReaderFrame reader_frame_protected_inventory(bool enable, String password)
+{
+    if (!validateHex(password, 8))
+        password = "00000000";
+
+    byte pwd[4];
+    for (int i = 0; i < 4; i++)
+        pwd[i] = (byte)strtoul(password.substring(i * 2, i * 2 + 2).c_str(), NULL, 16);
+
+    const byte enable_byte = enable ? 0x01 : 0x00;
+    const byte target = enable_byte ^ pwd[0] ^ pwd[1] ^ pwd[2] ^ pwd[3];
+
+    ReaderFrame frame(0xEA);
+    frame.u8(0x00).u8(0x0E).u8(enable_byte).bytes(pwd, 4).u8(target);
+    return frame;
+}
+
+class setup_commands_reader : public virtual commands_reader
 {
 public:
-	void start_reader()
-	{
-		byte start[] = {0x04, 0xff, 0x21};
-		crcValue = uiCrc16Cal(start, sizeof(start));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(start, sizeof(start), crc1, crc2);
-	}
+    // Mascara de antenas ativas (bit0 = antena 1 ... bit3 = antena 4).
+    byte get_active_ant()
+    {
+        byte ants = 0;
+        for (int i = 0; i < ant_qtd; i++)
+        {
+            if (antena[i].active)
+                ants |= (byte)(1 << i);
+        }
+        return ants;
+    }
 
-	void set_reader_adress(byte adress)
-	{
-		byte reader_adress[] = {0x05, 0xff, 0x24, adress};
-		crcValue = uiCrc16Cal(reader_adress, sizeof(reader_adress));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(reader_adress, sizeof(reader_adress), crc1, crc2);
-	}
+    // Monta o comando do passo `s` da sequencia de setup.
+    // Retorna false quando nao ha mais passos (setup concluido).
+    bool setup_build_step(byte s, ReaderFrame &frame)
+    {
+        frame = ReaderFrame(0x00);
+        switch (s)
+        {
+        case 0: // informacoes do leitor
+            frame = ReaderFrame(0x21);
+            break;
+        case 1: // endereco do leitor
+            frame = ReaderFrame(0x24);
+            frame.u8(0x00);
+            break;
+        case 2: // banda de frequencia
+            frame = ReaderFrame(0x22);
+            frame.u8(0xF4).u8(0x1A);
+            break;
+        case 3: // modo de trabalho (resposta)
+            frame = ReaderFrame(0x76);
+            frame.u8(0x00);
+            break;
+        case 4: // sessao Gen2
+            frame = ReaderFrame(0x75);
+            frame.u8(0x00).u8(0x00).u8(0x01).u8(0x44).u8(session).u8(0x01).u8(0x00).u8(0x00).u8(0x00);
+            myserial.write("#SESSION:" + String(session, DEC));
+            break;
+        case 5: // tag focus
+            frame = ReaderFrame(0xEA);
+            frame.u8(0x00).u8(0x08).u8(0x00);
+            break;
+        case 6: // inventario protegido
+            frame = reader_frame_protected_inventory(protected_inventory_enabled, protected_inventory_password);
+            reader_in_protected_inventory = protected_inventory_enabled;
+            break;
+        case 7: // verificacao de antena
+            frame = ReaderFrame(0x66);
+            frame.u8(ant_check ? 0x01 : 0x00);
+            break;
+        case 8: // relogio do leitor
+            frame = ReaderFrame(0x25);
+            frame.u8(0x00);
+            break;
+        case 9: // pulso de antena
+            frame = ReaderFrame(0x48);
+            frame.u8(0x0F);
+            break;
+        case 10: // tentativas de escrita
+            frame = ReaderFrame(0x7B);
+            frame.u8(0x80 + (write_retry & 0x07));
+            break;
+        case 11: // parametros de consulta (query)
+            frame = ReaderFrame(0xEA);
+            frame.u8(0x00).u8(0x07).u8(0x00).u8(0x02).u8(0x00);
+            break;
+        case 12: // potencia de escrita
+            frame = ReaderFrame(0x79);
+            frame.u8(0x80 + get_write_power());
+            break;
+        case 13: // RF mode (profile), formato 2: opt=2 (nao grava na flash do leitor)
+            frame = build_rf_mode_set(rf_mode);
+            break;
+        case 14: // antenas ativas
+            frame = ReaderFrame(0x3F);
+            frame.u8(get_active_ant());
+            break;
+        case 15: // potencia das antenas
+            frame = ReaderFrame(0x2F);
+            if (one_ant)
+                frame.u8(antena[0].power);
+            else
+                frame.u8(antena[0].power).u8(antena[1].power).u8(antena[2].power).u8(antena[3].power);
+            break;
+        default:
+            return false;
+        }
+        return true;
+    }
 
-	void reader_band()
-	{
-		static bool last_band_state = false;
-		static unsigned long current_last_band = 0;
-		const int interval = 500;
+    // Potencia de escrita efetiva: configurada ou automatica.
+    // Na automatica usa a potencia da antena 1, com minimo de 27 dBm (limitacao do leitor).
+    byte get_write_power()
+    {
+        if (write_power > 0)
+            return write_power;
+        return (byte)max(27, (int)antena[0].power);
+    }
 
-		byte band[5];
-		if (!setup_done)
-		{
-			byte temp[] = {0x06, 0xff, 0x22, 0xf4, 0x1a};
-			// byte temp[] = {0x06, 0xff, 0x22, 0x31, 0x80};
-			memcpy(band, temp, sizeof(temp));
-		}
-		else
-		{
-			if (!read_on)
-				return;
+    // Comando 0x7F formato 2. opt: 0 = ler, 1 = gravar na flash, 2 = aplicar sem gravar.
+    ReaderFrame build_rf_mode_set(uint16_t mode, byte opt = 0x02)
+    {
+        ReaderFrame frame(0x7F);
+        frame.u8(opt).u16(mode);
+        return frame;
+    }
 
-			if (millis() - current_last_band < interval)
-				return;
+    // Alterna a banda de frequencia durante a leitura (fire-and-forget, sem travar o link).
+    void band_hop_if_due()
+    {
+        static bool alt_band = false;
+        static unsigned long last_hop_ms = 0;
+        const unsigned long interval = 500;
 
-			current_last_band = millis();
-			last_band_state = !last_band_state;
+        if (millis() - last_hop_ms < interval)
+            return;
+        last_hop_ms = millis();
+        alt_band = !alt_band;
 
-			if (last_band_state)
-			{
-				byte temp[] = {0x06, 0xff, 0x22, 0xcb, 0x00};
-				memcpy(band, temp, sizeof(temp));
-			}
-			else
-			{
-				byte temp[] = {0x06, 0xff, 0x22, 0xf4, 0x1a};
-				memcpy(band, temp, sizeof(temp));
-			}
-		}
+        ReaderFrame frame(0x22);
+        if (alt_band)
+            frame.u8(0xCB).u8(0x00);
+        else
+            frame.u8(0xF4).u8(0x1A);
+        send_frame(frame, false);
+    }
 
-		uint16_t crcValue = uiCrc16Cal(band, sizeof(band));
-		byte crc1 = crcValue & 0xFF;
-		byte crc2 = (crcValue >> 8) & 0xFF;
+    // Limpa o buffer interno de tags do leitor (sem resposta esperada).
+    void clear_buffer()
+    {
+        send_frame(ReaderFrame(0x73), false);
+    }
 
-		// During setup: wait for the "22" ack to advance the step.
-		// During read_on: fire-and-forget — band toggle must not block
-		// the read cycle or set last_wait_cmd_sent_ms.
-		write_bytes(band, sizeof(band), crc1, crc2, !setup_done);
-	}
+    // Mede o return loss da antena `ant` (1..ant_qtd). freq em kHz (valores < 1000 sao tratados como MHz).
+    void measure_rl(int ant, long freq = 915000)
+    {
+        if (freq < 1000)
+            freq *= 1000; // MHz -> kHz
+        if (ant < 1 || ant > ant_qtd)
+            return;
 
-	void reader_work_mode()
-	{
-		byte work_mode[] = {0x05, 0xff, 0x76, 0x00};
-		crcValue = uiCrc16Cal(work_mode, sizeof(work_mode));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(work_mode, sizeof(work_mode), crc1, crc2);
-	}
+        ReaderFrame frame(0x91);
+        frame.u8((byte)((freq >> 24) & 0xFF)).u8((byte)((freq >> 16) & 0xFF)).u8((byte)((freq >> 8) & 0xFF)).u8((byte)(freq & 0xFF));
+        frame.u8((byte)(ant - 1));
+        frame.op_addr = (uint16_t)ant;
+        enqueue_frame(frame);
+    }
 
-	void reader_session()
-	{
-		byte reader_session[] = {
-			0x0d,
-			0xff,
-			0x75,
-			0x00,
-			0x00,
-			0x01,
-			0x44,
-			session,
-			0x01,
-			0x00,
-			0x00,
-			0x00};
-		crcValue = uiCrc16Cal(reader_session, sizeof(reader_session));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(reader_session, sizeof(reader_session), crc1, crc2);
-		myserial.write("#SESSION:" + String(session, DEC));
-	}
+    // Le o RF mode atualmente ativo no leitor (resposta: #RF_MODE_READER:<n>).
+    void request_rf_mode()
+    {
+        enqueue_frame(build_rf_mode_set(0, 0x00));
+    }
 
-	void set_active_ant()
-	{
-		byte reader_active_ant[] = {
-			0x05,
-			0xff,
-			0x3f,
-			get_active_ant()};
-		crcValue = uiCrc16Cal(reader_active_ant, sizeof(reader_active_ant));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(reader_active_ant, sizeof(reader_active_ant), crc1, crc2);
-	}
-	byte get_active_ant()
-	{
-		byte ants = 0;
-		for (int i = 0; i < ant_qtd; i++)
-		{
-			if (antena[i].active)
-				ants += pow(2, i);
-		}
-		return ants;
-	}
-
-	void set_ant_power()
-	{
-		byte reader_ant_power_1[] = {
-			0x05,
-			0xff,
-			0x2f,
-			antena[0].power};
-		crcValue = uiCrc16Cal(reader_ant_power_1, sizeof(reader_ant_power_1));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(reader_ant_power_1, sizeof(reader_ant_power_1), crc1, crc2);
-	}
-
-	void set_ant_power_all()
-	{
-		byte reader_ant_power[] = {
-			0x08,
-			0xff,
-			0x2f,
-			antena[0].power,
-			antena[1].power,
-			antena[2].power,
-			antena[3].power};
-		crcValue = uiCrc16Cal(reader_ant_power, sizeof(reader_ant_power));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(reader_ant_power, sizeof(reader_ant_power), crc1, crc2);
-	}
-
-	void set_ant_check()
-	{
-		byte reader_ant_check[] = {
-			0x05,
-			0xff,
-			0x66,
-			0x00};
-		crcValue = uiCrc16Cal(reader_ant_check, sizeof(reader_ant_check));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(reader_ant_check, sizeof(reader_ant_check), crc1, crc2);
-	}
-
-	void set_reader_time()
-	{
-		byte reader_time[] = {
-			0x05,
-			0xff,
-			0x25,
-			0x00};
-		crcValue = uiCrc16Cal(reader_time, sizeof(reader_time));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(reader_time, sizeof(reader_time), crc1, crc2);
-	}
-
-	void set_ant_pulse()
-	{
-		byte reader_ant_pulse[] = {
-			0x05,
-			0xff,
-			0x48,
-			0x0f};
-		crcValue = uiCrc16Cal(reader_ant_pulse, sizeof(reader_ant_pulse));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(reader_ant_pulse, sizeof(reader_ant_pulse), crc1, crc2);
-	}
-
-	void set_retry_write(byte retry_times)
-	{
-		byte reader_retry_write_times[] = {
-			0x05,
-			0xff,
-			0x7b,
-			0x80 + retry_times};
-		crcValue = uiCrc16Cal(reader_retry_write_times, sizeof(reader_retry_write_times));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(reader_retry_write_times, sizeof(reader_retry_write_times), crc1, crc2);
-	}
-
-	void query_parameters()
-	{
-		byte reader_query[] = {
-			0x09,
-			0xff,
-			0xea,
-			0x00,
-			0x07,
-			0x00,
-			0x02,
-			0x00};
-		crcValue = uiCrc16Cal(reader_query, sizeof(reader_query));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(reader_query, sizeof(reader_query), crc1, crc2);
-	}
-
-	void set_write_power(byte power)
-	{
-		byte reader_time[] = {
-			0x05,
-			0xff,
-			0x79,
-			0x80 + power};
-		crcValue = uiCrc16Cal(reader_time, sizeof(reader_time));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(reader_time, sizeof(reader_time), crc1, crc2);
-	}
-
-	void set_rf_link()
-	{
-		byte rf_link[] = {
-			0x07,
-			0xff,
-			0x7f,
-			0x01,
-			0x00,
-			0x05};
-		crcValue = uiCrc16Cal(rf_link, sizeof(rf_link));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(rf_link, sizeof(rf_link), crc1, crc2);
-	}
-
-	void set_rf_link_gen2x()
-	{
-		byte rf_link_gen2x[] = {
-			0x07,
-			0xff,
-			0x7f,
-			0x01,
-			0x00,
-			0x8d};
-		crcValue = uiCrc16Cal(rf_link_gen2x, sizeof(rf_link_gen2x));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(rf_link_gen2x, sizeof(rf_link_gen2x), crc1, crc2);
-	}
-
-	void set_tag_focus()
-	{
-		byte tag_focus[] = {
-			0x07,
-			0xff,
-			0xea,
-			0x00,
-			0x08,
-			0x00};
-		crcValue = uiCrc16Cal(tag_focus, sizeof(tag_focus));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(tag_focus, sizeof(tag_focus), crc1, crc2);
-	}
-
-	void clear_buffer()
-	{
-		byte clear_buffer[] = {
-			0x04,
-			0xff,
-			0x73};
-		crcValue = uiCrc16Cal(clear_buffer, sizeof(clear_buffer));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(clear_buffer, sizeof(clear_buffer), crc1, crc2, false);
-		answer_rec = true; // clear_buffer is fire-and-forget, no response expected
-	}
-
-	void measure_rl(int ant, int freq = 915000)
-	{
-		if (freq < 1000)
-			freq *= 1000; // Convert kHz to Hz if necessary
-		if (ant < 1 || ant > ant_qtd)
-			return; // Invalid antenna number
-		ant -= 1;	// Convert to 0-based index
-		byte freq_bytes[4] = {
-			(byte)((freq >> 24) & 0xFF),
-			(byte)((freq >> 16) & 0xFF),
-			(byte)((freq >> 8) & 0xFF),
-			(byte)(freq & 0xFF)};
-		byte rl_bytes[] = {
-			0x09,
-			0xff,
-			0x91,
-			freq_bytes[0],
-			freq_bytes[1],
-			freq_bytes[2],
-			freq_bytes[3],
-			ant};
-		crcValue = uiCrc16Cal(rl_bytes, sizeof(rl_bytes));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(rl_bytes, sizeof(rl_bytes), crc1, crc2);
-	}
+    void request_reader_info()
+    {
+        enqueue_frame(ReaderFrame(0x21), true, true);
+    }
 };

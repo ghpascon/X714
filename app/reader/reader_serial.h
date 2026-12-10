@@ -1,371 +1,442 @@
+// ============================================================================
+// Recepcao serial do leitor: montagem de frames, validacao de CRC, controle do
+// link (qual resposta estamos aguardando) e tratamento de cada tipo de resposta.
+// ============================================================================
+
 class serial_reader : public reader_write_commands
 {
 public:
-	void check_serial()
-	{
-		unsigned long now = millis();
+    void check_serial()
+    {
+        unsigned long now = millis();
 
-		// Unblock after 20ms silence when in read_on (multi-frame response)
-		if (last_valid_frame_ms > 0 && (now - last_valid_frame_ms) > 20)
-		{
-			answer_rec = true;
-			last_valid_frame_ms = 0;
-			last_wait_cmd_sent_ms = 0;
-		}
+        // Frame incompleto parado por mais de 100ms: descarta (sera detectado por timeout do link).
+        if (rx_size > 0 && (now - last_byte_ms) > 100)
+        {
+            rx_size = 0;
+            expected_size = 0;
+        }
 
-		if (rx_size > 0)
-		{
-			const bool byte_gap = (now - last_byte_ms) > 100;
-			const bool frame_timeout = (now - frame_start_ms) > 2000;
-			if (byte_gap || frame_timeout)
-			{
-				// 100ms inter-byte gap: only unblock during normal operation.
-				// During setup a 100ms gap could cause a retransmit that
-				// produces a duplicate response for step-relative cmds (ea/7f),
-				// which would skip a setup step.
-				if (frame_timeout || (byte_gap && setup_done))
-				{
-					answer_rec = true;
-					expected_setup_ack_cmd = 0x00;
-					last_wait_cmd_sent_ms = 0;
-					last_valid_frame_ms = 0;
-				}
-				rx_size = 0;
-				expected_size = 0;
-				frame_start_ms = 0;
-				last_byte_ms = 0;
-			}
-		}
-		else if (!answer_rec && last_valid_frame_ms == 0 && last_wait_cmd_sent_ms > 0 && (now - last_wait_cmd_sent_ms) > 500)
-		{
-			// No bytes received at all — unblock so caller can retry
-			answer_rec = true;
-			expected_setup_ack_cmd = 0x00;
-			last_wait_cmd_sent_ms = 0;
-		}
+        int incoming;
+        while ((incoming = next_rx_byte()) >= 0)
+        {
+            now = millis();
+            const byte current = (byte)incoming;
 
-		while (Serial2.available())
-		{
-			byte current = Serial2.read();
-			now = millis();
+            if (rx_size == 0)
+            {
+                // Len + 1 = tamanho total do frame (menor frame de resposta: 6 bytes)
+                expected_size = ((int)current) + 1;
+                if (expected_size < 6 || expected_size > (int)sizeof(rx_buffer))
+                {
+                    expected_size = 0;
+                    continue;
+                }
+            }
 
-			if (rx_size == 0)
-			{
-				expected_size = ((int)current) + 1;
-				if (expected_size < 5 || expected_size > (int)sizeof(rx_buffer))
-				{
-					expected_size = 0;
-					continue;
-				}
-				frame_start_ms = now;
-			}
+            rx_buffer[rx_size++] = current;
+            last_byte_ms = now;
 
-			rx_buffer[rx_size++] = current;
-			last_byte_ms = now;
+            if (expected_size > 0 && rx_size == expected_size)
+            {
+                if (is_valid_frame(rx_buffer, rx_size))
+                {
+                    handle_frame(rx_buffer, rx_size);
+                    rx_size = 0;
+                    expected_size = 0;
+                }
+                else
+                {
+                    resync_after_bad_frame();
+                }
+            }
+        }
 
-			if (expected_size > 0 && rx_size == expected_size)
-			{
-				if (is_valid_frame(rx_buffer, rx_size))
-				{
-					const byte frame_cmd = rx_buffer[2];
-					const bool waiting_setup_ack = (!setup_done && !answer_rec && expected_setup_ack_cmd != 0x00);
+        check_link_timeouts();
+    }
 
-					cmd_handler(bytes_to_hex_string(rx_buffer, rx_size));
-
-					if (waiting_setup_ack)
-					{
-						if (frame_cmd == expected_setup_ack_cmd)
-						{
-							answer_rec = true;
-							expected_setup_ack_cmd = 0x00;
-							last_wait_cmd_sent_ms = 0;
-						}
-					}
-					else if (read_on)
-					{
-						// read_on can return multiple tag frames — defer answer_rec
-						// until 20ms of silence confirms the burst is complete.
-						last_valid_frame_ms = now;
-						last_wait_cmd_sent_ms = 0;
-					}
-					else
-					{
-						answer_rec = true;
-						last_wait_cmd_sent_ms = 0;
-					}
-				}
-				rx_size = 0;
-				expected_size = 0;
-			}
-		}
-	}
-
-	void clear_serial_buffers()
-	{
-		rx_size = 0;
-		expected_size = 0;
-		frame_start_ms = 0;
-		last_byte_ms = 0;
-		expected_setup_ack_cmd = 0x00;
-		last_wait_cmd_sent_ms = 0;
-		last_valid_frame_ms = 0;
-		while (Serial2.available())
-			Serial2.read();
-	}
+    void clear_serial_buffers()
+    {
+        rx_size = 0;
+        expected_size = 0;
+        last_byte_ms = 0;
+        replay_len = 0;
+        replay_pos = 0;
+        link_release();
+        while (Serial2.available())
+            Serial2.read();
+    }
 
 private:
-	byte rx_buffer[256];
-	int rx_size = 0;
-	int expected_size = 0;
-	unsigned long frame_start_ms = 0;
-	unsigned long last_byte_ms = 0;
-	bool is_valid_frame(const byte *frame, int frame_size)
-	{
-		if (frame == NULL || frame_size < 5)
-			return false;
+    byte rx_buffer[256];
+    int rx_size = 0;
+    int expected_size = 0;
+    unsigned long last_byte_ms = 0;
+    // Bytes devolvidos para reprocessamento apos um frame com CRC invalido.
+    byte replay_buf[512];
+    int replay_len = 0;
+    int replay_pos = 0;
 
-		const uint16_t crc = uiCrc16Cal(frame, frame_size - 2);
-		const byte crc1 = crc & 0xFF;
-		const byte crc2 = (crc >> 8) & 0xFF;
+    int next_rx_byte()
+    {
+        if (replay_pos < replay_len)
+            return replay_buf[replay_pos++];
+        replay_len = 0;
+        replay_pos = 0;
+        if (Serial2.available())
+            return Serial2.read();
+        return -1;
+    }
 
-		return frame[frame_size - 2] == crc1 && frame[frame_size - 1] == crc2;
-	}
+    // CRC invalido: o primeiro byte provavelmente nao era um inicio de frame. Descarta-o e
+    // reprocessa os demais, para recuperar um frame valido que tenha vindo logo depois.
+    void resync_after_bad_frame()
+    {
+        const int keep = rx_size - 1;
+        const int remaining = replay_len - replay_pos;
+        if (remaining > 0)
+            memmove(replay_buf + keep, replay_buf + replay_pos, remaining);
+        if (keep > 0)
+            memcpy(replay_buf, rx_buffer + 1, keep);
+        replay_len = keep + remaining;
+        replay_pos = 0;
+        rx_size = 0;
+        expected_size = 0;
+    }
 
-	String bytes_to_hex_string(const byte *data, int size)
-	{
-		String result = "";
-		result.reserve(size * 2);
+    bool is_valid_frame(const byte *frame, int frame_size)
+    {
+        if (frame == NULL || frame_size < 6)
+            return false;
 
-		for (int i = 0; i < size; i++)
-		{
-			result += String((data[i] < 0x10) ? "0" : "") + String(data[i], HEX);
-		}
+        const uint16_t crc = reader_crc16(frame, frame_size - 2);
+        return frame[frame_size - 2] == (byte)(crc & 0xFF) && frame[frame_size - 1] == (byte)((crc >> 8) & 0xFF);
+    }
 
-		return result;
-	}
+    // ==================== Link ====================
 
-	bool is_hex_string(const String &value)
-	{
-		if (value.length() == 0 || (value.length() % 2) != 0)
-			return false;
+    // Chamado a cada frame valido: decide se ele e a resposta aguardada.
+    void link_on_frame(byte cmd, byte status)
+    {
+        if (answer_rec || expected_reply_cmd == 0x00)
+            return; // nada aguardando (resposta de comando fire-and-forget ou atrasada)
 
-		for (int i = 0; i < value.length(); i++)
-		{
-			const char c = value[i];
-			const bool is_num = (c >= '0' && c <= '9');
-			const bool is_lower_hex = (c >= 'a' && c <= 'f');
-			const bool is_upper_hex = (c >= 'A' && c <= 'F');
-			if (!is_num && !is_lower_hex && !is_upper_hex)
-				return false;
-		}
+        const bool protocol_error = (cmd == 0x00 && (status == 0xFD || status == 0xFE));
+        if (cmd != expected_reply_cmd && !protocol_error)
+            return; // resposta de outro comando: nao libera o link
 
-		return true;
-	}
+        // Inventario com status 0x03: ainda vem mais frames. A rajada termina com outro status
+        // ou com silencio (ver check_link_timeouts).
+        if (expected_reply_cmd == 0x01 && status == 0x03 && setup_done)
+        {
+            last_valid_frame_ms = millis();
+            return;
+        }
 
-	void cmd_handler(String cmd)
-	{
-		if (cmd.length() < 10)
-			return;
+        const byte replied_cmd = expected_reply_cmd;
+        if (!setup_done)
+            setup_on_ack(replied_cmd, status);
+        if (replied_cmd == 0x01)
+            inventory_timeouts = 0;
+        link_release();
+    }
 
-		if (debug_mode)
-			myserial.write("[ DEBUG ] <- " + cmd);
+    void check_link_timeouts()
+    {
+        if (answer_rec || expected_reply_cmd == 0x00)
+            return;
 
-		String status = cmd.substring(2, 4);
-		String reader_cmd = cmd.substring(4, 6);
+        const unsigned long now = millis();
 
-		if (status == "00")
-		{
-			// ── Setup step advancement ─────────────────────────────────────────
-			// Wrapped in !setup_done so stale responses in flight after a
-			// timeout-restart never corrupt the step counter. Per-command step
-			// guards prevent out-of-order responses from skipping steps.
-			if (!setup_done)
-			{
-				if (reader_cmd == "21" && step == 0)
-				{
-					if (cmd.substring(13, 14) == "1")
-						one_ant = true;
-					else
-						one_ant = false;
-					myserial.write("#ONE_ANT:" + String(one_ant));
-					step = 1;
-				}
-				else if (reader_cmd == "24" && step == 1)
-					step = 2;
-				else if (reader_cmd == "22" && step == 2)
-					step = 3;
-				else if (reader_cmd == "76" && step == 3)
-					step = 4;
-				else if (reader_cmd == "75" && step == 4)
-					step = 5;
-				else if (reader_cmd == "ea")
-				{
-					if (step == 5)
-						step = 6;
-					else if (step == 6)
-						step = 7;
-					else if (step == 11)
-						step = 12;
-				}
-				else if (reader_cmd == "66" && step == 7)
-					step = 8;
-				else if (reader_cmd == "25" && step == 8)
-					step = 9;
-				else if (reader_cmd == "48" && step == 9)
-					step = 10;
-				else if (reader_cmd == "7b" && step == 10)
-					step = 11;
-				else if (reader_cmd == "79" && step == 12)
-					step = 13;
-				else if (reader_cmd == "7f")
-				{
-					if (step == 13)
-						step = 14;
-					else if (step == 14)
-						step = 15;
-				}
-				else if (reader_cmd == "3f" && step == 15)
-					step = 16;
-				else if (reader_cmd == "2f" && step == 16)
-					step = 17;
-			}
+        // Rajada de inventario (status 0x03) sem frame final: fecha apos um curto silencio.
+        if (last_valid_frame_ms > 0)
+        {
+            if (now - last_valid_frame_ms > INVENTORY_BURST_GAP_MS)
+            {
+                inventory_timeouts = 0;
+                link_release();
+            }
+            return;
+        }
 
-			// ── Action responses (always handled, regardless of setup state) ───
-			if (reader_cmd == "01" && cmd.substring(6, 8) == "f8")
-			{
-				myserial.write("#ANT_ERROR: ");
-			}
-			else if (reader_cmd == "06")
-			{
-				if (cmd.substring(6, 8) == "00")
-					myserial.write("#LOCK:OK");
-				else
-					myserial.write("#LOCK:ERROR");
-			}
-			// WRITE
-			else if (reader_cmd == "03" || reader_cmd == "04")
-			{
-				if (cmd.substring(6, 8) == "00")
-					myserial.write("#TAG_WRITE:OK");
-				else
-					myserial.write("#TAG_WRITE:ERROR");
-			}
-			// PROTECTED MODE
-			else if (reader_cmd == "e9")
-			{
-				if (cmd.substring(6, 8) == "00")
-					myserial.write("#TAG_PROTECTED:OK");
-				else
-					myserial.write("#TAG_PROTECTED:ERROR");
-			}
-		}
-		else
-		{
-			return;
-		}
+        if (now - last_wait_cmd_sent_ms <= reply_timeout_ms)
+            return;
 
-		if (reader_cmd == "01")
-		{
-			tag_command(cmd);
-		}
-		else if (reader_cmd == "92")
-		{
-			String current_temp = cmd.substring(cmd.length() - 6, cmd.length() - 4);
-			temperatura = (byte)strtol(current_temp.c_str(), NULL, 16);
-			myserial.write("#TEMPERATURA:" + String(temperatura, DEC));
-		}
-	}
+        const byte cmd = expected_reply_cmd;
 
-	void tag_command(String tag_cmd)
-	{
-		if (!setup_done)
-			return; // Drop inventory frames during setup to avoid setup starvation.
+        if (!setup_done)
+        {
+            // Passo do setup sem resposta: tenta de novo (opcionais sao pulados apos 2 falhas).
+            setup_on_ack(cmd, 0xEF);
+            link_release();
+            return;
+        }
 
-		if (tag_cmd.length() < 18)
-			return;
-		if (!is_hex_string(tag_cmd))
-			return;
+        if (cmd == 0x01)
+        {
+            link_release();
+            inventory_timeouts++;
+            if (inventory_timeouts >= INVENTORY_MAX_TIMEOUTS)
+                restart_setup_after_timeout();
+            return;
+        }
 
-		const int cmd_size = strtol(tag_cmd.substring(0, 2).c_str(), NULL, 16);
+        report_op_failure(cmd, 0xEF);
+        restart_setup_after_timeout();
+    }
 
-		int current_ant = 0;
-		const int ant_positions[3] = {6, 8, 10};
-		for (int i = 0; i < 3; i++)
-		{
-			const int pos = ant_positions[i];
-			if (tag_cmd.length() < pos + 2)
-				continue;
+    // ==================== Tratamento de frames ====================
 
-			const int ant_candidate = strtol(tag_cmd.substring(pos, pos + 2).c_str(), NULL, 16);
-			if (ant_candidate == 1 || ant_candidate == 2 || ant_candidate == 4 || ant_candidate == 8)
-			{
-				current_ant = ant_candidate;
-				break;
-			}
-		}
+    void handle_frame(const byte *frame, int size)
+    {
+        const byte cmd = frame[2];
+        const byte status = frame[3];
+        const byte *data = frame + 4;
+        const int data_len = size - 6; // Len, Adr, reCmd, Status, CRC(2)
 
-		if (current_ant == 0)
-			current_ant = 1;
+        last_rx_valid_ms = millis();
 
-		if (current_ant == 4)
-			current_ant = 3;
-		if (current_ant == 8)
-			current_ant = 4;
+        if (debug_mode)
+            myserial.write("[ DEBUG ] <- " + reader_hex_string(frame, size));
 
-		// treat when no epc is present in the command
-		if (cmd_size == 0x15)
-		{
-			String current_tid = tag_cmd.substring(14, 38);
-			if (!is_hex_string(current_tid))
-				return;
-			if (current_tid.substring(0, 2) != "e2")
-				return;
-			String result = tag_commands.add_tag("000000000000000000000000", current_tid, current_ant, 0);
-			if (result.length() > 0)
-				write_tag(result, "00000000", "tid", current_tid);
-			return;
-		}
+        handle_reply(cmd, status, data, data_len);
+        link_on_frame(cmd, status);
+    }
 
-		const int cmd_len_chars = (cmd_size + 1) * 2;
-		if (cmd_size <= 0 || cmd_len_chars != tag_cmd.length())
-			return;
+    void handle_reply(byte cmd, byte status, const byte *data, int data_len)
+    {
+        // Inventario: sempre processado (inclui frames atrasados de um inventario anterior).
+        if (cmd == 0x01)
+        {
+            handle_inventory(status, data, data_len);
+            return;
+        }
 
-		// Expected frame format (byte-by-byte):
-		// [size] [00] [01] [xx] [xx] [xx] [pc0] [pc1] [epc...] [tid...] [rssi]
-		if (tag_cmd.substring(4, 6) != "01")
-			return;
+        const bool pending_match = (!answer_rec && cmd == expected_reply_cmd);
 
-		// Rule requested: when size = 0x21 => EPC = 24 chars.
-		const int epc_len = (cmd_size - 0x15) * 2;
-		if (epc_len < 4 || epc_len > 48 || (epc_len % 2) != 0 || (epc_len % 4) != 0)
-			return;
+        // ---- Setup: so precisamos dos dados do comando 0x21 ----
+        if (!setup_done)
+        {
+            if (cmd == 0x21 && status == 0x00 && pending_match && step == 0)
+                parse_reader_info(data, data_len, false);
+            return;
+        }
 
-		const int epc_start = 14;
-		const int epc_end = epc_start + epc_len;
-		if (epc_end > tag_cmd.length())
-			return;
+        // ---- Erro de protocolo (comprimento invalido / comando ilegal) ----
+        if (cmd == 0x00 && (status == 0xFD || status == 0xFE))
+        {
+            if (!answer_rec && expected_reply_cmd != 0x00)
+                report_op_failure(expected_reply_cmd, status);
+            return;
+        }
 
-		const String current_epc = tag_cmd.substring(epc_start, epc_end);
-		if (!is_hex_string(current_epc))
-			return;
+        // ---- Falha reportada pelo leitor ----
+        if (status != 0x00)
+        {
+            if (status == 0x26 || status == 0x28)
+                return; // estatistica / heartbeat: nao sao erros
+            if (pending_match || reader_op_label(cmd) != NULL)
+            {
+                const int tag_error = (status == 0xFC && data_len >= 1) ? (int)data[0] : -1;
+                report_op_failure(cmd, status, tag_error);
+            }
+            return;
+        }
 
-		const int tid_start = epc_end;
-		if (tid_start + 24 > tag_cmd.length() - 2)
-			return;
+        // ---- Sucesso ----
+        switch (cmd)
+        {
+        case 0x02:
+        case 0x15:
+        {
+            String read_hex = reader_hex_string(data, data_len);
+            read_hex.toLowerCase();
+            myserial.write("#READ_DATA:OK:" + String(reader_mem_name(current_op_mem)) + ";" + String(current_op_addr) + ";" + read_hex);
+            break;
+        }
+        case 0x03:
+        case 0x04:
+        case 0x10:
+        case 0x16:
+            myserial.write("#TAG_WRITE:OK");
+            break;
+        case 0x05:
+            myserial.write("#KILL:OK");
+            break;
+        case 0x06:
+            myserial.write("#LOCK:OK");
+            break;
+        case 0x07:
+            myserial.write("#ERASE:OK");
+            break;
+        case 0xE9:
+            myserial.write("#TAG_PROTECTED:OK");
+            break;
+        case 0x92:
+            handle_temperature(data, data_len);
+            break;
+        case 0x91:
+            if (data_len >= 1)
+                myserial.write("#RETURN_LOSS:" + String(current_op_addr) + ":" + String(data[0]));
+            break;
+        case 0x7F:
+            if (data_len >= 2)
+                myserial.write("#RF_MODE_READER:" + String(((uint16_t)data[0] << 8) | data[1]));
+            else if (data_len == 1)
+                myserial.write("#RF_MODE_READER:" + String(data[0]));
+            break;
+        case 0x21:
+            parse_reader_info(data, data_len, true);
+            break;
+        default:
+            break;
+        }
+        if (reader_op_label(cmd) != NULL)
+            report_op_context(true);
+    }
 
-		const String current_tid = tag_cmd.substring(tid_start, tid_start + 24);
-		if (!is_hex_string(current_tid))
-			return;
-		if (current_tid.substring(0, 2) != "e2")
-			return;
+    // Resposta do comando 0x21 (12 bytes):
+    // Version(2) Type Tr_Type dmaxfre dminfre Power Scntm Ant Res Res CheckAnt
+    void parse_reader_info(const byte *data, int data_len, bool print)
+    {
+        if (data_len < 3)
+            return;
 
-		int current_rssi = 0;
-		if (tag_cmd.length() >= 2)
-			current_rssi = strtol(tag_cmd.substring(tag_cmd.length() - 6, tag_cmd.length() - 4).c_str(), NULL, 16);
-		current_rssi = abs(128 - current_rssi);
+        reader_info.valid = true;
+        reader_info.fw_major = data[0];
+        reader_info.fw_minor = data[1];
+        reader_info.type = data[2];
+        reader_info.protocols = data_len > 3 ? data[3] : 0;
+        reader_info.freq_max = data_len > 4 ? data[4] : 0;
+        reader_info.freq_min = data_len > 5 ? data[5] : 0;
+        reader_info.power = data_len > 6 ? data[6] : 0;
+        reader_info.scan_time = data_len > 7 ? data[7] : 0;
+        reader_info.ant_mask = data_len > 8 ? data[8] : 0;
+        reader_info.check_ant = data_len > 11 ? data[11] : 0;
 
-		String result = tag_commands.add_tag(current_epc, current_tid, current_ant, current_rssi);
-		if (result.length() > 0)
-			write_tag(result, "00000000", "tid", current_tid);
-	}
+        if (!print)
+        {
+            // Mantem a regra original: o nibble baixo do Type indica leitor de 1 antena.
+            one_ant = (reader_info.type & 0x0F) == 1;
+            myserial.write("#ONE_ANT:" + String(one_ant));
+            return;
+        }
+
+        myserial.write("#READER_INFO:fw=" + String(reader_info.fw_major) + "." + String(reader_info.fw_minor) +
+                       ";type=" + reader_hex2(reader_info.type) +
+                       ";protocols=" + reader_hex2(reader_info.protocols) +
+                       ";freq_max=" + reader_hex2(reader_info.freq_max) +
+                       ";freq_min=" + reader_hex2(reader_info.freq_min) +
+                       ";power=" + String(reader_info.power) +
+                       ";scan_time=" + String(reader_info.scan_time) +
+                       ";ant=" + reader_hex2(reader_info.ant_mask) +
+                       ";check_ant=" + String(reader_info.check_ant));
+    }
+
+    // Resposta 0x92: PlusMinus(1 = positiva) Temp
+    void handle_temperature(const byte *data, int data_len)
+    {
+        if (data_len < 1)
+            return;
+        const byte value = data[data_len - 1];
+        const bool negative = (data_len >= 2 && data[0] == 0x00);
+        temperatura = value;
+        myserial.write("#TEMPERATURA:" + String(negative ? "-" : "") + String(value, DEC));
+    }
+
+    // ==================== Inventario ====================
+
+    // Dados: Ant(mascara) Num { lenbyte, tag[n], RSSI [, fase+freq(7) se bit6] } ...
+    void handle_inventory(byte status, const byte *data, int data_len)
+    {
+        if (!setup_done)
+            return; // descarta frames de inventario durante o setup
+
+        if (status == 0xF8)
+        {
+            myserial.write("#ANT_ERROR: ");
+            return;
+        }
+        if (status < 0x01 || status > 0x04 || data_len < 2)
+            return;
+
+        byte ant = last_inventory_ant;
+        switch (data[0])
+        {
+        case 0x01:
+            ant = 1;
+            break;
+        case 0x02:
+            ant = 2;
+            break;
+        case 0x04:
+            ant = 3;
+            break;
+        case 0x08:
+            ant = 4;
+            break;
+        default:
+            break;
+        }
+
+        const int tag_count = data[1];
+        int pos = 2;
+        for (int i = 0; i < tag_count; i++)
+        {
+            if (pos >= data_len)
+                break;
+            const byte len_byte = data[pos++];
+            const bool has_fast_id = (len_byte & 0x80) != 0;
+            const bool has_phase = (len_byte & 0x40) != 0;
+            const int tag_len = len_byte & 0x3F;
+            const int block_end = pos + tag_len + 1 + (has_phase ? 7 : 0);
+            if (block_end > data_len)
+                break;
+
+            handle_inventory_tag(data + pos, tag_len, has_fast_id, data[pos + tag_len], ant);
+            pos = block_end;
+        }
+    }
+
+    void handle_inventory_tag(const byte *tag, int tag_len, bool has_fast_id, byte raw_rssi, byte ant)
+    {
+        String epc;
+        String tid;
+
+        if (has_fast_id)
+        {
+            // EPC + TID (12 bytes). EPC vazio -> tag sem EPC util (zeros).
+            if (tag_len < 12)
+                return;
+            const int epc_len = tag_len - 12;
+            if (epc_len > 0 && (epc_len < 2 || epc_len > 12 || (epc_len % 2) != 0))
+                return;
+            if (tag[epc_len] != 0xE2)
+                return; // TID de tag Gen2 sempre comeca com 0xE2
+            tid = reader_hex_string(tag + epc_len, 12);
+            epc = (epc_len == 0) ? String("000000000000000000000000") : reader_hex_string(tag, epc_len);
+        }
+        else
+        {
+            if (read_tid)
+                return; // esperava TID (FastID): frame sem TID nao serve
+            if (tag_len < 2 || tag_len > 12 || (tag_len % 2) != 0)
+                return;
+            epc = reader_hex_string(tag, tag_len);
+        }
+
+        const int rssi = abs(128 - (int)raw_rssi);
+        epc.toLowerCase();
+        tid.toLowerCase();
+
+        const String target = tag_commands.add_tag(epc, tid, ant, rssi);
+        if (target.length() > 0)
+        {
+            // Escrita automatica por prefixo: seleciona pela TID (ou pelo EPC se nao houver TID).
+            if (tid.length() > 0)
+                write_tag(target, "00000000", "tid", tid, true);
+            else
+                write_tag(target, "00000000", "epc", epc, true);
+        }
+    }
 };

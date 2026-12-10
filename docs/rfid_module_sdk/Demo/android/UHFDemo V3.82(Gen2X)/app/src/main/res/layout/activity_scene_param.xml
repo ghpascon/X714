@@ -1,0 +1,342 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="vertical" >
+
+    <LinearLayout
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content">
+    </LinearLayout>
+    <ScrollView
+        android:layout_width="fill_parent"
+        android:layout_height="fill_parent"
+        android:scrollbars="vertical" >
+
+        <LinearLayout
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="5dip"
+            android:orientation="vertical" >
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical" >
+
+                <!-- 防冲突参数 -->
+                <TextView
+                    android:id="@+id/sd1"
+                    android:layout_width="fill_parent"
+                    android:background="@color/grayslate"
+                    android:text="@string/scanparam"
+                    android:gravity="center"
+                    android:textSize="20dp"
+                    android:layout_height="35dp"/>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="0dip"
+                        android:layout_height="wrap_content"
+                        android:gravity="right"
+                        android:layout_gravity="center"
+                        android:layout_weight="1"
+                        android:text="Q:" />
+
+                    <Spinner
+                        android:id="@+id/q_spinner"
+                        android:layout_width="0dip"
+                        android:layout_height="@dimen/rm_6c_et_height"
+                        android:layout_weight="2"
+                        android:entries="@array/men_q"
+                        android:gravity="left"  />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="0dip"
+                        android:layout_height="wrap_content"
+                        android:gravity="right"
+                        android:layout_gravity="center"
+                        android:layout_weight="1"
+                        android:text="@string/session" />
+
+                    <Spinner
+                        android:id="@+id/s_spinner"
+                        android:layout_width="0dip"
+                        android:layout_height="@dimen/rm_6c_et_height"
+                        android:layout_weight="2"
+                        android:entries="@array/array_scene_session"
+                        android:gravity="left"  />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content" >
+
+                    <Button
+                        android:id="@+id/btGetQS"
+                        android:layout_width="0dip"
+                        android:layout_height="40dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_weight="1"
+                        android:background="@drawable/color_button_selector"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginRight="10dp"
+                        android:text="@string/getstr" />
+
+                    <Button
+                        android:id="@+id/btSetQS"
+                        android:layout_width="0dip"
+                        android:layout_height="40dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_weight="1"
+                        android:background="@drawable/color_button_selector"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginRight="10dp"
+                        android:text="@string/setstr" />
+                </LinearLayout>
+
+                <!-- 掩码参数 -->
+                <TextView
+                    android:layout_width="fill_parent"
+                    android:background="@color/grayslate"
+                    android:text="@string/maskparam"
+                    android:gravity="center"
+                    android:textSize="20dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_height="35dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginBottom="8dp">
+
+                    <!-- MaskMem -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <RadioGroup
+                            android:id="@+id/group_monza_status"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="0.43"
+                            android:gravity="left"
+                            android:orientation="horizontal" >
+
+                            <RadioButton
+                                android:id="@+id/rb_epc"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="EPC"
+                                android:checked="true"
+                                android:textColor="#333333" />
+
+                            <RadioButton
+                                android:id="@+id/rb_tid"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="TID"
+                                android:layout_marginLeft="10dp"
+                                android:textColor="#333333" />
+
+                            <RadioButton
+                                android:id="@+id/rb_user"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="User"
+                                android:layout_marginLeft="10dp"
+                                android:textColor="#333333" />
+
+
+                        </RadioGroup>
+
+
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/startAddr"/>
+                        <EditText
+                            android:id="@+id/et_mask_address"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="0"
+                            android:inputType="number"/>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="masklen:"/>
+                        <EditText
+                            android:id="@+id/et_mask_length"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="0"
+                            android:inputType="number"/>
+
+
+
+                    </LinearLayout>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/maskdata"/>
+                    <EditText
+                        android:id="@+id/et_mask_data"
+                        android:layout_width="fill_parent"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content" >
+
+                    <Button
+                        android:id="@+id/btGetParam"
+                        android:layout_width="0dip"
+                        android:layout_height="40dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_weight="1"
+                        android:background="@drawable/color_button_selector"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginRight="10dp"
+                        android:text="@string/getstr" />
+
+                    <Button
+                        android:id="@+id/btSetParam"
+                        android:layout_width="0dip"
+                        android:layout_height="40dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_weight="1"
+                        android:background="@drawable/color_button_selector"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginRight="10dp"
+                        android:text="@string/setstr" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/sd3"
+                    android:layout_width="fill_parent"
+                    android:layout_height="10dp"/>
+
+                <!-- 自定义profile参数 -->
+                <TextView
+                    android:layout_width="fill_parent"
+                    android:background="@color/grayslate"
+                    android:text="@string/customprofile"
+                    android:gravity="center"
+                    android:textSize="20dp"
+                    android:layout_height="35dp"/>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="0dip"
+                        android:layout_height="wrap_content"
+                        android:gravity="right"
+                        android:layout_gravity="center"
+                        android:layout_weight="1"
+                        android:text="Profile1:" />
+
+                    <Spinner
+                        android:id="@+id/pro1_spinner"
+                        android:layout_width="0dip"
+                        android:layout_height="@dimen/rm_6c_et_height"
+                        android:layout_weight="2"
+                        android:gravity="left"  />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="0dip"
+                        android:layout_height="wrap_content"
+                        android:gravity="right"
+                        android:layout_gravity="center"
+                        android:layout_weight="1"
+                        android:text="Profile2:" />
+
+                    <Spinner
+                        android:id="@+id/pro2_spinner"
+                        android:layout_width="0dip"
+                        android:layout_height="@dimen/rm_6c_et_height"
+                        android:layout_weight="2"
+                        android:gravity="left"  />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:layout_width="0dip"
+                        android:layout_height="wrap_content"
+                        android:gravity="right"
+                        android:layout_gravity="center"
+                        android:layout_weight="1"
+                        android:text="Profile3:" />
+
+                    <Spinner
+                        android:id="@+id/pro3_spinner"
+                        android:layout_width="0dip"
+                        android:layout_height="@dimen/rm_6c_et_height"
+                        android:layout_weight="2"
+                        android:gravity="left"  />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="fill_parent"
+                    android:layout_height="wrap_content" >
+
+                    <Button
+                        android:id="@+id/btGetCust"
+                        android:layout_width="0dip"
+                        android:layout_height="40dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_weight="1"
+                        android:background="@drawable/color_button_selector"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginRight="10dp"
+                        android:text="@string/getstr" />
+
+                    <Button
+                        android:id="@+id/btSetCust"
+                        android:layout_width="0dip"
+                        android:layout_height="40dp"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_weight="1"
+                        android:background="@drawable/color_button_selector"
+                        android:layout_marginLeft="10dp"
+                        android:layout_marginRight="10dp"
+                        android:text="@string/setstr" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+
+
+</LinearLayout>

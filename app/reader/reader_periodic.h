@@ -1,12 +1,9 @@
-class periodic_commands_reader : public commands_reader
+class periodic_commands_reader : public virtual commands_reader
 {
 public:
-	void get_temp()
-	{
-		byte temp[] = {0x04, 0xff, 0x92};
-		crcValue = uiCrc16Cal(temp, sizeof(temp));
-		crc1 = crcValue & 0xFF;
-		crc2 = (crcValue >> 8) & 0xFF;
-		write_bytes(temp, sizeof(temp), crc1, crc2);
-	}
+    // Le a temperatura do modulo (resposta: #TEMPERATURA:<valor>).
+    void get_temp()
+    {
+        enqueue_frame(ReaderFrame(0x92), true, true);
+    }
 };

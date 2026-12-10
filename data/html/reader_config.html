@@ -34,9 +34,7 @@
 
               <tbody>
                 <tr>
-                  <td>
-                    <label>SESSION:</label>
-                  </td>
+                  <td><label>SESSION:</label></td>
                   <td>
                     <select id="session" name="select_session">
                       <option value="0">0</option>
@@ -52,10 +50,123 @@
                   <td>
                     <input
                       class="placeholder_style"
-                      type="text"
-                      name="gpi_stop_delay"
+                      type="number"
+                      min="0"
                       id="gpi_stop_delay"
                     />
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><label>READ INTERVAL (ms, min 50):</label></td>
+                  <td>
+                    <input
+                      class="placeholder_style"
+                      type="number"
+                      min="50"
+                      id="read_interval"
+                    />
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><label>RF MODE:</label></td>
+                  <td>
+                    <select id="rf_mode"></select>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><label>READ TID (OFF = SO EPC):</label></td>
+                  <td>
+                    <select id="read_tid">
+                      <option value="true">ON</option>
+                      <option value="false">OFF</option>
+                    </select>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><label>Q VALUE (0-15):</label></td>
+                  <td>
+                    <input
+                      class="placeholder_style"
+                      type="number"
+                      min="0"
+                      max="15"
+                      id="q_value"
+                    />
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><label>INVENTORY TARGET:</label></td>
+                  <td>
+                    <select id="inv_target">
+                      <option value="a">A</option>
+                      <option value="b">B</option>
+                    </select>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><label>SCAN TIME (x100 ms, 0-255):</label></td>
+                  <td>
+                    <input
+                      class="placeholder_style"
+                      type="number"
+                      min="0"
+                      max="255"
+                      id="scan_time"
+                    />
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><label>INVENTORY MASK:</label></td>
+                  <td>
+                    <input
+                      class="placeholder_style"
+                      type="text"
+                      id="inv_mask"
+                      placeholder="off ou epc;32;e280"
+                    />
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><label>WRITE RETRY (0-7):</label></td>
+                  <td>
+                    <input
+                      class="placeholder_style"
+                      type="number"
+                      min="0"
+                      max="7"
+                      id="write_retry"
+                    />
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><label>WRITE POWER (dBm, 0 = AUTO):</label></td>
+                  <td>
+                    <input
+                      class="placeholder_style"
+                      type="number"
+                      min="0"
+                      max="33"
+                      id="write_power"
+                    />
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><label>ANTENNA CHECK:</label></td>
+                  <td>
+                    <select id="ant_check">
+                      <option value="false">OFF</option>
+                      <option value="true">ON</option>
+                    </select>
                   </td>
                 </tr>
               </tbody>
@@ -74,6 +185,7 @@
 
       <div class="container1">
         <button onclick="window.location.href = '/reader'">READER</button>
+        <button onclick="window.location.href = '/tag_tools'">TAG TOOLS</button>
       </div>
 
       <div class="container1">
@@ -82,6 +194,26 @@
 
       <div class="container1">
         <table class="table_2" id="dataTable">
+          <thead>
+            <tr>
+              <th>PARAMETER</th>
+              <th>VALUE</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="container1">
+        <h1>READER MODULE</h1>
+      </div>
+
+      <div class="container1">
+        <button onclick="refreshReaderInfo()">REFRESH INFO</button>
+      </div>
+
+      <div class="container1">
+        <table class="table_2" id="infoTable">
           <thead>
             <tr>
               <th>PARAMETER</th>
@@ -102,17 +234,66 @@
       banner.classList.add(isError ? "error" : "ok");
     }
 
-    function loadConfig() {
-      fetch("/api/v1/reader/config")
-        .then((response) => response.json())
-        .then((responseJson) => {
-          const data = responseJson.data || {};
-          document.getElementById("session").value = data.session;
-          document.getElementById("gpi_stop_delay").value = data.gpi_stop_delay;
-        })
-        .catch((error) => {
-          console.error("Error fetching session data:", error);
+    function fillRows(tableId, rows) {
+      const tbody = document
+        .getElementById(tableId)
+        .getElementsByTagName("tbody")[0];
+      tbody.innerHTML = "";
+      rows.forEach((row) => {
+        const tr = document.createElement("tr");
+        row.forEach((cell) => {
+          const td = document.createElement("td");
+          td.textContent = cell;
+          tr.appendChild(td);
         });
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function loadRfModes() {
+      try {
+        const response = await fetch("/api/v1/reader/rf-modes");
+        const json = await response.json();
+        const select = document.getElementById("rf_mode");
+        (json.data || []).forEach((mode, index) => {
+          const description = (json.descriptions || [])[index] || "";
+          const label =
+            mode === json.default
+              ? mode + " (padrao) - " + description
+              : mode + " - " + description;
+          select.add(new Option(label, String(mode)));
+        });
+      } catch (error) {
+        console.error("Error fetching rf modes:", error);
+      }
+    }
+
+    function applyConfigToForm(data) {
+      const set = (id, value) => {
+        document.getElementById(id).value = String(value);
+      };
+      set("session", data.session);
+      set("gpi_stop_delay", data.gpi_stop_delay);
+      set("read_interval", data.read_interval);
+      set("rf_mode", data.rf_mode);
+      set("read_tid", data.read_tid);
+      set("q_value", data.q_value);
+      set("inv_target", data.inv_target);
+      set("scan_time", data.scan_time);
+      set("inv_mask", data.inv_mask);
+      set("write_retry", data.write_retry);
+      set("write_power", data.write_power);
+      set("ant_check", data.ant_check);
+    }
+
+    async function loadConfig() {
+      try {
+        const response = await fetch("/api/v1/reader/config");
+        const json = await response.json();
+        applyConfigToForm(json.data || {});
+      } catch (error) {
+        console.error("Error fetching config:", error);
+      }
     }
 
     document
@@ -120,14 +301,24 @@
       .addEventListener("submit", async function (event) {
         event.preventDefault();
         try {
+          const num = (id) => Number(document.getElementById(id).value || 0);
+          const text = (id) => document.getElementById(id).value;
           const response = await fetch("/api/v1/reader/config", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              session: Number(document.getElementById("session").value),
-              gpi_stop_delay: Number(
-                document.getElementById("gpi_stop_delay").value || 0,
-              ),
+              session: num("session"),
+              gpi_stop_delay: num("gpi_stop_delay"),
+              read_interval: num("read_interval"),
+              rf_mode: num("rf_mode"),
+              read_tid: text("read_tid") === "true",
+              q_value: num("q_value"),
+              inv_target: text("inv_target"),
+              scan_time: num("scan_time"),
+              inv_mask: text("inv_mask").trim() || "off",
+              write_retry: num("write_retry"),
+              write_power: num("write_power"),
+              ant_check: text("ant_check") === "true",
             }),
           });
           const json = await response.json();
@@ -141,39 +332,88 @@
         }
       });
 
-    function update_html() {
-      update_elements();
+    async function sendCommand(cmd) {
+      const response = await fetch("/api/v1/reader/command", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cmd }),
+      });
+      const json = await response.json();
+      if (!response.ok || json.status !== "ok") {
+        throw new Error(json.message || "falha ao enviar comando");
+      }
     }
-    loadConfig();
-    update_html();
-    setInterval(update_html, 1000);
+
+    async function refreshReaderInfo() {
+      try {
+        await sendCommand("#get_reader_info");
+        await sendCommand("#get_temp");
+        setStatus("Consulta enviada ao módulo.", false);
+        setTimeout(update_info, 600);
+      } catch (error) {
+        setStatus("Erro ao consultar módulo: " + error, true);
+      }
+    }
+
+    function update_info() {
+      fetch("/api/v1/reader/info")
+        .then((response) => response.json())
+        .then((responseJson) => {
+          const d = responseJson.data || {};
+          const hex = (v) =>
+            "0x" +
+            Number(v ?? 0)
+              .toString(16)
+              .toUpperCase()
+              .padStart(2, "0");
+          const rows = [["SETUP", d.setup_done ? "DONE" : "RUNNING"]];
+          if (d.valid) {
+            rows.push(
+              ["FIRMWARE", String(d.fw)],
+              ["TYPE", hex(d.type)],
+              ["PROTOCOLS", hex(d.protocols)],
+              ["FREQ MAX / MIN", hex(d.freq_max) + " / " + hex(d.freq_min)],
+              ["POWER", String(d.power) + " dBm"],
+              ["SCAN TIME", String(d.scan_time)],
+              ["ANTENNAS (MASK)", hex(d.ant_mask)],
+              ["ANTENNA CHECK", String(d.check_ant)],
+            );
+          } else {
+            rows.push(["INFO", "use REFRESH INFO"]);
+          }
+          rows.push(["TEMPERATURE", String(d.temperature ?? "-") + " C"]);
+          fillRows("infoTable", rows);
+        })
+        .catch((error) => console.error("Error fetching info:", error));
+    }
 
     function update_elements() {
       fetch("/api/v1/reader/config")
         .then((response) => response.json())
         .then((responseJson) => {
-          const data = responseJson.data || {};
-          const tbody = document
-            .getElementById("dataTable")
-            .getElementsByTagName("tbody")[0];
-          tbody.innerHTML = "";
-
-          const rows = [
-            ["SESSION", String(data.session ?? "-")],
-            ["GPI STOP DELAY", String(data.gpi_stop_delay ?? "-") + " ms"],
-          ];
-
-          rows.forEach((row) => {
-            let tr = document.createElement("tr");
-            row.forEach((cell) => {
-              let td = document.createElement("td");
-              td.textContent = cell;
-              tr.appendChild(td);
-            });
-            tbody.appendChild(tr);
-          });
+          const d = responseJson.data || {};
+          fillRows("dataTable", [
+            ["SESSION", String(d.session ?? "-")],
+            ["GPI STOP DELAY", String(d.gpi_stop_delay ?? "-") + " ms"],
+            ["READ INTERVAL", String(d.read_interval ?? "-") + " ms"],
+            ["RF MODE", String(d.rf_mode ?? "-")],
+            ["READ TID", d.read_tid ? "ON" : "OFF"],
+            ["Q VALUE", String(d.q_value ?? "-")],
+            ["INVENTORY TARGET", String(d.inv_target ?? "-").toUpperCase()],
+            ["SCAN TIME", String(d.scan_time ?? "-")],
+            ["INVENTORY MASK", String(d.inv_mask ?? "-")],
+            ["WRITE RETRY", String(d.write_retry ?? "-")],
+            ["WRITE POWER", d.write_power ? d.write_power + " dBm" : "AUTO"],
+            ["ANTENNA CHECK", d.ant_check ? "ON" : "OFF"],
+          ]);
         })
         .catch((error) => console.error("Error fetching data:", error));
     }
+
+    loadRfModes().then(loadConfig);
+    update_elements();
+    update_info();
+    setInterval(update_elements, 2000);
+    setInterval(update_info, 3000);
   </script>
 </html>

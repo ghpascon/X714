@@ -29,6 +29,19 @@ PINS pins;
 READER reader_module;
 int read_interval = 100;
 
+// Parametros configuraveis do leitor (persistidos em config.txt)
+uint16_t rf_mode = 5;       // perfil RF (comando 0x7F). Padrao: 5
+bool read_tid = true;       // true: inventario EPC+TID (FastID); false: somente EPC
+byte q_value = 4;           // Q inicial do inventario (0..15)
+byte inv_target = 0;        // Target do inventario: 0 = A, 1 = B
+byte scan_time = 0;         // tempo maximo do inventario (x100ms). 0 = padrao do leitor
+byte inv_mask_mem = 0;      // mascara do inventario: 0 = off, 1 = EPC, 2 = TID, 3 = USER
+uint16_t inv_mask_addr = 0; // endereco (bits) inicial da mascara
+String inv_mask_data = "";  // dados da mascara em hexadecimal
+byte write_retry = 3;       // tentativas de escrita do leitor (0..7)
+byte write_power = 0;       // potencia de escrita (dBm). 0 = automatica
+bool ant_check = false;     // verificacao de antena (comando 0x66)
+
 // ==================== Servidor Web ====================
 WEB_SERVER web_server;
 WEBHOOK webhook;

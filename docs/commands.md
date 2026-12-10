@@ -55,15 +55,15 @@ Exemplo valido:
 
 ### Leitura de tags e buffer
 
-| Comando                      | Descricao                                 | Resposta                                             |
-| ---------------------------- | ----------------------------------------- | ---------------------------------------------------- |
-| `#read:on` ou `readtag on`   | Liga leitura                              | `#READ:ON` (evento) e limpeza de buffer              |
-| `#read:off` ou `readtag off` | Desliga leitura                           | `#READ:OFF` (evento)                                 |
-| `#get_tags`                  | Lista EPCs em buffer                      | `#tags:@EPC1@EPC2...` e depois `#TAGS_CLEARED`       |
-| `#get_tags_all`              | Lista EPC/TID/ANT/RSSI                    | #tags:@EPC\|TID\|ANT\|RSSI... e depois #TAGS_CLEARED |
-| `#clear`                     | Limpa buffer de tags                      | `#TAGS_CLEARED`                                      |
-| `initreadtag:on`             | Habilita leitura automatica no boot/fluxo | `#INIT_READ_TAG:on`                                  |
-| `initreadtag:off`            | Desabilita leitura automatica             | `#INIT_READ_TAG:off`                                 |
+| Comando                      | Descricao                                 | Resposta                                                      |
+| ---------------------------- | ----------------------------------------- | ------------------------------------------------------------- |
+| `#read:on` ou `readtag on`   | Liga leitura                              | `#READ:ON` (evento, so se o estado mudou) e limpeza de buffer |
+| `#read:off` ou `readtag off` | Desliga leitura                           | `#READ:OFF` (evento, so se o estado mudou)                    |
+| `#get_tags`                  | Lista EPCs em buffer                      | `#tags:@EPC1@EPC2...` e depois `#TAGS_CLEARED`                |
+| `#get_tags_all`              | Lista EPC/TID/ANT/RSSI                    | #tags:@EPC\|TID\|ANT\|RSSI... e depois #TAGS_CLEARED          |
+| `#clear`                     | Limpa buffer de tags                      | `#TAGS_CLEARED`                                               |
+| `initreadtag:on`             | Habilita leitura automatica no boot/fluxo | `#INIT_READ_TAG:on`                                           |
+| `initreadtag:off`            | Desabilita leitura automatica             | `#INIT_READ_TAG:off`                                          |
 
 ### Escrita e protecao de tags
 
@@ -83,34 +83,114 @@ Observacoes de validacao:
 - `#write` valida hex e tamanho multiplo de 4 caracteres para campos hex.
 - `#change_password` exige EPC com 24 hex e senhas com 8 hex.
 
+### Operacoes avancadas sobre tags (leitura/escrita de bloco, lock, kill, erase)
+
+Parametros:
+
+- `MEM`: `reserved` (ou `0`), `epc` (`1`), `tid` (`2`), `user` (`3`).
+- `ADDR` / `WORDS`: enderecos e quantidades em palavras de 16 bits (decimal).
+- `PWD`: senha de acesso com 8 hex (`00000000` se a tag nao tiver senha).
+- `TYPE;VALUE`: filtro da tag alvo, `epc;[EPC]` ou `tid;[TID 24 hex]`.
+- `AREA` do lock: `kill`, `access`, `epc`, `tid`, `user`.
+- `PROTECT` do lock: `open`, `permopen`, `password`, `permlock`.
+
+| Comando                                                              | Descricao                                                    | Resposta                                         |
+| -------------------------------------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------ |
+| `#read_data:[MEM];[ADDR];[WORDS];[PWD];[TYPE];[VALUE]`               | Le um bloco de memoria da tag                                | `#READ_DATA:OK:[mem];[addr];[hex]`               |
+| `#write_block:[MEM];[ADDR];[HEX];[PWD];[TYPE];[VALUE]`               | Escreve bloco (HEX multiplo de 4 chars) em reserved/epc/user | `#TAG_WRITE:OK` ou `#TAG_WRITE:ERROR:[motivo]`   |
+| `#erase:[MEM];[ADDR];[WORDS];[PWD];[TYPE];[VALUE]`                   | Apaga (zera) bloco de memoria                                | `#ERASE:OK` ou `#ERASE:ERROR`                    |
+| `#lock:[AREA];[PROTECT];[PWD];[TYPE];[VALUE]`                        | Bloqueia/desbloqueia area da tag                             | `#LOCK:OK` ou `#LOCK:ERROR`                      |
+| `#kill:[KILL_PWD];[TYPE];[VALUE];confirm`                            | Mata a tag (IRREVERSIVEL)                                    | `#KILL:OK` ou `#KILL:ERROR`                      |
+| `#write_lock:[NEW_EPC];[CUR_PWD];[TYPE];[VALUE];[NEW_PWD][;[AREAS]]` | Grava senha + EPC e trava, em sequencia                      | `#WRITE_LOCK:OK` ou `#WRITE_LOCK:ERROR:[motivo]` |
+
+`#write_lock`: `AREAS` e uma lista (`epc`, `access`, `user`, separada por virgula; padrao `epc,access`). Sequencia: grava `NEW_PWD` como access password, grava o EPC novo e aplica lock `password` em cada area (usando `NEW_PWD`). Cada passo responde `#TAG_WRITE:OK`/`#LOCK:OK`; se um passo falhar os seguintes sao cancelados e vem `#WRITE_LOCK:ERROR:step=[n]/[total]`. `NEW_PWD` nao pode ser `00000000`. Para regravar depois: `#lock:epc;open;[NEW_PWD];epc;[NEW_EPC]` (e `access;open` se travou o access) e use `[NEW_PWD]` nos comandos de escrita.
+
+Identificacao da tag: apos cada resposta de operacao de tag (`#READ_DATA`, `#TAG_WRITE`, `#LOCK`, `#KILL`, `#ERASE`, `#TAG_PROTECTED`, inclusive em erro) o firmware emite `#TAG_INFO:op=[op];[step=n/total;action=...;]target=[epc|tid];[epc|tid]=[VALOR];...` (sem senhas), ex.: `#TAG_INFO:op=write_block;target=tid;tid=E2801170200000000000AAAA;mem=user;addr=0;words=2`.
+
+Observacoes:
+
+- `kill` exige `;confirm` no final. `lock` com `permlock` ou `permopen` (permanente/irreversivel) tambem exige `;confirm`.
+- Em falha, alem de `#<OP>:ERROR`, e emitida a linha `#READER_ERROR:[cmd]:[status]:[nome]` (com `:[codigo]:[nome]` da tag quando o leitor informa, ex.: senha incorreta, memoria bloqueada).
+- O filtro por TID usa mascara sobre a memoria TID da tag (12 bytes).
+- Operacoes de tag sao enfileiradas e executadas fora da janela de inventario.
+
+Exemplos:
+
+```text
+#read_data:user;0;4;00000000;epc;E2801170200000000000AAAA
+#write_block:user;0;11223344;00000000;tid;E2801170200000000000AAAA
+#lock:user;password;00000000;epc;E2801170200000000000AAAA
+#kill:12345678;epc;E2801170200000000000AAAA;confirm
+#erase:user;0;2;00000000;epc;E2801170200000000000AAAA
+```
+
+### Parametros de leitura, RF mode e escrita
+
+Salvos em `config.txt`. Os que alteram o setup do modulo (`rf_mode`, `write_retry`, `write_power`, `ant_check`) reaplicam o setup automaticamente.
+
+| Comando                                                                          | Descricao                                                                                                           | Resposta                                                        |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `#rf_mode:[N]`                                                                   | Define o RF mode (padrao `5`); valores validos em `#rf_modes`                                                       | `#RF_MODE:[n]`                                                  |
+| `#get_rf_mode`                                                                   | Mostra o valor local e consulta o ativo no modulo                                                                   | `#RF_MODE:[n]` e `#RF_MODE_READER:[n]`                          |
+| `#rf_modes`                                                                      | Lista RF modes validos                                                                                              | `#RF_MODES:[n1],[n2],...`                                       |
+| `#rf_modes_info`                                                                 | Lista cada RF mode com descricao (modulacao, Tari, LF, codificacao)                                                 | `#RF_MODE_INFO:[n]=[descricao]` por linha e `#RF_MODE_INFO:END` |
+| `#read_tid:on/off`                                                               | Inventario le EPC+TID (`on`) ou somente EPC (`off`; chave da tag passa a ser o EPC)                                 | `#READ_TID:on/off`                                              |
+| `#q_value:[0-15]`                                                                | Valor Q inicial do inventario                                                                                       | `#Q_VALUE:[n]`                                                  |
+| `#inv_target:a/b`                                                                | Target do inventario                                                                                                | `#INV_TARGET:A/B`                                               |
+| `#scan_time:[0-255]`                                                             | Tempo de varredura por antena (x100 ms; 0 = minimo)                                                                 | `#SCAN_TIME:[n]`                                                |
+| `#inv_mask:[epc/tid/user];[HEX]` ou `#inv_mask:[epc/tid/user];[ADDR_BITS];[HEX]` | Filtro (mascara) no inventario; tamanho em bits calculado pelo HEX (4 bits/caractere); sem ADDR: epc=32, tid/user=0 | `#INV_MASK:[mem];[addr];[hex]`                                  |
+| `#inv_mask:off`                                                                  | Remove filtro                                                                                                       | `#INV_MASK:off`                                                 |
+| `#get_inventory_config`                                                          | Resumo da configuracao de inventario                                                                                | `#INVENTORY_CONFIG:rf_mode=..;read_tid=..;...`                  |
+| `#write_retry:[0-7]`                                                             | Tentativas de escrita do modulo                                                                                     | `#WRITE_RETRY:[n]`                                              |
+| `#write_power:auto/[dBm]`                                                        | Potencia dedicada para escrita (`auto` = a de leitura)                                                              | `#WRITE_POWER:auto/[n]`                                         |
+| `#ant_check:on/off`                                                              | Verificacao de antena conectada                                                                                     | `#ANT_CHECK:on/off`                                             |
+| `#get_reader_config`                                                             | Mostra todos os parametros acima                                                                                    | uma linha por parametro                                         |
+| `#get_reader_info`                                                               | Firmware, tipo, faixa de frequencia, potencia e antenas do modulo                                                   | `#READER_INFO:fw=..;type=..;...`                                |
+| `#get_temp`                                                                      | Temperatura do modulo                                                                                               | `#TEMPERATURA:[valor]`                                          |
+| `#read_interval:[MS]`                                                            | Intervalo minimo entre envios da mesma tag (minimo 50 ms)                                                           | `#READ_INTERVAL:[ms]`                                           |
+| `#get_read_interval`                                                             | Le o intervalo de leitura                                                                                           | `#READ_INTERVAL:[ms]`                                           |
+| `#get_config`                                                                    | Dump de todas as variaveis configuraveis (sem senhas)                                                               | `#CFG:[chave]=[valor]` por linha e `#CFG:END`                   |
+
+Exemplos:
+
+```text
+#read_tid:off
+#q_value:6#inv_target:b#scan_time:5
+#inv_mask:epc;e280
+#rf_mode:5
+```
+
 ### Potencia, sessao, antena e modo
 
-| Comando                                  | Descricao                                                                   | Resposta                                     |
-| ---------------------------------------- | --------------------------------------------------------------------------- | -------------------------------------------- |
-| `#get_power`                             | Le potencia atual da antena 1                                               | `#ANT_POWER:[valor]`                         |
-| `#read_power:[VALOR]`                    | Define potencia de leitura global                                           | `#READ_POWER:[valor]` e `#POWER:[valor]`     |
-| `readpower:[VALOR]`                      | Alias para potencia de leitura                                              | `#READ_POWER:[valor]`                        |
-| `#get_session`                           | Le sessao atual                                                             | `#SESSION:[valor]`                           |
-| `#session:[VALOR]`                       | Define sessao                                                               | `#SESSION:[valor]`                           |
-| `gen2session:[VALOR]`                    | Alias legacy de sessao                                                      | `#GEN2_SESSION:[valor]`                      |
-| `#set_ant:[N],[ATIVO],[POTENCIA],[RSSI]` | Configura antena                                                            | `#ANT_CONFIGURED:N,on/off,power,rssi`        |
-| `#setup_reader`                          | Reinicia sequencia de setup do modulo reader                                | `#SETUP_STARTED` (e depois eventos de setup) |
-| `readmode hid`                           | Saida em modo teclado                                                       | `#READ_MODE:HID`                             |
-| `readmode normal`                        | Saida normal (USB CDC)                                                      | `#READ_MODE:USB`                             |
-| `#buzzer:on` / `#buzzer:off`             | Liga/desliga buzzer                                                         | `#BUZZER:on/off`                             |
-| `#buzzer_pwm:on` / `#buzzer_pwm:off`     | Buzzer passivo (PWM/tom) ou ativo (nivel DC)                                | `#BUZZER_PWM:on/off`                         |
-| `#set_buzzer_freq:[100-10000]`           | Frequencia do tom (Hz) quando `buzzer_pwm` ligado                           | `#BUZZER_FREQ:[hz]`                          |
-| `#get_buzzer_freq`                       | Le a frequencia do buzzer                                                   | `#BUZZER_FREQ:[hz]`                          |
-| `#decode_gtin:on` / `#decode_gtin:off`   | Liga/desliga conversao EPC para GTIN                                        | `#DECODE_GTIN:on/off`                        |
-| `#keyboard:on` / `#keyboard:off`         | Liga/desliga envio em teclado HID                                           | `#KEYBOARD:on/off`                           |
-| `#always_send:on` / `#always_send:off`   | Forca envio continuo de tags                                                | `#ALWAYS_SEND:on/off`                        |
-| `#simple_send:on` / `#simple_send:off`   | Envio simplificado de tag                                                   | `#SIMPLE_SEND:on/off`                        |
-| `#simple_send_format:[INICIO];[FIM]`     | Define recorte EPC (fim exclusivo); aceita `rchlo` e `renner` (SKU decimal) | `#SIMPLE_SEND_FORMAT:[inicio];[fim]`         |
-| `#get_simple_send_format`                | Le o formato de envio simplificado                                          | `#SIMPLE_SEND_FORMAT:[inicio];[fim]`         |
-| `#gpi_start:on` / `#gpi_start:off`       | Modo GPI controla leitura ou apenas reporta entradas                        | `#GPI_START:on/off`                          |
-| `#gpi_stop_delay:[MS]`                   | Delay de parada GPI                                                         | sem resposta                                 |
-| `#measure_rl:[ANT]`                      | Mede RL com frequencia padrao                                               | sem resposta textual garantida               |
-| `#measure_rl:[ANT],[FREQ]`               | Mede RL em frequencia especifica                                            | sem resposta textual garantida               |
+| Comando                                    | Descricao                                                                   | Resposta                                          |
+| ------------------------------------------ | --------------------------------------------------------------------------- | ------------------------------------------------- |
+| `#get_power`                               | Le potencia atual da antena 1                                               | `#ANT_POWER:[valor]`                              |
+| `#read_power:[VALOR]`                      | Define potencia de leitura global                                           | `#READ_POWER:[valor]` e `#POWER:[valor]`          |
+| `readpower:[VALOR]`                        | Alias para potencia de leitura                                              | `#READ_POWER:[valor]`                             |
+| `#get_session`                             | Le sessao atual                                                             | `#SESSION:[valor]`                                |
+| `#session:[VALOR]`                         | Define sessao                                                               | `#SESSION:[valor]`                                |
+| `gen2session:[VALOR]`                      | Alias legacy de sessao                                                      | `#GEN2_SESSION:[valor]`                           |
+| `#set_ant:[N],[ATIVO],[POTENCIA],[RSSI]`   | Configura antena                                                            | `#ANT_CONFIGURED:N,on/off,power,rssi`             |
+| `#setup_reader`                            | Reinicia sequencia de setup do modulo reader                                | `#SETUP_STARTED` (e depois eventos de setup)      |
+| `readmode hid`                             | Saida em modo teclado                                                       | `#READ_MODE:HID`                                  |
+| `readmode normal`                          | Saida normal (USB CDC)                                                      | `#READ_MODE:USB`                                  |
+| `#buzzer:on` / `#buzzer:off`               | Liga/desliga buzzer                                                         | `#BUZZER:on/off`                                  |
+| `#buzzer_pwm:on` / `#buzzer_pwm:off`       | Buzzer passivo (PWM/tom) ou ativo (nivel DC)                                | `#BUZZER_PWM:on/off`                              |
+| `#set_buzzer_freq:[100-10000]`             | Frequencia do tom (Hz) quando `buzzer_pwm` ligado                           | `#BUZZER_FREQ:[hz]`                               |
+| `#get_buzzer_freq`                         | Le a frequencia do buzzer                                                   | `#BUZZER_FREQ:[hz]`                               |
+| `#decode_gtin:on` / `#decode_gtin:off`     | Liga/desliga conversao EPC para GTIN                                        | `#DECODE_GTIN:on/off`                             |
+| `#keyboard:on` / `#keyboard:off`           | Liga/desliga envio em teclado HID                                           | `#KEYBOARD:on/off`                                |
+| `#always_send:on` / `#always_send:off`     | Forca envio continuo de tags                                                | `#ALWAYS_SEND:on/off`                             |
+| `#simple_send:on` / `#simple_send:off`     | Envio simplificado de tag                                                   | `#SIMPLE_SEND:on/off`                             |
+| `#simple_send_format:[INICIO];[FIM]`       | Define recorte EPC (fim exclusivo); aceita `rchlo` e `renner` (SKU decimal) | `#SIMPLE_SEND_FORMAT:[inicio];[fim]`              |
+| `#get_simple_send_format`                  | Le o formato de envio simplificado                                          | `#SIMPLE_SEND_FORMAT:[inicio];[fim]`              |
+| `#gpi_start:on` / `#gpi_start:off`         | Modo GPI controla leitura ou apenas reporta entradas                        | `#GPI_START:on/off`                               |
+| `#gpi_stop_delay:[MS]`                     | Delay de parada GPI                                                         | `#GPI_STOP_DELAY:[ms]`                            |
+| `#start_reading:on` / `#start_reading:off` | Leitura automatica (tambem liga/desliga a leitura atual)                    | `#START_READING:on/off` (+ evento `#READ:ON/OFF`) |
+| `#set_indicator_time:[MS]`                 | Duracao (ms) do buzzer/LED ao ler tag                                       | `#INDICATOR_TIME:[ms]`                            |
+| `#get_indicator_time`                      | Le a duracao dos indicadores                                                | `#INDICATOR_TIME:[ms]`                            |
+| `#measure_rl:[ANT]`                        | Mede RL com frequencia padrao (915000 kHz)                                  | `#RETURN_LOSS:[ant]:[dB]`                         |
+| `#measure_rl:[ANT],[FREQ]`                 | Mede RL em frequencia especifica (kHz)                                      | `#RETURN_LOSS:[ant]:[dB]`                         |
 
 ### Prefixo e regravacao assistida
 
@@ -123,17 +203,19 @@ Observacoes de validacao:
 
 ### Rede, Wi-Fi e webhook
 
-| Comando                        | Descricao                     | Resposta                    |
-| ------------------------------ | ----------------------------- | --------------------------- |
-| `#hotspot:on` / `#hotspot:off` | Liga/desliga hotspot          | `#HOTSPOT:ON/OFF`           |
-| `#dhcp:on` / `#dhcp:off`       | Liga/desliga DHCP da Ethernet | `#DHCP:ENABLED/DISABLED`    |
-| `#static_ip:[IP]`              | Define IP estatico            | `#STATIC_IP:[ip]`           |
-| `#gateway_ip:[IP]`             | Define gateway                | `#GATEWAY_IP:[ip]`          |
-| `#subnet_mask:[MASK]`          | Define mascara                | `#SUBNET_MASK:[mask]`       |
-| `#wifi_ssid:[SSID]`            | Define SSID de STA            | `#WIFI_SSID:[ssid]`         |
-| `#wifi_password:[SENHA]`       | Define senha de STA           | `#WIFI_PASSWORD:[senha]`    |
-| `#webhook:on` / `#webhook:off` | Liga/desliga envio webhook    | `#WEBHOOK:ENABLED/DISABLED` |
-| `#webhook_url:[URL]`           | Define URL do webhook         | `#WEBHOOK_URL:[url]`        |
+| Comando                        | Descricao                                                   | Resposta                    |
+| ------------------------------ | ----------------------------------------------------------- | --------------------------- |
+| `#hotspot:on` / `#hotspot:off` | Liga/desliga hotspot                                        | `#HOTSPOT:ON/OFF`           |
+| `#hotspot_name:[NOME]`         | Nome (SSID) do hotspot; vale apos reiniciar; vazio = padrao | `#HOTSPOT_NAME:[nome]`      |
+| `#dhcp:on` / `#dhcp:off`       | Liga/desliga DHCP da Ethernet                               | `#DHCP:ENABLED/DISABLED`    |
+| `#static_ip:[IP]`              | Define IP estatico                                          | `#STATIC_IP:[ip]`           |
+| `#gateway_ip:[IP]`             | Define gateway                                              | `#GATEWAY_IP:[ip]`          |
+| `#subnet_mask:[MASK]`          | Define mascara                                              | `#SUBNET_MASK:[mask]`       |
+| `#wifi_ssid:[SSID]`            | Define SSID de STA                                          | `#WIFI_SSID:[ssid]`         |
+| `#wifi_password:[SENHA]`       | Define senha de STA                                         | `#WIFI_PASSWORD:[senha]`    |
+| `#webhook:on` / `#webhook:off` | Liga/desliga envio webhook                                  | `#WEBHOOK:ENABLED/DISABLED` |
+| `#webhook_url:[URL]`           | Define URL do webhook                                       | `#WEBHOOK_URL:[url]`        |
+| `#webhook_interval:[MS]`       | Intervalo de envio do webhook                               | `#WEBHOOK_INTERVAL:[ms]`    |
 
 ### GPIO de saida (GPO)
 
@@ -212,13 +294,18 @@ Esta secao lista mensagens que podem chegar sem um comando imediato do host.
 
 ### Retornos de operacoes de escrita/protecao
 
-| Mensagem                                     | Origem                                      |
-| -------------------------------------------- | ------------------------------------------- |
-| `#TAG_WRITE:OK` / `#TAG_WRITE:ERROR`         | Resultado de comandos `#write`              |
-| `#LOCK:OK` / `#LOCK:ERROR`                   | Resultado de `#change_password`             |
-| `#TAG_PROTECTED:OK` / `#TAG_PROTECTED:ERROR` | Resultado de `#protected_mode`              |
-| `#ANT_ERROR:`                                | Erro de antena retornado pelo modulo reader |
-| `#TEMPERATURA:[valor]`                       | Telemetria de temperatura do reader         |
+| Mensagem                                        | Origem                                                                   |
+| ----------------------------------------------- | ------------------------------------------------------------------------ |
+| `#TAG_WRITE:OK` / `#TAG_WRITE:ERROR[:motivo]`   | Resultado de `#write` e `#write_block`                                   |
+| `#READ_DATA:OK:...` / `#READ_DATA:ERROR`        | Resultado de `#read_data`                                                |
+| `#KILL:OK/ERROR`, `#ERASE:OK/ERROR`             | Resultado de `#kill` e `#erase`                                          |
+| `#READER_ERROR:[cmd]:[status]:[nome]`           | Detalhe do erro retornado pelo modulo                                    |
+| `#LOCK:OK` / `#LOCK:ERROR`                      | Resultado de `#change_password` e `#lock`                                |
+| `#TAG_PROTECTED:OK` / `#TAG_PROTECTED:ERROR`    | Resultado de `#protected_mode`                                           |
+| `#WRITE_LOCK:OK` / `#WRITE_LOCK:ERROR:[motivo]` | Fim da sequencia de `#write_lock` (`step=n/m` na falha)                  |
+| `#TAG_INFO:op=...;target=...`                   | Identificacao da tag alvo, apos cada operacao de tag (inclusive em erro) |
+| `#ANT_ERROR:`                                   | Erro de antena retornado pelo modulo reader                              |
+| `#TEMPERATURA:[valor]`                          | Telemetria de temperatura do reader                                      |
 
 ### Rede/Telnet e telemetria de integracao
 
@@ -241,21 +328,23 @@ Esta secao lista mensagens que podem chegar sem um comando imediato do host.
 
 ## Erros e mensagens de fallback
 
-| Mensagem                                                                 | Significado                                  |
-| ------------------------------------------------------------------------ | -------------------------------------------- |
-| `#INVALID_CMD: [comando]`                                                | Comando nao reconhecido pelo parser          |
-| `#ERROR:Invalid command prefix`                                          | Prefixo invalido para comandos estruturados  |
-| `#ERROR:Missing parameters`                                              | Parametros faltando                          |
-| `#ERROR:Invalid parameters count`                                        | Quantidade de parametros invalida            |
-| `#ERROR:Invalid EPC`                                                     | EPC invalido                                 |
-| `#ERROR:Invalid password`                                                | Senha invalida                               |
-| `#ERROR:Invalid new password`                                            | Nova senha invalida                          |
-| `#ERROR:Invalid old password`                                            | Senha antiga invalida                        |
-| `#ERROR:Invalid enable parameter`                                        | Parametro de enable invalido                 |
-| `#ERROR:Invalid command format`                                          | Formato invalido (ex.: `#measure_rl`)        |
-| `#ERROR:Missing EPC or password`                                         | Parametros obrigatorios ausentes em `#write` |
-| `#ERROR:Too many separators`                                             | Separadores `;` em excesso em `#write`       |
-| `#ERROR:Invalid target type/value (must be hex and multiple of 4 chars)` | Filtro `epc/tid` invalido em `#write`        |
+| Mensagem                                                                 | Significado                                                                                                                                                          |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `#INVALID_CMD: [comando]`                                                | Comando nao reconhecido pelo parser                                                                                                                                  |
+| `#ERROR:Invalid command prefix`                                          | Prefixo invalido para comandos estruturados                                                                                                                          |
+| `#ERROR:Missing parameters`                                              | Parametros faltando                                                                                                                                                  |
+| `#ERROR:Invalid parameters count`                                        | Quantidade de parametros invalida                                                                                                                                    |
+| `#ERROR:Invalid EPC`                                                     | EPC invalido                                                                                                                                                         |
+| `#ERROR:Invalid password`                                                | Senha invalida                                                                                                                                                       |
+| `#ERROR:Invalid new password`                                            | Nova senha invalida                                                                                                                                                  |
+| `#ERROR:Invalid old password`                                            | Senha antiga invalida                                                                                                                                                |
+| `#ERROR:Invalid enable parameter`                                        | Parametro de enable invalido                                                                                                                                         |
+| `#ERROR:Invalid command format`                                          | Formato invalido (ex.: `#measure_rl`, `#set_ant`, `#gpo`)                                                                                                            |
+| `#ERROR:Invalid [parametro] (...)`                                       | Valor fora da faixa em `#rf_mode`, `#q_value`, `#inv_target`, `#scan_time`, `#inv_mask`, `#write_retry`, `#write_power`, `#ant_check`, `#read_tid`, `#read_interval` |
+| `#ERROR:Usage #[comando]:...`                                            | Faltam campos em `#read_data`, `#write_block`, `#erase`, `#lock`, `#kill`, `#write_lock`                                                                             |
+| `#ERROR:Missing EPC or password`                                         | Parametros obrigatorios ausentes em `#write`                                                                                                                         |
+| `#ERROR:Too many separators`                                             | Separadores `;` em excesso em `#write`                                                                                                                               |
+| `#ERROR:Invalid target type/value (must be hex and multiple of 4 chars)` | Filtro `epc/tid` invalido em `#write`                                                                                                                                |
 
 ## Notas finais
 
@@ -263,3 +352,25 @@ Esta secao lista mensagens que podem chegar sem um comando imediato do host.
 2. Em algumas configuracoes, um comando pode gerar mais de uma linha de resposta.
 3. O equipamento pode emitir eventos espontaneos a qualquer momento durante a operacao.
 4. O host deve tratar o protocolo como stream de linhas, e nao como request/response estrito.
+5. `#read:on`/`#read:off` e `#restart` nao tem resposta direta: o evento `#READ:ON/OFF` so chega se o estado realmente mudou.
+6. `#hotspot_name` so vale depois de reiniciar.
+
+## Programa de teste via serial (Python + Poetry)
+
+A pasta `test_program/` tem um validador interativo que envia cada comando, mostra o que foi enviado (`TX`) e recebido (`RX`) e compara com a resposta esperada (PASS/FAIL/SKIP).
+
+```bash
+cd test_program
+poetry install
+poetry run python main.py --port /dev/ttyACM0   # menu interativo
+poetry run python main.py --list                 # lista os testes
+poetry run python main.py --port /dev/ttyACM0 --run "conn.*,rf.q_value" --yes   # sem perguntas
+```
+
+- Menu inicial: executar tudo, escolher grupos, escolher testes, selecionar por expressao (`1,3,5-7`, `g2`, `rf.*`), selecionar tag, alternar filtro EPC/TID, ver configuracao atual, comando livre e resumo.
+- Antes de cada teste mostra a descricao, o comando e a resposta esperada e pergunta se deve executar (opcoes: executar, alterar parametros, pular, executar sem perguntar, voltar).
+- Testes com tag leem as tags disponiveis (`#read:on`) e deixam escolher uma; o EPC/TID escolhido preenche os comandos.
+- A configuracao e lida com `#get_config` no inicio e restaurada depois dos testes que a alteram.
+- Testes que alteram a tag ou a rede pedem confirmacao; `kill` e lock permanente exigem digitar `CONFIRMAR`. Em modo `--yes` esses testes sao pulados.
+- Relatorio JSON e log completo da sessao (TX/RX) ficam em `test_program/reports/`.
+- Use a porta CDC de debug (a mesma que imprime logs) ou a USB CDC; ambas aceitam os mesmos comandos.

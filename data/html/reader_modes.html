@@ -256,6 +256,49 @@
 
             <tr>
               <td>
+                <label>BUZZER PWM (PASSIVO):</label>
+              </td>
+              <td>
+                <button
+                  id="buzzer_pwm_button"
+                  onclick="setBooleanMode('buzzer_pwm', 'buzzer_pwm')"
+                ></button>
+              </td>
+            </tr>
+
+            <tr id="buzzer_freq_row">
+              <td colspan="2">
+                <div class="indicator_time_panel">
+                  <div class="indicator_time_title">
+                    BUZZER FREQ (HZ) <span id="buzzer_freq_range"></span>
+                  </div>
+                  <div class="indicator_time_controls">
+                    <div class="indicator_time_current">
+                      ATUAL: <span id="buzzer_freq_current_value">0</span>
+                    </div>
+                    <input
+                      id="buzzer_freq_input"
+                      class="indicator_time_input"
+                      type="number"
+                      step="1"
+                      placeholder="Novo valor"
+                    />
+                    <button
+                      class="indicator_time_apply"
+                      onclick="saveBuzzerFreq()"
+                    >
+                      APPLY
+                    </button>
+                    <button class="indicator_time_apply" onclick="testBuzzer()">
+                      TEST
+                    </button>
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
                 <label>GTIN:</label>
               </td>
               <td>
@@ -338,7 +381,26 @@
       setButtonState("simple_send_button", modesState.simple_send);
       setButtonState("keyboard_button", modesState.keyboard);
       setButtonState("buzzer_button", modesState.buzzer_on);
+      setButtonState("buzzer_pwm_button", modesState.buzzer_pwm);
       setButtonState("gtin_button", modesState.decode_gtin);
+
+      const freqInput = document.getElementById("buzzer_freq_input");
+      document.getElementById("buzzer_freq_current_value").innerText =
+        modesState.buzzer_freq;
+      document.getElementById("buzzer_freq_range").innerText =
+        "(" +
+        modesState.buzzer_freq_min +
+        " - " +
+        modesState.buzzer_freq_max +
+        ")";
+      freqInput.min = modesState.buzzer_freq_min;
+      freqInput.max = modesState.buzzer_freq_max;
+      if (document.activeElement !== freqInput) {
+        freqInput.value = modesState.buzzer_freq;
+      }
+      // A frequencia so tem efeito no buzzer passivo (PWM)
+      document.getElementById("buzzer_freq_row").style.opacity =
+        modesState.buzzer_pwm ? "1" : "0.5";
 
       const gpiButton = document.getElementById("gpi_start_button");
       if (modesState.start_reading) {
@@ -406,6 +468,40 @@
         await updateMode(field, !!nextValue);
       } catch (error) {
         setStatus("Falha ao atualizar modo: " + error, true);
+      }
+    }
+
+    async function saveBuzzerFreq() {
+      const input = document.getElementById("buzzer_freq_input");
+      const value = Number.parseInt(input.value, 10);
+      const min = modesState ? modesState.buzzer_freq_min : 100;
+      const max = modesState ? modesState.buzzer_freq_max : 10000;
+
+      if (Number.isNaN(value) || value < min || value > max) {
+        setStatus("Frequencia invalida (" + min + " - " + max + ").", true);
+        return;
+      }
+
+      try {
+        await updateMode("buzzer_freq", value);
+        setStatus("Frequencia do buzzer salva.", false);
+      } catch (error) {
+        setStatus("Falha ao salvar frequencia: " + error, true);
+      }
+    }
+
+    async function testBuzzer() {
+      try {
+        const response = await fetch("/api/v1/toggle_buzzer", {
+          method: "POST",
+        });
+        const json = await response.json();
+        if (!response.ok || json.status !== "ok") {
+          throw new Error(json.message || "falha ao acionar buzzer");
+        }
+        setStatus("Buzzer acionado.", false);
+      } catch (error) {
+        setStatus("Erro ao acionar buzzer: " + error, true);
       }
     }
 
