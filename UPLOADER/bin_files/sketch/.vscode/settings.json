@@ -1,0 +1,10 @@
+#line 1 "/home/gabriel/Desktop/_SMARTX/projects/X714/.vscode/settings.json"
+{
+  "C_Cpp.errorSquiggles": "disabled",
+  "files.associations": {
+    "*.h": "cpp",
+    "*.html": "jinja-html",
+    "thread": "cpp",
+    "cstddef": "cpp"
+  }
+}

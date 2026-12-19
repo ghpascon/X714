@@ -1,0 +1,19 @@
+#line 1 "/home/gabriel/Desktop/_SMARTX/projects/X714/test_program/reports/report_20261208_174354.json"
+[
+  {
+    "id": "conn.ping",
+    "title": "Ping",
+    "status": "FAIL",
+    "reason": "esperado: ^#PONG$",
+    "steps": [
+      {
+        "cmd": "#ping",
+        "ok": false,
+        "rx": [],
+        "notes": [
+          "esperado: ^#PONG$"
+        ]
+      }
+    ]
+  }
+]

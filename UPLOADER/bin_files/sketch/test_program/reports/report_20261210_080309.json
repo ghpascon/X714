@@ -1,0 +1,254 @@
+#line 1 "/home/gabriel/Desktop/_SMARTX/projects/X714/test_program/reports/report_20261210_080309.json"
+[
+  {
+    "id": "conn.get_info",
+    "title": "Informações do dispositivo",
+    "status": "PASS",
+    "reason": "",
+    "steps": [
+      {
+        "cmd": "#get_info",
+        "ok": true,
+        "rx": [
+          "#NAME:SMTX-74452BAD4F7C",
+          "#BT_MAC:7c:4f:ad:2b:45:75",
+          "#ETH_MAC:00:00:00:00:00:00",
+          "#IP:",
+          "#VERSION:5.4.0",
+          "#POWER:USB"
+        ],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "conn.get_serial",
+    "title": "Número de série",
+    "status": "PASS",
+    "reason": "",
+    "steps": [
+      {
+        "cmd": "#get_serial",
+        "ok": true,
+        "rx": [
+          "#SERIAL:SMTX-74452BAD4F7C"
+        ],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "read.read_tid",
+    "title": "Ler TID on/off",
+    "status": "PASS",
+    "reason": "",
+    "steps": [
+      {
+        "cmd": "#read:off",
+        "ok": true,
+        "rx": [],
+        "notes": []
+      },
+      {
+        "cmd": "#read_tid:off",
+        "ok": true,
+        "rx": [
+          "#TAGS_CLEARED",
+          "#READ_TID:off"
+        ],
+        "notes": []
+      },
+      {
+        "cmd": "#read:on",
+        "ok": true,
+        "rx": [
+          "#READ:ON",
+          "#TAGS_CLEARED",
+          "#T+@3be000000000000000000169||1|40|off"
+        ],
+        "notes": []
+      },
+      {
+        "cmd": "#read:off",
+        "ok": true,
+        "rx": [
+          "#READ:OFF"
+        ],
+        "notes": []
+      },
+      {
+        "cmd": "#read_tid:on",
+        "ok": true,
+        "rx": [
+          "#TAGS_CLEARED",
+          "#READ_TID:on"
+        ],
+        "notes": []
+      },
+      {
+        "cmd": "#read:on",
+        "ok": true,
+        "rx": [
+          "#READ:ON",
+          "#TAGS_CLEARED",
+          "#T+@3be000000000000000000169|e280119120006931f8cb0359|1|39|off"
+        ],
+        "notes": []
+      },
+      {
+        "cmd": "#read:off",
+        "ok": true,
+        "rx": [
+          "#READ:OFF"
+        ],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "rf.rf_modes_info",
+    "title": "Descrição dos RF modes",
+    "status": "PASS",
+    "reason": "",
+    "steps": [
+      {
+        "cmd": "#rf_modes_info",
+        "ok": true,
+        "rx": [
+          "#RF_MODE_INFO:1=PR-ASK Tari 7.5us LF640kHz Miller2",
+          "#RF_MODE_INFO:3=PR-ASK Tari 20us LF320kHz Miller2",
+          "#RF_MODE_INFO:5=PR-ASK Tari 20us LF320kHz Miller4 (padrao)",
+          "#RF_MODE_INFO:7=PR-ASK Tari 20us LF250kHz Miller4",
+          "#RF_MODE_INFO:11=PR-ASK Tari 7.5us LF640kHz FM0",
+          "#RF_MODE_INFO:12=PR-ASK Tari 15us LF320kHz Miller2",
+          "#RF_MODE_INFO:13=PR-ASK Tari 20us LF160kHz Miller8",
+          "#RF_MODE_INFO:15=PR-ASK Tari 7.5us LF640kHz Miller4",
+          "#RF_MODE_INFO:102=PR-ASK Tari 7.5us LF640kHz FM0",
+          "#RF_MODE_INFO:103=DSB-ASK Tari 6.25us LF640kHz FM0",
+          "#RF_MODE_INFO:104=DSB-ASK Tari 6.25us LF320kHz FM0",
+          "#RF_MODE_INFO:120=DSB-ASK Tari 6.25us LF640kHz Miller2",
+          "#RF_MODE_INFO:123=PR-ASK Tari 20us LF320kHz Miller2",
+          "#RF_MODE_INFO:124=PR-ASK Tari 7.5us LF640kHz Miller2",
+          "#RF_MODE_INFO:125=PR-ASK Tari 15us LF320kHz Miller2",
+          "#RF_MODE_INFO:126=PR-ASK PIE1.5 Tari 12.5us LF320kHz Miller2",
+          "#RF_MODE_INFO:141=PR-ASK Tari 20us LF320kHz Miller4",
+          "#RF_MODE_INFO:146=PR-ASK Tari 20us LF250kHz Miller4",
+          "#RF_MODE_INFO:147=PR-ASK Tari 7.5us LF640kHz Miller4",
+          "#RF_MODE_INFO:148=PR-ASK PIE1.5 Tari 7.5us LF640kHz Miller4",
+          "#RF_MODE_INFO:185=PR-ASK Tari 20us LF160kHz Miller8",
+          "#RF_MODE_INFO:202=PR-ASK Tari 15us LF426kHz FM0",
+          "#RF_MODE_INFO:203=PR-ASK PIE1.5 Tari 12.5us LF426kHz FM0",
+          "#RF_MODE_INFO:205=PR-ASK Tari 20us LF50kHz FM0",
+          "#RF_MODE_INFO:222=PR-ASK Tari 20us LF320kHz Miller2",
+          "#RF_MODE_INFO:223=PR-ASK Tari 15us LF320kHz Miller2",
+          "#RF_MODE_INFO:224=PR-ASK PIE1.5 Tari 12.5us LF320kHz Miller2",
+          "#RF_MODE_INFO:225=PR-ASK Tari 15us LF426kHz Miller2",
+          "#RF_MODE_INFO:226=PR-ASK PIE1.5 Tari 12.5us LF426kHz Miller2",
+          "#RF_MODE_INFO:241=PR-ASK Tari 20us LF320kHz Miller4",
+          "#RF_MODE_INFO:244=PR-ASK Tari 20us LF250kHz Miller4",
+          "#RF_MODE_INFO:285=PR-ASK Tari 20us LF160kHz Miller8",
+          "#RF_MODE_INFO:302=PR-ASK Tari 7.5us LF640kHz FM0",
+          "#RF_MODE_INFO:323=PR-ASK Tari 7.5us LF640kHz Miller2",
+          "#RF_MODE_INFO:324=PR-ASK Tari 20us LF320kHz Miller2",
+          "#RF_MODE_INFO:325=PR-ASK Tari 15us LF320kHz Miller2",
+          "#RF_MODE_INFO:326=PR-ASK PIE1.5 Tari 12.5us LF320kHz Miller2",
+          "#RF_MODE_INFO:342=PR-ASK Tari 20us LF320kHz Miller4",
+          "#RF_MODE_INFO:343=PR-ASK Tari 20us LF250kHz Miller4",
+          "#RF_MODE_INFO:344=PR-ASK Tari 7.5us LF640kHz Miller4",
+          "#RF_MODE_INFO:345=PR-ASK PIE1.5 Tari 7.5us LF640kHz Miller4",
+          "#RF_MODE_INFO:382=PR-ASK Tari 20us LF160kHz Miller8",
+          "#RF_MODE_INFO:4123=PR-ASK Tari 20us LF320kHz PSK2",
+          "#RF_MODE_INFO:4124=PR-ASK Tari 7.5us LF640kHz BPSK2",
+          "#RF_MODE_INFO:4141=PR-ASK Tari 20us LF320kHz BPSK4",
+          "#RF_MODE_INFO:4146=PR-ASK Tari 20us LF250kHz BPSK4",
+          "#RF_MODE_INFO:4148=PR-ASK PIE1.5 Tari 7.5us LF640kHz BPSK4",
+          "#RF_MODE_INFO:4185=PR-ASK Tari 20us LF160kHz BPSK8",
+          "#RF_MODE_INFO:5123=PR-ASK Tari 20us LF320kHz Miller+BPSK2",
+          "#RF_MODE_INFO:5124=PR-ASK Tari 7.5us LF640kHz Miller+BPSK2",
+          "#RF_MODE_INFO:5141=PR-ASK Tari 20us LF320kHz Miller+BPSK4",
+          "#RF_MODE_INFO:5146=PR-ASK Tari 20us LF250kHz Miller+BPSK4",
+          "#RF_MODE_INFO:5148=PR-ASK PIE1.5 Tari 7.5us LF640kHz Miller+BPSK4",
+          "#RF_MODE_INFO:5185=PR-ASK Tari 20us LF160kHz Miller+BPSK8",
+          "#RF_MODE_INFO:END"
+        ],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "tag.write_lock",
+    "title": "Gravar com lock (#write_lock) e desbloquear",
+    "status": "PASS",
+    "reason": "",
+    "steps": [
+      {
+        "cmd": "#read:off",
+        "ok": true,
+        "rx": [],
+        "notes": []
+      },
+      {
+        "cmd": "#write_lock:3be00000000000000000ABCD;00000000;epc;3be000000000000000000169;11223344;epc,access",
+        "ok": true,
+        "rx": [
+          "#TAG_WRITE:OK",
+          "#TAG_INFO:op=write_lock;step=1/4;action=write_access_password;target=epc;epc=3BE000000000000000000169;new_epc=3BE00000000000000000ABCD;locked=epc,access",
+          "#TAG_WRITE:OK",
+          "#TAG_INFO:op=write_lock;step=2/4;action=write_epc;target=epc;epc=3BE000000000000000000169;new_epc=3BE00000000000000000ABCD;locked=epc,access",
+          "#LOCK:OK",
+          "#TAG_INFO:op=write_lock;step=3/4;action=lock_epc;target=epc;epc=3BE000000000000000000169;new_epc=3BE00000000000000000ABCD;locked=epc,access",
+          "#LOCK:OK",
+          "#TAG_INFO:op=write_lock;step=4/4;action=lock_access;target=epc;epc=3BE000000000000000000169;new_epc=3BE00000000000000000ABCD;locked=epc,access",
+          "#WRITE_LOCK:OK"
+        ],
+        "notes": []
+      },
+      {
+        "cmd": "#write:3be000000000000000000169;00000000;epc;3be00000000000000000ABCD",
+        "ok": true,
+        "rx": [
+          "#TAG_WRITE:ERROR",
+          "#READER_ERROR:03:FC:TAG_ERROR:04:MEMORY_LOCKED",
+          "#TAG_INFO:op=write_epc;target=epc;epc=3BE00000000000000000ABCD;new_epc=3BE000000000000000000169"
+        ],
+        "notes": []
+      },
+      {
+        "cmd": "#lock:epc;open;11223344;epc;3be00000000000000000ABCD",
+        "ok": true,
+        "rx": [
+          "#LOCK:OK",
+          "#TAG_INFO:op=lock;target=epc;epc=3BE00000000000000000ABCD;area=epc;protect=open"
+        ],
+        "notes": []
+      },
+      {
+        "cmd": "#lock:access;open;11223344;epc;3be00000000000000000ABCD",
+        "ok": true,
+        "rx": [
+          "#LOCK:OK",
+          "#TAG_INFO:op=lock;target=epc;epc=3BE00000000000000000ABCD;area=access;protect=open"
+        ],
+        "notes": []
+      },
+      {
+        "cmd": "#write:3be000000000000000000169;11223344;epc;3be00000000000000000ABCD",
+        "ok": true,
+        "rx": [
+          "#TAG_WRITE:OK",
+          "#TAG_INFO:op=write_epc;target=epc;epc=3BE00000000000000000ABCD;new_epc=3BE000000000000000000169"
+        ],
+        "notes": []
+      },
+      {
+        "cmd": "#write_block:reserved;2;00000000;11223344;epc;3be000000000000000000169",
+        "ok": true,
+        "rx": [
+          "#TAG_WRITE:OK",
+          "#TAG_INFO:op=write_block;target=epc;epc=3BE000000000000000000169;mem=reserved;addr=2;words=2"
+        ],
+        "notes": []
+      }
+    ]
+  }
+]

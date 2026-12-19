@@ -1,0 +1,19 @@
+#line 1 "/home/gabriel/Desktop/_SMARTX/projects/X714/docs/rfid_module_sdk/Demo/android/UHFDemo V3.82(Gen2X)/app/release/output-metadata.json"
+{
+  "version": 2,
+  "artifactType": {
+    "type": "APK",
+    "kind": "Directory"
+  },
+  "applicationId": "com.uhf288.scanlable",
+  "variantName": "release",
+  "elements": [
+    {
+      "type": "SINGLE",
+      "filters": [],
+      "versionCode": 1,
+      "versionName": "1.0",
+      "outputFile": "app-release.apk"
+    }
+  ]
+}

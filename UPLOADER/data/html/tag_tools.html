@@ -1,0 +1,507 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>X714 TAG TOOLS</title>
+    <link rel="stylesheet" type="text/css" href="/style.css" />
+    <style>
+      .tools_panel {
+        width: min(760px, 94vw);
+        margin: 8px auto;
+      }
+      .tools_row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+        margin: 6px 0;
+      }
+      .tools_row label {
+        min-width: 120px;
+        text-align: right;
+      }
+      .tools_row input,
+      .tools_row select {
+        min-width: 220px;
+      }
+      #cmd_preview {
+        font-family: monospace;
+        word-break: break-all;
+        text-align: center;
+        padding: 6px;
+        border: 1px dashed #888;
+        border-radius: 6px;
+      }
+      #console_log {
+        font-family: monospace;
+        font-size: 13px;
+        text-align: left;
+        background: #111;
+        color: #ddd;
+        padding: 8px;
+        border-radius: 6px;
+        height: 260px;
+        overflow-y: auto;
+        white-space: pre-wrap;
+        word-break: break-all;
+      }
+      .log_tx {
+        color: #60a5fa;
+      }
+      .log_ok {
+        color: #22c55e;
+      }
+      .log_err {
+        color: #ef4444;
+      }
+      .op_help {
+        font-size: 13px;
+        opacity: 0.8;
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container0">
+      <div class="container1">
+        <div class="container2">
+          <label style="position: relative; top: 20px" class="SMTX">X714</label>
+        </div>
+        <div class="container2">
+          <button onclick="window.location.href = '/'">HOME</button>
+        </div>
+      </div>
+
+      <div class="container1">
+        <h1>TAG TOOLS</h1>
+      </div>
+
+      <div class="tools_panel">
+        <div class="tools_row">
+          <label>TAG DISPONIVEL:</label>
+          <select id="tag_pick" onchange="pickTag()">
+            <option value="">(leia tags primeiro)</option>
+          </select>
+          <button onclick="loadTags()">REFRESH TAGS</button>
+        </div>
+
+        <div class="tools_row">
+          <label>OPERACAO:</label>
+          <select id="op_select" onchange="renderOp()"></select>
+        </div>
+
+        <div class="op_help" id="op_help"></div>
+        <div id="op_fields"></div>
+
+        <div class="tools_row">
+          <div id="cmd_preview"></div>
+        </div>
+
+        <div class="tools_row">
+          <button class="bt_style" onclick="sendOp()">SEND</button>
+        </div>
+      </div>
+
+      <div class="container1">
+        <div id="status-banner" class="status-banner"></div>
+      </div>
+
+      <div class="container1">
+        <h1>CONSOLE</h1>
+      </div>
+
+      <div class="tools_panel">
+        <div id="console_log"></div>
+        <div class="tools_row">
+          <input
+            id="raw_cmd"
+            type="text"
+            placeholder="#comando livre (ex.: #get_reader_config)"
+            onkeydown="if (event.key === 'Enter') sendRaw();"
+          />
+          <button onclick="sendRaw()">SEND RAW</button>
+          <button onclick="clearLog()">CLEAR</button>
+        </div>
+      </div>
+
+      <div class="container1">
+        <button onclick="window.location.href = '/reader'">READER</button>
+        <button onclick="window.location.href = '/reader_config'">
+          CONFIG READER
+        </button>
+      </div>
+    </div>
+  </body>
+
+  <script>
+    // ---------- definicao das operacoes ----------
+    const MEM_OPTIONS = [
+      ["user", "USER (3)"],
+      ["epc", "EPC (1)"],
+      ["reserved", "RESERVED (0)"],
+      ["tid", "TID (2)"],
+    ];
+    const TYPE_OPTION = {
+      id: "type",
+      label: "FILTRO",
+      options: [
+        ["epc", "EPC"],
+        ["tid", "TID"],
+      ],
+    };
+    const VALUE_FIELD = { id: "value", label: "VALOR DO FILTRO", def: "" };
+    const PWD_FIELD = { id: "pwd", label: "SENHA (8 hex)", def: "00000000" };
+
+    const OPS = {
+      read_data: {
+        label: "Ler bloco (#read_data)",
+        help: "Le words de 16 bits de uma memoria da tag. Esperado: #READ_DATA:OK:<mem>;<addr>;<hex>",
+        fields: [
+          { id: "mem", label: "MEMORIA", options: MEM_OPTIONS },
+          { id: "addr", label: "ENDERECO (words)", def: "0" },
+          { id: "words", label: "QTD (words)", def: "4" },
+          PWD_FIELD,
+          TYPE_OPTION,
+          VALUE_FIELD,
+        ],
+        build: (v) =>
+          `#read_data:${v.mem};${v.addr};${v.words};${v.pwd};${v.type};${v.value}`,
+      },
+      write_block: {
+        label: "Escrever bloco (#write_block)",
+        help: "Escreve hex (multiplo de 4 chars) em reserved/epc/user. Esperado: #TAG_WRITE:OK",
+        fields: [
+          { id: "mem", label: "MEMORIA", options: MEM_OPTIONS },
+          { id: "addr", label: "ENDERECO (words)", def: "0" },
+          { id: "hex", label: "DADOS (hex)", def: "11223344" },
+          PWD_FIELD,
+          TYPE_OPTION,
+          VALUE_FIELD,
+        ],
+        build: (v) =>
+          `#write_block:${v.mem};${v.addr};${v.hex};${v.pwd};${v.type};${v.value}`,
+      },
+      erase: {
+        label: "Apagar bloco (#erase)",
+        help: "Zera words da memoria. Esperado: #ERASE:OK",
+        fields: [
+          { id: "mem", label: "MEMORIA", options: MEM_OPTIONS },
+          { id: "addr", label: "ENDERECO (words)", def: "0" },
+          { id: "words", label: "QTD (words)", def: "2" },
+          PWD_FIELD,
+          TYPE_OPTION,
+          VALUE_FIELD,
+        ],
+        build: (v) =>
+          `#erase:${v.mem};${v.addr};${v.words};${v.pwd};${v.type};${v.value}`,
+      },
+      lock: {
+        label: "Lock (#lock)",
+        help: "permopen/permlock sao permanentes e exigem confirmacao. Esperado: #LOCK:OK",
+        fields: [
+          {
+            id: "area",
+            label: "AREA",
+            options: [
+              ["user", "USER"],
+              ["epc", "EPC"],
+              ["tid", "TID"],
+              ["access", "ACCESS PWD"],
+              ["kill", "KILL PWD"],
+            ],
+          },
+          {
+            id: "protect",
+            label: "PROTECAO",
+            options: [
+              ["password", "PASSWORD"],
+              ["open", "OPEN"],
+              ["permopen", "PERM OPEN (irreversivel)"],
+              ["permlock", "PERM LOCK (irreversivel)"],
+            ],
+          },
+          PWD_FIELD,
+          TYPE_OPTION,
+          VALUE_FIELD,
+        ],
+        build: (v) =>
+          `#lock:${v.area};${v.protect};${v.pwd};${v.type};${v.value}` +
+          (v.protect.startsWith("perm") ? ";confirm" : ""),
+        danger: (v) => v.protect.startsWith("perm"),
+      },
+      kill: {
+        label: "Kill (#kill) - IRREVERSIVEL",
+        help: "Inutiliza a tag para sempre. Esperado: #KILL:OK",
+        fields: [
+          { id: "kpwd", label: "KILL PWD (8 hex)", def: "00000000" },
+          TYPE_OPTION,
+          VALUE_FIELD,
+        ],
+        build: (v) => `#kill:${v.kpwd};${v.type};${v.value};confirm`,
+        danger: () => true,
+      },
+      write_epc: {
+        label: "Gravar EPC (#write)",
+        help: "Grava novo EPC na tag filtrada. Esperado: #TAG_WRITE:OK",
+        fields: [
+          {
+            id: "epc",
+            label: "NOVO EPC (hex)",
+            def: "000102030405060708090A0B",
+          },
+          PWD_FIELD,
+          TYPE_OPTION,
+          VALUE_FIELD,
+        ],
+        build: (v) => `#write:${v.epc};${v.pwd};${v.type};${v.value}`,
+      },
+      write_lock: {
+        label: "Gravar + Lock (#write_lock)",
+        help: "Grava senha nova + EPC novo e trava as areas escolhidas. Esperado: #WRITE_LOCK:OK (cada passo emite #TAG_INFO). Para destravar: Lock > OPEN com a senha nova.",
+        fields: [
+          {
+            id: "epc",
+            label: "NOVO EPC (hex)",
+            def: "000102030405060708090A0B",
+          },
+          { id: "pwd", label: "SENHA ATUAL (8 hex)", def: "00000000" },
+          { id: "newpwd", label: "SENHA NOVA (8 hex)", def: "11223344" },
+          {
+            id: "areas",
+            label: "TRAVAR",
+            options: [
+              ["epc,access", "EPC + ACCESS PWD"],
+              ["epc", "EPC"],
+              ["epc,access,user", "EPC + ACCESS + USER"],
+              ["user", "USER"],
+            ],
+          },
+          TYPE_OPTION,
+          VALUE_FIELD,
+        ],
+        build: (v) =>
+          `#write_lock:${v.epc};${v.pwd};${v.type};${v.value};${v.newpwd};${v.areas}`,
+      },
+      measure_rl: {
+        label: "Return loss (#measure_rl)",
+        help: "Mede RL da antena. Esperado: #RETURN_LOSS:<ant>:<dB>",
+        fields: [
+          { id: "ant", label: "ANTENA", def: "1" },
+          { id: "freq", label: "FREQ kHz (opcional)", def: "" },
+        ],
+        build: (v) => `#measure_rl:${v.ant}${v.freq ? "," + v.freq : ""}`,
+      },
+      get_reader_info: {
+        label: "Info do modulo (#get_reader_info)",
+        help: "Esperado: #READER_INFO:fw=..;type=..;...",
+        fields: [],
+        build: () => "#get_reader_info",
+      },
+      get_temp: {
+        label: "Temperatura (#get_temp)",
+        help: "Esperado: #TEMPERATURA:<valor>",
+        fields: [],
+        build: () => "#get_temp",
+      },
+      get_rf_mode: {
+        label: "RF mode (#get_rf_mode)",
+        help: "Esperado: #RF_MODE:<n> e #RF_MODE_READER:<n>",
+        fields: [],
+        build: () => "#get_rf_mode",
+      },
+    };
+
+    // ---------- UI ----------
+    let lastSeq = 0;
+    let tags = [];
+
+    function setStatus(message, isError) {
+      const banner = document.getElementById("status-banner");
+      banner.textContent = message;
+      banner.classList.remove("ok", "error");
+      banner.classList.add(isError ? "error" : "ok");
+    }
+
+    function currentOp() {
+      return OPS[document.getElementById("op_select").value];
+    }
+
+    function values() {
+      const v = {};
+      currentOp().fields.forEach((f) => {
+        v[f.id] = document.getElementById("f_" + f.id).value.trim();
+      });
+      return v;
+    }
+
+    function renderPreview() {
+      document.getElementById("cmd_preview").textContent =
+        currentOp().build(values());
+    }
+
+    function renderOp() {
+      const op = currentOp();
+      document.getElementById("op_help").textContent = op.help;
+      const container = document.getElementById("op_fields");
+      container.innerHTML = "";
+      op.fields.forEach((f) => {
+        const row = document.createElement("div");
+        row.className = "tools_row";
+        const label = document.createElement("label");
+        label.textContent = f.label + ":";
+        let input;
+        if (f.options) {
+          input = document.createElement("select");
+          f.options.forEach(([val, text]) => input.add(new Option(text, val)));
+        } else {
+          input = document.createElement("input");
+          input.type = "text";
+          input.value = f.def ?? "";
+        }
+        input.id = "f_" + f.id;
+        input.addEventListener("input", renderPreview);
+        input.addEventListener("change", renderPreview);
+        row.appendChild(label);
+        row.appendChild(input);
+        container.appendChild(row);
+      });
+      pickTag();
+      renderPreview();
+    }
+
+    function pickTag() {
+      const idx = document.getElementById("tag_pick").value;
+      if (idx === "" || !tags[idx]) return;
+      const tag = tags[idx];
+      const typeEl = document.getElementById("f_type");
+      const valueEl = document.getElementById("f_value");
+      if (typeEl && valueEl) {
+        // Prefere TID quando disponivel, senao EPC
+        const useTid = !!tag.tid;
+        typeEl.value = useTid ? "tid" : "epc";
+        valueEl.value = useTid ? tag.tid : tag.epc;
+      }
+      renderPreview();
+    }
+
+    async function loadTags() {
+      try {
+        const response = await fetch("/api/v1/reader/tags");
+        const json = await response.json();
+        tags = json.data || [];
+        const select = document.getElementById("tag_pick");
+        select.innerHTML = "";
+        if (tags.length === 0) {
+          select.add(new Option("(nenhuma tag lida)", ""));
+          return;
+        }
+        tags.forEach((tag, i) => {
+          select.add(
+            new Option(
+              `${tag.epc}  ${tag.tid ? "| " + tag.tid : ""}`,
+              String(i),
+            ),
+          );
+        });
+        pickTag();
+      } catch (error) {
+        setStatus("Erro ao carregar tags: " + error, true);
+      }
+    }
+
+    // ---------- console ----------
+    function logLine(text, cls) {
+      const log = document.getElementById("console_log");
+      const line = document.createElement("div");
+      line.className = cls || "";
+      line.textContent = text;
+      log.appendChild(line);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function clearLog() {
+      document.getElementById("console_log").innerHTML = "";
+    }
+
+    function classify(text) {
+      if (/:(ERROR)\b|^#ERROR|^#READER_ERROR|INVALID_CMD/i.test(text))
+        return "log_err";
+      if (
+        /:OK\b|^#RETURN_LOSS|^#READER_INFO|^#TEMPERATURA|^#RF_MODE/i.test(text)
+      )
+        return "log_ok";
+      return "";
+    }
+
+    async function pollEvents() {
+      try {
+        const response = await fetch("/api/v1/reader/events?since=" + lastSeq);
+        const json = await response.json();
+        (json.events || []).forEach((text) => {
+          if (text) logLine("< " + text, classify(text));
+        });
+        lastSeq = json.seq ?? lastSeq;
+      } catch (error) {
+        console.error("events:", error);
+      }
+    }
+
+    async function postCommand(cmd) {
+      logLine("> " + cmd, "log_tx");
+      const response = await fetch("/api/v1/reader/command", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cmd }),
+      });
+      const json = await response.json();
+      if (!response.ok || json.status !== "ok") {
+        throw new Error(json.message || "falha ao enviar");
+      }
+      setTimeout(pollEvents, 150);
+    }
+
+    async function sendOp() {
+      const op = currentOp();
+      const v = values();
+      if (op.danger && op.danger(v)) {
+        if (!confirm("Operacao IRREVERSIVEL. Confirmar?")) return;
+      }
+      try {
+        await postCommand(op.build(v));
+        setStatus("Comando enviado. Acompanhe a resposta no console.", false);
+      } catch (error) {
+        setStatus("Erro: " + error, true);
+      }
+    }
+
+    async function sendRaw() {
+      const input = document.getElementById("raw_cmd");
+      const cmd = input.value.trim();
+      if (!cmd) return;
+      try {
+        await postCommand(cmd);
+        input.value = "";
+      } catch (error) {
+        setStatus("Erro: " + error, true);
+      }
+    }
+
+    // ---------- init ----------
+    const opSelect = document.getElementById("op_select");
+    Object.entries(OPS).forEach(([key, op]) =>
+      opSelect.add(new Option(op.label, key)),
+    );
+    renderOp();
+    loadTags();
+    // Ignora eventos antigos: comeca a partir do ultimo
+    fetch("/api/v1/reader/events?since=999999999")
+      .then((r) => r.json())
+      .then((j) => {
+        lastSeq = j.seq || 0;
+        setInterval(pollEvents, 700);
+      });
+  </script>
+</html>

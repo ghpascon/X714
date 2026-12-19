@@ -1,0 +1,104 @@
+#line 1 "/home/gabriel/Desktop/_SMARTX/projects/X714/test_program/reports/report_20261209_083758.json"
+[
+  {
+    "id": "conn.ping",
+    "title": "Ping",
+    "status": "PASS",
+    "reason": "",
+    "steps": [
+      {
+        "cmd": "#ping",
+        "ok": true,
+        "rx": [
+          "#PONG"
+        ],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "conn.ping_alias",
+    "title": "Ping sem '#'",
+    "status": "PASS",
+    "reason": "",
+    "steps": [
+      {
+        "cmd": "ping",
+        "ok": true,
+        "rx": [
+          "#PONG"
+        ],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "conn.case",
+    "title": "Comando em maiúsculas",
+    "status": "PASS",
+    "reason": "",
+    "steps": [
+      {
+        "cmd": "#PING",
+        "ok": true,
+        "rx": [
+          "#PONG"
+        ],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "conn.get_state",
+    "title": "Estado da leitura",
+    "status": "PASS",
+    "reason": "",
+    "steps": [
+      {
+        "cmd": "#get_state",
+        "ok": true,
+        "rx": [
+          "#IDLE"
+        ],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "conn.get_info",
+    "title": "Informações do dispositivo",
+    "status": "PASS",
+    "reason": "",
+    "steps": [
+      {
+        "cmd": "#get_info",
+        "ok": true,
+        "rx": [
+          "#NAME:SMTX-74452BAD4F7C",
+          "#BT_MAC:7c:4f:ad:2b:45:75",
+          "#ETH_MAC:00:00:00:00:00:00",
+          "#IP:",
+          "#VERSION:5.4.0",
+          "#POWER:USB"
+        ],
+        "notes": []
+      }
+    ]
+  },
+  {
+    "id": "conn.get_serial",
+    "title": "Número de série",
+    "status": "PASS",
+    "reason": "",
+    "steps": [
+      {
+        "cmd": "#get_serial",
+        "ok": true,
+        "rx": [
+          "#SERIAL:SMTX-74452BAD4F7C"
+        ],
+        "notes": []
+      }
+    ]
+  }
+]
