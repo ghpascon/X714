@@ -66,8 +66,8 @@ resolve_path() {
     realpath -m "$value"
 }
 
-ARDUINO_CLI="$(resolve_path "$(config_string '.arduino_cli')")"
-ARDUINO_CLI_CONFIG="$(resolve_path "$(config_string '.arduino_cli_config')")"
+ARDUINO_CLI="${ARDUINO_CLI:-$(resolve_path "$(config_string '.arduino_cli')")}"
+ARDUINO_CLI_CONFIG="${ARDUINO_CLI_CONFIG:-$(resolve_path "$(config_string '.arduino_cli_config')")}"
 CORE_ID="$(config_string '.arduino_core')"
 CORE_VERSION="$(config_string '.arduino_core_version')"
 FQBN="$(config_string '.fqbn')"
