@@ -104,7 +104,7 @@
     }
 
     function loadConfig() {
-      fetch("/api/v1/webhook")
+      fetch("/api/v1/config")
         .then((r) => r.json())
         .then((responseJson) => {
           const data = responseJson.data || {};
@@ -123,7 +123,7 @@
       .addEventListener("submit", async function (event) {
         event.preventDefault();
         try {
-          const response = await fetch("/api/v1/webhook", {
+          const response = await fetch("/api/v1/config", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -146,7 +146,7 @@
       });
 
     function update_elements() {
-      fetch("/api/v1/webhook")
+      fetch("/api/v1/config")
         .then((response) => response.json())
         .then((responseJson) => {
           const data = responseJson.data || {};

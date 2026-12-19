@@ -64,6 +64,8 @@ void core0Task(void *pvParameters)
 void setup()
 {
     Serial.begin(115200);
+    if (!config_file_commands.initialize())
+        Serial.println("[config] Aviso: mutex de configuracao indisponivel");
     // Initialize the file system (tenta montar; se falhar, tenta formatar)
     Serial.println("[fs] Montando LittleFS...");
     if (LittleFS.begin(false))

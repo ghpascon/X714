@@ -440,7 +440,7 @@
     }
 
     async function updateMode(field, value) {
-      const response = await fetch("/api/v1/reader/modes", {
+      const response = await fetch("/api/v1/config", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ [field]: value }),
@@ -578,10 +578,17 @@
     setInterval(update_html, 1000);
 
     function update_elements() {
-      fetch("/api/v1/reader/modes")
+      fetch("/api/v1/config")
         .then((response) => response.json())
         .then((responseJson) => {
-          modesState = responseJson.data || null;
+          const meta = responseJson.meta || {};
+          modesState = responseJson.data
+            ? {
+                ...responseJson.data,
+                buzzer_freq_min: meta.buzzer_freq_min ?? 100,
+                buzzer_freq_max: meta.buzzer_freq_max ?? 10000,
+              }
+            : null;
           renderModes();
         })
         .catch((error) => console.error("Erro:", error));

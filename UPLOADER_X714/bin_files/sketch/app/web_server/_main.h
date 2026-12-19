@@ -95,6 +95,22 @@ static bool serve_fs_file(const char *file_path, const char *content_type)
 class WEB_SERVER
 {
 public:
+    void apply_config_effects(uint16_t effects)
+    {
+        if (effects & CONFIG_FILE::APPLY_CLEAR_TAGS)
+            tag_commands.clear_tags();
+        if (effects & CONFIG_FILE::APPLY_READER_SETUP)
+            reader_module.request_setup();
+        if (effects & CONFIG_FILE::APPLY_ETHERNET)
+            connection.setup();
+        if ((effects & CONFIG_FILE::APPLY_WIFI) && wifi_ssid.length() > 0)
+        {
+            WiFi.disconnect(true);
+            WiFi.mode(WIFI_STA);
+            WiFi.begin(wifi_ssid.c_str(), wifi_password.c_str());
+        }
+    }
+
     void setup()
     {
         if (!hotspot_on && wifi_ssid.length() == 0)
@@ -174,6 +190,57 @@ public:
                   { serve_fs_file("/html/tag_tools.html", "text/html"); });
 
         // API health
+        server.on("/api/v1/config", HTTP_GET, []()
+                  {
+                      if (!ensure_html_route_auth())
+                          return;
+
+                      DynamicJsonDocument doc(4096);
+                      doc["status"] = "ok";
+                      JsonObject data = doc.createNestedObject("data");
+                      config_file_commands.get_config(data);
+                      JsonObject meta = doc.createNestedObject("meta");
+                      meta["buzzer_freq_min"] = min_buzzer_freq;
+                      meta["buzzer_freq_max"] = max_buzzer_freq;
+                      meta["wifi_password_configured"] = wifi_password.length() > 0;
+                      meta["protected_inventory_password_configured"] = protected_inventory_password.length() > 0;
+                      send_json_response(200, doc); });
+
+        server.on("/api/v1/config", HTTP_POST, [this]()
+                  {
+                      if (!ensure_html_route_auth())
+                          return;
+
+                      DynamicJsonDocument body(4096);
+                      if (!parse_json_body(body))
+                          return;
+
+                      JsonObjectConst patch = body["data"].is<JsonObjectConst>()
+                                                  ? body["data"].as<JsonObjectConst>()
+                                                  : body.as<JsonObjectConst>();
+                      if (patch.isNull())
+                      {
+                          send_status_error(400, "expected a JSON configuration object");
+                          return;
+                      }
+
+                      uint16_t effects = CONFIG_FILE::APPLY_NONE;
+                      String error;
+                      if (!config_file_commands.set_config(patch, effects, error))
+                      {
+                          StaticJsonDocument<192> response;
+                          response["status"] = "error";
+                          response["message"] = error;
+                          send_json_response(400, response);
+                          return;
+                      }
+
+                      apply_config_effects(effects);
+                      StaticJsonDocument<128> response;
+                      response["status"] = "ok";
+                      response["restart_required"] = (effects & CONFIG_FILE::APPLY_RESTART_REQUIRED) != 0;
+                      send_json_response(200, response); });
+
         server.on("/api/v1/status", HTTP_GET, []()
                   {
                       if (!ensure_html_route_auth())
@@ -802,7 +869,7 @@ public:
                       doc["status"] = "ok";
                       JsonObject data = doc.createNestedObject("data");
                       data["wifi_ssid"] = wifi_ssid;
-                      data["wifi_password"] = wifi_password;
+                      data["wifi_password_configured"] = wifi_password.length() > 0;
                       data["hotspot_name"] = hotspot_name;
                       data["connected"] = wifi_connected;
                       data["current_ip"] = wifi_connected ? WiFi.localIP().toString() : "-";
@@ -904,7 +971,7 @@ public:
                       doc["status"] = "ok";
                       JsonObject data = doc.createNestedObject("data");
                       data["enabled"] = protected_inventory_enabled;
-                      data["password"] = protected_inventory_password;
+                      data["password_configured"] = protected_inventory_password.length() > 0;
                       send_json_response(200, doc); });
 
         server.on("/api/v1/protected-inventory", HTTP_POST, []()

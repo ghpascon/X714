@@ -1,10 +1,32 @@
 #include "vars.h"
 #include <stdlib.h>
+#include <ArduinoJson.h>
+#include <freertos/semphr.h>
 
 // ==================== Classe de Configuração ====================
 class CONFIG_FILE
 {
 private:
+	SemaphoreHandle_t config_mutex = nullptr;
+
+	class LockGuard
+	{
+	private:
+		SemaphoreHandle_t mutex;
+
+	public:
+		explicit LockGuard(SemaphoreHandle_t handle) : mutex(handle)
+		{
+			if (mutex)
+				xSemaphoreTake(mutex, portMAX_DELAY);
+		}
+		~LockGuard()
+		{
+			if (mutex)
+				xSemaphoreGive(mutex);
+		}
+	};
+
 	// Buffer reutilizado para montar a string de configuração (reduz fragmentação)
 	String new_config;
 
@@ -127,11 +149,189 @@ private:
 		return t;
 	}
 
+	bool is_bool_config_key(const String &key)
+	{
+		return key == "start_reading" || key == "gpi_start" || key == "always_send" ||
+			   key == "simple_send" || key == "hotspot_on" || key == "keyboard" ||
+			   key == "buzzer_on" || key == "buzzer_pwm" || key == "decode_gtin" ||
+			   key == "dhcp_on" || key == "webhook_on" ||
+			   key == "protected_inventory_enabled" || key == "read_tid" || key == "ant_check";
+	}
+
+	bool is_string_config_key(const String &key)
+	{
+		return key == "simple_send_format" || key == "hotspot_name" || key == "static_ip" ||
+			   key == "gateway_ip" || key == "subnet_mask" || key == "webhook_url" ||
+			   key == "prefix" || key == "protected_inventory_password" ||
+			   key == "wifi_ssid" || key == "wifi_password" || key == "write_prefix" ||
+			   key == "inv_target" || key == "inv_mask" || key == "write_power";
+	}
+
+	bool is_numeric_config_key(const String &key)
+	{
+		return key == "session" || key == "gpi_stop_delay" || key == "buzzer_freq" ||
+			   key == "indicator_time" || key == "webhook_interval" || key == "read_interval" ||
+			   key == "rf_mode" || key == "q_value" || key == "scan_time" ||
+			   key == "write_retry";
+	}
+
+	bool validate_json_value(const String &key, JsonVariantConst value, String &text, String &error)
+	{
+		if (value.isNull())
+		{
+			error = "null is not allowed";
+			return false;
+		}
+
+		if (is_bool_config_key(key))
+		{
+			if (!value.is<bool>())
+			{
+				error = "expected boolean";
+				return false;
+			}
+			text = value.as<bool>() ? "on" : "off";
+			return true;
+		}
+
+		if (is_numeric_config_key(key))
+		{
+			if (!value.is<int>() && !value.is<unsigned int>() && !value.is<long>() && !value.is<unsigned long>())
+			{
+				error = "expected integer";
+				return false;
+			}
+			const long number = value.as<long>();
+			if ((key == "session" && (number < 0 || number > max_session)) ||
+				(key == "gpi_stop_delay" && number < 0) ||
+				(key == "buzzer_freq" && (number < min_buzzer_freq || number > max_buzzer_freq)) ||
+				(key == "indicator_time" && number < 0) ||
+				(key == "webhook_interval" && number < 0) ||
+				(key == "read_interval" && number < 50) ||
+				(key == "rf_mode" && !rf_mode_is_valid(number)) ||
+				(key == "q_value" && (number < 0 || number > 15)) ||
+				(key == "scan_time" && (number < 0 || number > 255)) ||
+				(key == "write_retry" && (number < 0 || number > 7)))
+			{
+				error = "value is outside the allowed range";
+				return false;
+			}
+			text = String(number);
+			return true;
+		}
+
+		if (!is_string_config_key(key) || !value.is<const char *>())
+		{
+			error = "unknown key or invalid value type";
+			return false;
+		}
+
+		text = value.as<String>();
+		if (text.length() > 512 || text.indexOf('\n') >= 0 || text.indexOf('\r') >= 0)
+		{
+			error = "string is too long or contains a line break";
+			return false;
+		}
+		text = trimStr(text);
+
+		if (key == "simple_send_format" && text.length() > 0)
+		{
+			text = normalize_simple_send_format(text);
+			if (text.length() == 0)
+			{
+				error = "invalid simple_send_format";
+				return false;
+			}
+		}
+		else if (key == "inv_target")
+		{
+			text.toLowerCase();
+			if (text != "a" && text != "b" && text != "0" && text != "1")
+			{
+				error = "inv_target must be a or b";
+				return false;
+			}
+		}
+		else if (key == "inv_mask")
+		{
+			byte mem;
+			uint16_t addr;
+			String data;
+			if (!parse_inventory_mask(text, mem, addr, data))
+			{
+				error = "invalid inv_mask";
+				return false;
+			}
+		}
+		else if (key == "write_power")
+		{
+			text.toLowerCase();
+			if (text != "auto" && (!is_decimal_string(text) || text.toInt() < 0 || text.toInt() > max_power))
+			{
+				error = "invalid write_power";
+				return false;
+			}
+		}
+		else if (key == "static_ip" || key == "gateway_ip" || key == "subnet_mask")
+		{
+			IPAddress parsed;
+			if (text.length() > 0 && !parsed.fromString(text))
+			{
+				error = "invalid IPv4 address";
+				return false;
+			}
+		}
+		else if (key == "protected_inventory_password" && text.length() > 0 && !validateHex(text, 8))
+		{
+			error = "protected_inventory_password must contain 8 hex characters";
+			return false;
+		}
+		else if (key == "protected_inventory_password" && text.length() == 0)
+		{
+			text = "00000000";
+		}
+		else if ((key == "wifi_ssid" && text.length() > 32) ||
+				 (key == "wifi_password" && text.length() > 64) ||
+				 (key == "hotspot_name" && text.length() > 32))
+		{
+			error = "network value exceeds its maximum length";
+			return false;
+		}
+
+		return true;
+	}
+
+	bool is_antenna_key(const String &key, int &antenna_id)
+	{
+		if (!key.startsWith("antenna_"))
+			return false;
+		const String suffix = key.substring(8);
+		if (!is_decimal_string(suffix))
+			return false;
+		antenna_id = suffix.toInt();
+		return antenna_id >= 1 && antenna_id <= ant_qtd;
+	}
+
+	bool config_value_changed(const String &key, JsonVariantConst current, const String &text)
+	{
+		if (key == "wifi_password")
+			return wifi_password != text;
+		if (key == "protected_inventory_password")
+			return protected_inventory_password != text;
+		if (is_bool_config_key(key))
+			return current.isNull() || current.as<bool>() != (text == "on");
+		if (is_numeric_config_key(key))
+			return current.isNull() || current.as<long>() != text.toInt();
+		if (key == "write_power")
+			return current.isNull() || current.as<String>() != text;
+		return current.isNull() || current.as<String>() != text;
+	}
+
 	// Salva um parâmetro lido do arquivo
 	// Retorna true se o parâmetro foi reconhecido e aplicado
 	bool save_parameter(String parameter)
 	{
-		Serial.println("[config] Processing parameter: " + parameter);
+		Serial.println("[config] Processing configuration parameter");
 		bool handled = false;
 
 		// ==================== Configuração da antena ====================
@@ -465,6 +665,233 @@ private:
 	}
 
 public:
+	bool initialize()
+	{
+		if (!config_mutex)
+			config_mutex = xSemaphoreCreateMutex();
+		return config_mutex != nullptr;
+	}
+
+	enum ApplyFlags : uint16_t
+	{
+		APPLY_NONE = 0,
+		APPLY_READER_SETUP = 1 << 0,
+		APPLY_CLEAR_TAGS = 1 << 1,
+		APPLY_ETHERNET = 1 << 2,
+		APPLY_WIFI = 1 << 3,
+		APPLY_RESTART_REQUIRED = 1 << 4
+	};
+
+	// Canonical configuration view. Secrets are opt-in so network APIs can keep redacting them.
+	void get_config(JsonObject data, bool include_secrets = false)
+	{
+		for (int i = 0; i < ant_qtd; ++i)
+		{
+			JsonObject item = data.createNestedObject("antenna_" + String(i + 1));
+			item["active"] = antena[i].active == 1;
+			item["power"] = antena[i].power;
+			item["rssi"] = antena[i].rssi;
+		}
+		data["session"] = session;
+		data["start_reading"] = start_reading;
+		data["gpi_start"] = gpi_start;
+		data["gpi_stop_delay"] = gpi_stop_delay;
+		data["always_send"] = always_send;
+		data["simple_send"] = simple_send;
+		data["simple_send_format"] = simple_send_format;
+		data["hotspot_on"] = hotspot_on;
+		data["hotspot_name"] = hotspot_name;
+		data["keyboard"] = keyboard;
+		data["buzzer_on"] = buzzer_on;
+		data["buzzer_pwm"] = buzzer_pwm;
+		data["buzzer_freq"] = buzzer_freq;
+		data["indicator_time"] = indicator_time;
+		data["decode_gtin"] = decode_gtin;
+		data["dhcp_on"] = dhcp_on;
+		data["static_ip"] = static_ip;
+		data["gateway_ip"] = gateway_ip;
+		data["subnet_mask"] = subnet_mask;
+		data["read_interval"] = read_interval;
+		data["webhook_on"] = webhook_on;
+		data["webhook_url"] = webhook_url;
+		data["webhook_interval"] = webhook_interval;
+		data["prefix"] = prefix;
+		data["protected_inventory_enabled"] = protected_inventory_enabled;
+		if (include_secrets)
+			data["protected_inventory_password"] = protected_inventory_password;
+		data["wifi_ssid"] = wifi_ssid;
+		if (include_secrets)
+			data["wifi_password"] = wifi_password;
+		data["write_prefix"] = write_prefix;
+		data["rf_mode"] = rf_mode;
+		data["read_tid"] = read_tid;
+		data["q_value"] = q_value;
+		data["inv_target"] = inv_target ? "b" : "a";
+		data["scan_time"] = scan_time;
+		data["inv_mask"] = inventory_mask_to_string(inv_mask_mem, inv_mask_addr, inv_mask_data);
+		data["write_retry"] = write_retry;
+		data["write_power"] = write_power == 0 ? "auto" : String(write_power);
+		data["ant_check"] = ant_check;
+	}
+
+	JsonObject get_config(JsonDocument &document, bool include_secrets = false)
+	{
+		JsonObject data = document.to<JsonObject>();
+		get_config(data, include_secrets);
+		return data;
+	}
+
+	// Partial update: validates the complete patch before changing any runtime values.
+	bool set_config(JsonObjectConst patch, uint16_t &effects, String &error)
+	{
+		LockGuard lock(config_mutex);
+		effects = APPLY_NONE;
+		error = "";
+		if (patch.isNull() || patch.size() == 0)
+		{
+			error = "configuration map must not be empty";
+			return false;
+		}
+
+		bool next_start_reading = start_reading;
+		bool next_gpi_start = gpi_start;
+		if (patch.containsKey("start_reading"))
+		{
+			if (!patch["start_reading"].is<bool>())
+			{
+				error = "start_reading: expected boolean";
+				return false;
+			}
+			next_start_reading = patch["start_reading"].as<bool>();
+		}
+		if (patch.containsKey("gpi_start"))
+		{
+			if (!patch["gpi_start"].is<bool>())
+			{
+				error = "gpi_start: expected boolean";
+				return false;
+			}
+			next_gpi_start = patch["gpi_start"].as<bool>();
+		}
+		if (next_start_reading && next_gpi_start)
+		{
+			if (patch.containsKey("start_reading") && !patch.containsKey("gpi_start"))
+				next_gpi_start = false;
+			else
+			{
+				error = "start_reading and gpi_start cannot both be enabled";
+				return false;
+			}
+		}
+
+		// First pass validates every key/value, including nested antenna objects.
+		for (JsonPairConst pair : patch)
+		{
+			const String key = pair.key().c_str();
+			int antenna_id = 0;
+			if (is_antenna_key(key, antenna_id))
+			{
+				JsonObjectConst item = pair.value().as<JsonObjectConst>();
+				if (item.isNull() || item.size() == 0)
+				{
+					error = key + ": expected object with active, power, and/or rssi";
+					return false;
+				}
+				for (JsonPairConst field : item)
+				{
+					const String field_name = field.key().c_str();
+					if (field_name == "active")
+					{
+						if (!field.value().is<bool>())
+							goto invalid_antenna_value;
+					}
+					else if (field_name == "power" || field_name == "rssi")
+					{
+						if (!field.value().is<int>() && !field.value().is<unsigned int>())
+							goto invalid_antenna_value;
+						const int number = field.value().as<int>();
+						if ((field_name == "power" && (number < min_power || number > max_power)) ||
+							(field_name == "rssi" && (number < min_rssi || number > 255)))
+							goto invalid_antenna_value;
+					}
+					else
+					{
+						error = key + ": unknown antenna property";
+						return false;
+					}
+				}
+				continue;
+
+			invalid_antenna_value:
+				error = key + ": invalid active, power, or rssi value";
+				return false;
+			}
+
+			String value_text;
+			String value_error;
+			if (!validate_json_value(key, pair.value(), value_text, value_error))
+			{
+				error = key + ": " + value_error;
+				return false;
+			}
+		}
+
+		// Apply only after the whole patch passed validation.
+		DynamicJsonDocument current_doc(4096);
+		JsonObject current_config = current_doc.to<JsonObject>();
+		get_config(current_config);
+		if (patch.containsKey("start_reading") && next_start_reading && !patch.containsKey("gpi_start"))
+			gpi_start = false;
+		for (JsonPairConst pair : patch)
+		{
+			const String key = pair.key().c_str();
+			int antenna_id = 0;
+			if (is_antenna_key(key, antenna_id))
+			{
+				JsonObjectConst item = pair.value().as<JsonObjectConst>();
+				const int index = antenna_id - 1;
+				const bool active = item["active"].isNull() ? antena[index].active : item["active"].as<bool>();
+				const int power = item["power"].isNull() ? antena[index].power : item["power"].as<int>();
+				const int rssi = item["rssi"].isNull() ? antena[index].rssi : item["rssi"].as<int>();
+				const JsonObjectConst old_item = current_config[key].as<JsonObjectConst>();
+				const bool changed = (!item["active"].isNull() && active != old_item["active"].as<bool>()) ||
+									 (!item["power"].isNull() && power != old_item["power"].as<int>()) ||
+									 (!item["rssi"].isNull() && rssi != old_item["rssi"].as<int>());
+				antena_commands.set_antena(antenna_id, active, power, rssi);
+				if (changed)
+					effects |= APPLY_READER_SETUP;
+				continue;
+			}
+
+			String value_text;
+			String value_error;
+			validate_json_value(key, pair.value(), value_text, value_error); // guaranteed by validation pass
+			const bool changed = config_value_changed(key, current_config[key], value_text);
+			if (!save_parameter(key + ":" + value_text))
+			{
+				error = key + ": could not apply value";
+				return false;
+			}
+
+			if (changed && (key == "rf_mode" || key == "q_value" || key == "scan_time" || key == "inv_mask" ||
+							key == "write_retry" || key == "write_power" || key == "ant_check" ||
+							key == "protected_inventory_enabled" || key == "protected_inventory_password"))
+				effects |= APPLY_READER_SETUP;
+			if (changed && key == "read_tid")
+				effects |= APPLY_CLEAR_TAGS;
+			if (changed && (key == "dhcp_on" || key == "static_ip" || key == "gateway_ip" || key == "subnet_mask"))
+				effects |= APPLY_ETHERNET;
+			if (changed && (key == "wifi_ssid" || key == "wifi_password"))
+				effects |= APPLY_WIFI;
+			if (changed && (key == "hotspot_on" || key == "hotspot_name"))
+				effects |= APPLY_RESTART_REQUIRED;
+			if (changed && key == "wifi_ssid" && wifi_ssid.length() == 0)
+				effects |= APPLY_RESTART_REQUIRED;
+		}
+
+		return true;
+	}
+
 	// Salva toda a configuração no arquivo
 	void save_config()
 	{
@@ -476,6 +903,8 @@ public:
 
 		if ((millis() - last_save_time) < save_time)
 			return;
+
+		LockGuard lock(config_mutex);
 
 		last_save_time = millis();
 

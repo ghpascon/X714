@@ -1,4 +1,4 @@
-/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER/.build-stage.Gy0Why/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_fr_FR.cpp.o: \
+/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.JfbZmN/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_fr_FR.cpp.o: \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_fr_FR.cpp \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/Arduino.h \

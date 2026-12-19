@@ -162,46 +162,18 @@ public:
         }
         else if (cmd == "#get_config")
         {
-            // Todas as variaveis configuraveis (exceto senhas), uma por linha: #CFG:chave=valor
-            for (int i = 0; i < ant_qtd; i++)
-                myserial.write("#CFG:antena_" + String(i + 1) + "=" + String(antena[i].active ? "on" : "off") + "," + String(antena[i].power) + "," + String(antena[i].rssi));
-            myserial.write("#CFG:session=" + String(session));
-            myserial.write("#CFG:start_reading=" + onoff(start_reading));
-            myserial.write("#CFG:gpi_start=" + onoff(gpi_start));
-            myserial.write("#CFG:gpi_stop_delay=" + String(gpi_stop_delay));
-            myserial.write("#CFG:always_send=" + onoff(always_send));
-            myserial.write("#CFG:simple_send=" + onoff(simple_send));
-            myserial.write("#CFG:simple_send_format=" + simple_send_format);
-            myserial.write("#CFG:keyboard=" + onoff(keyboard));
-            myserial.write("#CFG:decode_gtin=" + onoff(decode_gtin));
-            myserial.write("#CFG:buzzer_on=" + onoff(buzzer_on));
-            myserial.write("#CFG:buzzer_pwm=" + onoff(buzzer_pwm));
-            myserial.write("#CFG:buzzer_freq=" + String(buzzer_freq));
-            myserial.write("#CFG:indicator_time=" + String(indicator_time));
-            myserial.write("#CFG:read_interval=" + String(read_interval));
-            myserial.write("#CFG:hotspot_on=" + onoff(hotspot_on));
-            myserial.write("#CFG:hotspot_name=" + hotspot_name);
-            myserial.write("#CFG:dhcp_on=" + onoff(dhcp_on));
-            myserial.write("#CFG:static_ip=" + static_ip);
-            myserial.write("#CFG:gateway_ip=" + gateway_ip);
-            myserial.write("#CFG:subnet_mask=" + subnet_mask);
-            myserial.write("#CFG:wifi_ssid=" + wifi_ssid);
-            myserial.write("#CFG:webhook_on=" + onoff(webhook_on));
-            myserial.write("#CFG:webhook_url=" + webhook_url);
-            myserial.write("#CFG:webhook_interval=" + String(webhook_interval));
-            myserial.write("#CFG:prefix=" + prefix);
-            myserial.write("#CFG:write_prefix=" + write_prefix);
-            myserial.write("#CFG:protected_inventory=" + onoff(protected_inventory_enabled));
-            myserial.write("#CFG:rf_mode=" + String(rf_mode));
-            myserial.write("#CFG:read_tid=" + onoff(read_tid));
-            myserial.write("#CFG:q_value=" + String(q_value));
-            myserial.write("#CFG:inv_target=" + String(inv_target ? "b" : "a"));
-            myserial.write("#CFG:scan_time=" + String(scan_time));
-            myserial.write("#CFG:inv_mask=" + inventory_mask_to_string(inv_mask_mem, inv_mask_addr, inv_mask_data));
-            myserial.write("#CFG:write_retry=" + String(write_retry));
-            myserial.write("#CFG:write_power=" + write_power_text());
-            myserial.write("#CFG:ant_check=" + onoff(ant_check));
-            myserial.write("#CFG:END");
+            DynamicJsonDocument doc(8192);
+            config_file_commands.get_config(doc, true);
+            if (doc.overflowed())
+            {
+                myserial.write("#CFG:ERROR:configuration map overflow");
+                return true;
+            }
+
+            String json;
+            json.reserve(2048);
+            serializeJson(doc, json);
+            myserial.write("#CFG:" + json);
         }
         else if (cmd == "#get_inventory_config")
         {
@@ -352,6 +324,8 @@ private:
                 mask |= 4;
             else
                 return 0;
+            if (comma >= (int)text.length())
+                break;
             start = comma + 1;
         }
         return mask;

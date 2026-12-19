@@ -1,0 +1,5 @@
+#line 1 "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/config.json"
+{
+  "com_port": "AUTO",
+  "esp32s3": true
+}

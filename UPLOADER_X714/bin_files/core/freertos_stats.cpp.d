@@ -1,4 +1,4 @@
-/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER/.build-stage.Gy0Why/bin_files/core/freertos_stats.cpp.o: \
+/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.JfbZmN/bin_files/core/freertos_stats.cpp.o: \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/freertos_stats.cpp \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/freertos_stats.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/Print.h \

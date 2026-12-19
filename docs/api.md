@@ -57,6 +57,32 @@ Todas as rotas HTML e API exigem autenticacao HTTP Basic.
 
 ## API
 
+### Configuração unificada
+
+- `GET /api/v1/config`
+- `POST /api/v1/config`
+
+O GET retorna o mapa atual em `data`, com tipos JSON nativos. Indicadores somente de leitura (limites do buzzer e presença de credenciais) ficam em `meta` e não devem ser enviados no patch. O POST recebe um patch parcial: chaves omitidas permanecem inalteradas. O mapa inteiro é validado antes de qualquer alteração; chave desconhecida, tipo incorreto ou valor fora da faixa retorna `400` sem aplicar o patch.
+
+Exemplo de atualização:
+
+```json
+{
+  "prefix": "LOJA-",
+  "read_interval": 250,
+  "antenna_1": { "active": true, "power": 30, "rssi": 45 },
+  "rf_mode": 5
+}
+```
+
+As chaves seguem os nomes da configuração persistida (`session`, `start_reading`, `dhcp_on`, `wifi_ssid`, `webhook_url`, `rf_mode`, `inv_mask`, etc.). Antenas são objetos `antenna_1` até `antenna_4` com propriedades parciais `active`, `power` e `rssi`. `write_power` aceita `"auto"` ou um inteiro. Campos booleanos usam `true`/`false`.
+
+Senhas nunca são retornadas: `meta` informa somente `wifi_password_configured` e `protected_inventory_password_configured`. As credenciais podem ser definidas via POST. Ao atualizar Wi-Fi ou senha protegida pela interface, campo de senha vazio é omitido e não altera o valor armazenado.
+
+Após sucesso, a resposta inclui `restart_required`. Alterações de `hotspot_on`, `hotspot_name` e a limpeza de `wifi_ssid` (volta ao modo AP) exigem reinicialização para entrar em vigor. Mudanças de leitor/antena agendam o setup do leitor; `read_tid` limpa o inventário em memória; Ethernet reaplica a configuração de IP; credenciais Wi-Fi reconectam a estação. Prefixo e webhook são aplicados em tempo real. A persistência usa o salvamento periódico existente.
+
+As rotas agrupadas antigas continuam disponíveis para compatibilidade. As páginas de configuração fornecidas usam `/api/v1/config`.
+
 ### Health
 
 - `GET /api/v1/status`
@@ -293,7 +319,7 @@ Exemplo:
 Retorna:
 
 - `wifi_ssid`
-- `wifi_password`
+- `wifi_password_configured` (boolean; segredo nunca é retornado)
 - `hotspot_name` (vale apos reiniciar; vazio = nome padrao)
 - `connected`
 - `current_ip`
@@ -355,7 +381,7 @@ Exemplo:
 Retorna:
 
 - `enabled`
-- `password`
+- `password_configured` (boolean; segredo nunca é retornado)
 
 - `POST /api/v1/protected-inventory`
 

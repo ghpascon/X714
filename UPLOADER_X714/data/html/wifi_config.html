@@ -109,13 +109,12 @@
     }
 
     function loadConfig() {
-      fetch("/api/v1/network/wifi")
+      fetch("/api/v1/config")
         .then((response) => response.json())
         .then((responseJson) => {
           const data = responseJson.data || {};
           document.getElementById("wifi_ssid").value = data.wifi_ssid || "";
-          document.getElementById("wifi_password").value =
-            data.wifi_password || "";
+          document.getElementById("wifi_password").value = "";
           document.getElementById("hotspot_name").value =
             data.hotspot_name || "";
         })
@@ -129,12 +128,17 @@
       .addEventListener("submit", async function (event) {
         event.preventDefault();
         try {
-          const response = await fetch("/api/v1/network/wifi", {
+          const response = await fetch("/api/v1/config", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               wifi_ssid: document.getElementById("wifi_ssid").value.trim(),
-              wifi_password: document.getElementById("wifi_password").value,
+              ...(document.getElementById("wifi_password").value
+                ? {
+                    wifi_password:
+                      document.getElementById("wifi_password").value,
+                  }
+                : {}),
               hotspot_name: document
                 .getElementById("hotspot_name")
                 .value.trim(),
@@ -145,7 +149,12 @@
           if (!response.ok || json.status !== "ok") {
             throw new Error(json.message || "falha ao salvar");
           }
-          setStatus("Configuração Wi-Fi salva.", false);
+          setStatus(
+            json.restart_required
+              ? "Configuração salva. Reinicie o dispositivo para aplicar o modo ou nome do hotspot."
+              : "Configuração Wi-Fi salva.",
+            false,
+          );
           update_elements();
         } catch (error) {
           setStatus("Erro ao salvar Wi-Fi: " + error, true);

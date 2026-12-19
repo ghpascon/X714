@@ -282,13 +282,13 @@
       set("scan_time", data.scan_time);
       set("inv_mask", data.inv_mask);
       set("write_retry", data.write_retry);
-      set("write_power", data.write_power);
+      set("write_power", data.write_power === "auto" ? 0 : data.write_power);
       set("ant_check", data.ant_check);
     }
 
     async function loadConfig() {
       try {
-        const response = await fetch("/api/v1/reader/config");
+        const response = await fetch("/api/v1/config");
         const json = await response.json();
         applyConfigToForm(json.data || {});
       } catch (error) {
@@ -303,7 +303,7 @@
         try {
           const num = (id) => Number(document.getElementById(id).value || 0);
           const text = (id) => document.getElementById(id).value;
-          const response = await fetch("/api/v1/reader/config", {
+          const response = await fetch("/api/v1/config", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -388,7 +388,7 @@
     }
 
     function update_elements() {
-      fetch("/api/v1/reader/config")
+      fetch("/api/v1/config")
         .then((response) => response.json())
         .then((responseJson) => {
           const d = responseJson.data || {};
@@ -403,7 +403,10 @@
             ["SCAN TIME", String(d.scan_time ?? "-")],
             ["INVENTORY MASK", String(d.inv_mask ?? "-")],
             ["WRITE RETRY", String(d.write_retry ?? "-")],
-            ["WRITE POWER", d.write_power ? d.write_power + " dBm" : "AUTO"],
+            [
+              "WRITE POWER",
+              d.write_power === "auto" ? "AUTO" : d.write_power + " dBm",
+            ],
             ["ANTENNA CHECK", d.ant_check ? "ON" : "OFF"],
           ]);
         })

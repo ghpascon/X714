@@ -136,7 +136,7 @@
     }
 
     function loadConfig() {
-      fetch("/api/v1/network/ethernet")
+      fetch("/api/v1/config")
         .then((response) => response.json())
         .then((responseJson) => {
           const data = responseJson.data || {};
@@ -163,7 +163,7 @@
         };
 
         try {
-          const response = await fetch("/api/v1/network/ethernet", {
+          const response = await fetch("/api/v1/config", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload),

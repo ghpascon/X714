@@ -87,18 +87,18 @@
 
       // Função para carregar configuração atual
       function loadCurrentConfig() {
-        fetch("/api/v1/prefix")
+        fetch("/api/v1/config")
           .then((response) => response.json())
           .then((responseJson) => {
             const data = responseJson.data || {};
-            document.getElementById("prefix").value = data.prefix;
+            document.getElementById("prefix").value = data.prefix || "";
           })
           .catch((error) => console.error("Error:", error));
       }
 
       // Função para atualizar tabela de configuração atual
       function updateCurrentConfigTable() {
-        fetch("/api/v1/prefix")
+        fetch("/api/v1/config")
           .then((response) => response.json())
           .then((responseJson) => {
             const data = responseJson.data || {};
@@ -131,7 +131,7 @@
         .addEventListener("submit", async function (event) {
           event.preventDefault();
           try {
-            const response = await fetch("/api/v1/prefix", {
+            const response = await fetch("/api/v1/config", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({

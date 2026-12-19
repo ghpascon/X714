@@ -15,7 +15,9 @@ public:
         if (cmd.length() > 0)
         {
             // Se for um set_cmd, envia tudo de uma vez
-            if (cmd.startsWith("#set_cmd:"))
+            String command_prefix = cmd;
+            command_prefix.toLowerCase();
+            if (command_prefix.startsWith("#set_cmd:") || command_prefix.startsWith("#set_config:"))
             {
                 check_commands(cmd);
                 return; // não continua separando
@@ -65,6 +67,22 @@ private:
 
         sanitized.trim();
         return sanitized;
+    }
+
+    void apply_config_effects(uint16_t effects)
+    {
+        if (effects & CONFIG_FILE::APPLY_CLEAR_TAGS)
+            tag_commands.clear_tags();
+        if (effects & CONFIG_FILE::APPLY_READER_SETUP)
+            reader_module.request_setup();
+        if (effects & CONFIG_FILE::APPLY_ETHERNET)
+            connection.setup();
+        if ((effects & CONFIG_FILE::APPLY_WIFI) && wifi_ssid.length() > 0)
+        {
+            WiFi.disconnect(true);
+            WiFi.mode(WIFI_STA);
+            WiFi.begin(wifi_ssid.c_str(), wifi_password.c_str());
+        }
     }
 
     void change_password_cmd(String cmd)
@@ -220,6 +238,32 @@ public:
         if (cmd.length() == 0)
             return;
         last_command_ms = millis();
+
+        if (cmd.startsWith("#set_config:"))
+        {
+            String json = original_cmd.substring(original_cmd.indexOf(':') + 1);
+            json.trim();
+            DynamicJsonDocument doc(4096);
+            const DeserializationError parse_error = deserializeJson(doc, json);
+            if (parse_error || !doc.is<JsonObject>())
+            {
+                myserial.write("#SET_CONFIG:ERROR:invalid JSON object");
+                return;
+            }
+
+            uint16_t effects = CONFIG_FILE::APPLY_NONE;
+            String error;
+            if (!config_file_commands.set_config(doc.as<JsonObjectConst>(), effects, error))
+            {
+                myserial.write("#SET_CONFIG:ERROR:" + error);
+                return;
+            }
+
+            apply_config_effects(effects);
+            myserial.write(String("#SET_CONFIG:OK") + ((effects & CONFIG_FILE::APPLY_RESTART_REQUIRED) ? ":RESTART_REQUIRED" : ""));
+            return;
+        }
+
         // ================= Comandos Gerais =================
         if (cmd == "#ping" || cmd == "ping")
         {

@@ -186,10 +186,9 @@
     }
 
     function getPayload() {
-      const antennas = [];
+      const config = {};
       for (let i = 1; i <= 4; i += 1) {
-        antennas.push({
-          id: i,
+        config[`antenna_${i}`] = {
           active: document.querySelector(`[name="ANT_${i}_CHECK"]`).checked,
           power: Number(
             document.querySelector(`[name="ANT_${i}_POWER"]`).value || 0,
@@ -197,25 +196,26 @@
           rssi: Number(
             document.querySelector(`[name="ANT_${i}_RSSI"]`).value || 0,
           ),
-        });
+        };
       }
-      return { antennas };
+      return config;
     }
 
     async function loadConfig() {
-      fetch("/api/v1/antenna/config")
+      fetch("/api/v1/config")
         .then((response) => response.json())
         .then((responseJson) => {
-          const data = responseJson.data || [];
-          data.forEach((ant) => {
-            const id = ant.id;
+          const data = responseJson.data || {};
+          for (let id = 1; id <= 4; id += 1) {
+            const ant = data[`antenna_${id}`];
+            if (!ant) continue;
             const check = document.querySelector(`[name="ANT_${id}_CHECK"]`);
             const power = document.querySelector(`[name="ANT_${id}_POWER"]`);
             const rssi = document.querySelector(`[name="ANT_${id}_RSSI"]`);
             if (check) check.checked = !!ant.active;
             if (power) power.value = ant.power;
             if (rssi) rssi.value = ant.rssi;
-          });
+          }
         })
         .catch((error) => console.error("Error fetching data:", error));
     }
@@ -225,7 +225,7 @@
       .addEventListener("submit", async function (event) {
         event.preventDefault();
         try {
-          const response = await fetch("/api/v1/antenna/config", {
+          const response = await fetch("/api/v1/config", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(getPayload()),
@@ -249,28 +249,27 @@
     setInterval(update_html, 1000);
 
     function att_table() {
-      fetch("/api/v1/antenna/config")
+      fetch("/api/v1/config")
         .then((response) => response.json())
         .then((responseJson) => {
-          const data = responseJson.data || [];
+          const data = responseJson.data || {};
           const tbody = document
             .getElementById("dataTable")
             .getElementsByTagName("tbody")[0];
           tbody.innerHTML = "";
-          data.forEach((ant) => {
+          for (let id = 1; id <= 4; id += 1) {
+            const ant = data[`antenna_${id}`];
+            if (!ant) continue;
             let tr = document.createElement("tr");
-            [
-              "A" + ant.id,
-              ant.active ? "ON" : "OFF",
-              ant.power,
-              ant.rssi,
-            ].forEach((cell) => {
-              let td = document.createElement("td");
-              td.textContent = String(cell);
-              tr.appendChild(td);
-            });
+            ["A" + id, ant.active ? "ON" : "OFF", ant.power, ant.rssi].forEach(
+              (cell) => {
+                let td = document.createElement("td");
+                td.textContent = String(cell);
+                tr.appendChild(td);
+              },
+            );
             tbody.appendChild(tr);
-          });
+          }
         })
         .catch((error) => console.error("Error fetching data:", error));
     }

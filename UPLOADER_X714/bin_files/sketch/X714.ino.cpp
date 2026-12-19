@@ -23,7 +23,7 @@ static void warn_low_stack(const char *task_name, TaskHandle_t handle);
 void core0Task(void *pvParameters);
 #line 64 "/home/gabriel/Desktop/_SMARTX/projects/X714/X714.ino"
 void setup();
-#line 131 "/home/gabriel/Desktop/_SMARTX/projects/X714/X714.ino"
+#line 133 "/home/gabriel/Desktop/_SMARTX/projects/X714/X714.ino"
 void loop();
 #line 18 "/home/gabriel/Desktop/_SMARTX/projects/X714/X714.ino"
 static void warn_low_stack(const char *task_name, TaskHandle_t handle)
@@ -75,6 +75,8 @@ void core0Task(void *pvParameters)
 void setup()
 {
     Serial.begin(115200);
+    if (!config_file_commands.initialize())
+        Serial.println("[config] Aviso: mutex de configuracao indisponivel");
     // Initialize the file system (tenta montar; se falhar, tenta formatar)
     Serial.println("[fs] Montando LittleFS...");
     if (LittleFS.begin(false))

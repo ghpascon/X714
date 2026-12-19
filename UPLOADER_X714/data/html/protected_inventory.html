@@ -106,28 +106,36 @@
 
       // Função para carregar configuração atual
       function loadCurrentConfig() {
-        fetch("/api/v1/protected-inventory")
+        fetch("/api/v1/config")
           .then((response) => response.json())
           .then((responseJson) => {
             const data = responseJson.data || {};
-            document.getElementById("enabled").value = data.enabled.toString();
-            document.getElementById("password").value = data.password;
+            document.getElementById("enabled").value = String(
+              data.protected_inventory_enabled,
+            );
+            document.getElementById("password").value = "";
           })
           .catch((error) => console.error("Error:", error));
       }
 
       // Função para atualizar tabela de configuração atual
       function updateCurrentConfigTable() {
-        fetch("/api/v1/protected-inventory")
+        fetch("/api/v1/config")
           .then((response) => response.json())
           .then((responseJson) => {
             const data = responseJson.data || {};
+            const meta = responseJson.meta || {};
             const tbody = document.getElementById("current_config_body");
             tbody.innerHTML = "";
 
             const rows = [
-              ["ENABLED", data.enabled ? "YES" : "NO"],
-              ["PASSWORD", data.password || "00000000"],
+              ["ENABLED", data.protected_inventory_enabled ? "YES" : "NO"],
+              [
+                "PASSWORD",
+                meta.protected_inventory_password_configured
+                  ? "CONFIGURED"
+                  : "DEFAULT",
+              ],
             ];
 
             rows.forEach((item) => {
@@ -165,12 +173,15 @@
           }
 
           try {
-            const response = await fetch("/api/v1/protected-inventory", {
+            const response = await fetch("/api/v1/config", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
-                enabled: document.getElementById("enabled").value === "true",
-                password: passwordField.value,
+                protected_inventory_enabled:
+                  document.getElementById("enabled").value === "true",
+                ...(passwordField.value
+                  ? { protected_inventory_password: passwordField.value }
+                  : {}),
               }),
             });
 
