@@ -1,4 +1,3 @@
-# Builds the X714 firmware package and publishes the Linux uploader ZIP.
 name: Build and publish Linux uploader
 
 on:
@@ -71,7 +70,7 @@ jobs:
       - name: Copy uploader ZIP into project uploader folder
         if: github.event_name != 'pull_request'
         run: |
-          destination="executables-repo/UPLOADERS/$PROJECT_NAME/UPLOADER_${PROJECT_NAME}"
+          destination="executables-repo/UPLOADERS/$PROJECT_NAME"
           mkdir -p "$destination"
           cp "dist/UPLOADER_${PROJECT_NAME}.zip" "$destination/"
 
@@ -81,7 +80,7 @@ jobs:
           cd executables-repo
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add "UPLOADERS/$PROJECT_NAME/UPLOADER_${PROJECT_NAME}/UPLOADER_${PROJECT_NAME}.zip"
+          git add "UPLOADERS/$PROJECT_NAME/UPLOADER_${PROJECT_NAME}.zip"
 
           if git diff --cached --quiet; then
             echo "No changes to commit"
