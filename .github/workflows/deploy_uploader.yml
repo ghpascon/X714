@@ -30,6 +30,8 @@ jobs:
           echo "ARDUINO_CLI_CONFIG=$RUNNER_TEMP/arduino-cli.yaml" >> "$GITHUB_ENV"
           arduino-cli core update-index --config-file "$RUNNER_TEMP/arduino-cli.yaml"
           arduino-cli core install esp32:esp32@3.3.10 --config-file "$RUNNER_TEMP/arduino-cli.yaml"
+          arduino-cli lib update-index --config-file "$RUNNER_TEMP/arduino-cli.yaml"
+          arduino-cli lib install ArduinoJson@7.4.3 --config-file "$RUNNER_TEMP/arduino-cli.yaml"
 
       - name: Build firmware and package uploader
         run: |
