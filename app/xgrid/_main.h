@@ -62,7 +62,7 @@ static inline void xgrid_mark(XgridStage stage, uint32_t detail = 0)
 // ao leitor, TagStore, configuração e myserial permanece no loop proprietário.
 class XGRID
 {
-    static constexpr int TAG_BATCH_SIZE = 20;
+    static constexpr int TAG_BATCH_SIZE = 50;
     static constexpr int TAG_CAPACITY_TRIGGER = TagStore::CAPACITY - TAG_BATCH_SIZE;
     static constexpr unsigned long BATCH_RETRY_BACKOFF_MS = 5000UL;
     // Lotes limitados a TAG_BATCH_SIZE tags para reduzir o pico de memória durante o POST.
