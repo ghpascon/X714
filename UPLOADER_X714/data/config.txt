@@ -24,11 +24,11 @@ webhook_on:off
 webhook_url:http://192.168.1.10:5001
 webhook_interval:10000
 xgrid_on:on
-xgrid_url:http://192.168.10.8:8000
-xgrid_username:Renan
+xgrid_url:https://dev.xgrid.com.br
+xgrid_username:smtx_admin
 xgrid_password:Smtx4321$
 xgrid_ca_cert:
-xgrid_keepalive_interval:30
+xgrid_keepalive_interval:10
 xgrid_refresh_interval:15
 prefix:
 protected_inventory_enabled:off
@@ -36,13 +36,13 @@ protected_inventory_password:00000000
 wifi_ssid:Annya 2.4G
 wifi_password:300422Gg@
 write_prefix:
-read_interval:50
+read_interval:100
 hotspot_name:
 rf_mode:5
 read_tid:on
 q_value:4
 inv_target:a
-scan_time:0
+scan_time:1
 inv_mask:off
 _inv_mask_example:epc;e280
 write_retry:3

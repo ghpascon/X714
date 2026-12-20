@@ -63,9 +63,10 @@ static inline void xgrid_mark(XgridStage stage, uint32_t detail = 0)
 // ao leitor, TagStore, configuração e myserial permanece no loop proprietário.
 class XGRID
 {
-    static constexpr int TAG_BATCH_SIZE = 40;
-    static constexpr unsigned long TAG_DRAIN_INTERVAL_MS = 1000UL;
-    // Lotes limitados a 50 tags para reduzir o pico de memória durante o POST.
+    static constexpr int TAG_BATCH_SIZE = 20;
+    static constexpr int TAG_CAPACITY_TRIGGER = TagStore::CAPACITY - TAG_BATCH_SIZE;
+    static constexpr unsigned long BATCH_RETRY_BACKOFF_MS = 5000UL;
+    // Lotes limitados a TAG_BATCH_SIZE tags para reduzir o pico de memória durante o POST.
     static constexpr size_t REQUEST_CAPACITY = 32000;
     static constexpr size_t RESPONSE_CAPACITY = 16000;
     // O documento JSON é dimensionado pelo número real de tags (em vez de 48 KB fixos),
@@ -131,7 +132,7 @@ class XGRID
     TaskHandle_t task = nullptr;
     asyncHTTPrequest async_http_request;
     volatile bool async_http_response_too_large = false;
-    String configured_url, configured_user, configured_password, configured_ca_cert;
+    String configured_url, configured_user, configured_password;
     String request_body, response_body;
     String status_state = "disabled", connected_user = "", role = "", last_error = "";
     TagRecord sent_records[TAG_BATCH_SIZE] = {};
@@ -141,11 +142,12 @@ class XGRID
     uint32_t snapshot_generation = 0, response_generation = 0;
     int configured_keepalive_interval = 30, configured_refresh_interval = 15;
     bool configured_enabled = false;
-    bool xgrid_capacity_latched = false;
-    bool tag_drain_pending = false;
+    bool periodic_keepalive_due = false;
+    bool periodic_timer_started = false;
     uint32_t last_reported_tag_drops = 0;
-    unsigned long last_snapshot_ms = 0, last_success_ms = 0, last_login_ms = 0;
-    unsigned long retry_after_ms = 0;
+    unsigned long last_success_ms = 0, last_login_ms = 0;
+    unsigned long last_periodic_keepalive_ms = 0;
+    unsigned long retry_after_ms = 0, batch_retry_after_ms = 0;
     bool request_ready = false, request_in_flight = false, response_ready = false, token_valid = false;
     bool network_was_connected = false;
     bool snapshot_reader_connected = false, snapshot_reading = false, snapshot_network_connected = false;
@@ -347,7 +349,7 @@ class XGRID
         return url;
     }
 
-    int post_json(const String &url, const String &body, const String &bearer, const String &ca_cert,
+    int post_json(const String &url, const String &body, const String &bearer,
                   String &response, String &transport_error, size_t &response_declared_bytes,
                   bool &response_too_large)
     {
@@ -365,19 +367,14 @@ class XGRID
         int code = -1;
         if (url.startsWith("https://"))
         {
-            if (!ca_cert.length())
-            {
-                transport_error = "HTTPS certificate validation unavailable: configure xgrid_ca_cert";
-                return -2;
-            }
             NetworkClientSecure *client = new (std::nothrow) NetworkClientSecure();
             if (!client)
             {
                 transport_error = "out of memory allocating TLS client";
                 return -1;
             }
-            // Falha fechado: nunca envia bearer por HTTPS sem uma CA configurada.
-            client->setCACert(ca_cert.c_str());
+            // Mantém a criptografia TLS, mas não valida a cadeia/certificado do servidor.
+            client->setInsecure();
             client->setHandshakeTimeout(8); // padrão do core é 120 s
             if (http.begin(*client, url))
             {
@@ -449,7 +446,7 @@ class XGRID
         return code;
     }
 
-    bool authenticate(const String &base, const String &user, const String &password, const String &ca_cert,
+    bool authenticate(const String &base, const String &user, const String &password,
                       String &token, String &new_role, String &error)
     {
         DynamicJsonDocument request(1024);
@@ -461,7 +458,7 @@ class XGRID
         String transport_error;
         size_t response_declared_bytes = 0;
         bool response_too_large = false;
-        const int code = post_json(base + "/api/auth/login", body, "", ca_cert, response, transport_error,
+        const int code = post_json(base + "/api/auth/login", body, "", response, transport_error,
                                    response_declared_bytes, response_too_large);
         if (code < 200 || code >= 300)
         {
@@ -515,7 +512,7 @@ class XGRID
         String token, active_role;
         uint32_t generation = UINT32_MAX;
         bool enabled = false;
-        String base, user, password, ca_cert;
+        String base, user, password;
         bool role_rejected = false;
         for (;;)
         {
@@ -529,7 +526,6 @@ class XGRID
                 base = configured_url;
                 user = configured_user;
                 password = configured_password;
-                ca_cert = configured_ca_cert;
                 enabled = configured_enabled && base.length() && user.length() && password.length();
                 unlock();
                 generation = current_generation;
@@ -605,7 +601,7 @@ class XGRID
                 unlock();
                 String error;
                 const unsigned long login_started_ms = millis();
-                if (!authenticate(base, user, password, ca_cert, token, active_role, error))
+                if (!authenticate(base, user, password, token, active_role, error))
                 {
                     lock();
                     net_busy = false;
@@ -645,11 +641,16 @@ class XGRID
                 const size_t largest_block = heap_caps_get_largest_free_block(MALLOC_CAP_8BIT);
                 if (largest_block < required_block)
                 {
-                    // Descarta o corpo (libera heap), mantém as tags no outbox e tenta de novo depois.
+                    // Libera o corpo, mas devolve o lote pelo caminho comum de rollback.
                     String discarded(std::move(request_body));
                     request_ready = false;
-                    sent_key_count = 0;
+                    request_in_flight = false;
+                    last_http_code = -12;
+                    response_generation = snapshot_generation;
+                    response_body = "";
+                    response_ready = true;
                     snapshot_defer_until_ms = millis() + HEAP_DEFER_MS;
+                    batch_retry_after_ms = millis() + BATCH_RETRY_BACKOFF_MS;
                     status_state = "low_memory";
                     last_error = "keepalive deferred: largest free block " + String((unsigned int)largest_block) +
                                  " < required " + String((unsigned int)required_block);
@@ -689,7 +690,7 @@ class XGRID
                 size_t response_declared_bytes = 0;
                 bool response_too_large = false;
                 xgrid_mark(XS_POST_BEGIN, body.length());
-                code = post_json(base + "/api/x714/keepalive", body, token, ca_cert, response, transport_error,
+                code = post_json(base + "/api/x714/keepalive", body, token, response, transport_error,
                                  response_declared_bytes, response_too_large);
                 xgrid_mark(XS_POST_END, (uint32_t)code);
                 lock();
@@ -705,6 +706,7 @@ class XGRID
                 response_ready = true;
                 if (code >= 200 && code < 300)
                 {
+                    batch_retry_after_ms = 0;
                     last_success_ms = millis();
                     status_state = "connected";
                     last_error = response_too_large
@@ -717,6 +719,7 @@ class XGRID
                 }
                 else
                 {
+                    batch_retry_after_ms = millis() + BATCH_RETRY_BACKOFF_MS;
                     last_error = code < 0 ? "keepalive transport error " + String(code) + ": " + transport_error
                                           : "keepalive HTTP " + String(code);
                     log_locked(last_error + " (elapsed=" + String(millis() - keepalive_started_ms) + "ms)");
@@ -791,6 +794,11 @@ class XGRID
 
     void build_snapshot()
     {
+        if (!task)
+        {
+            defer_snapshot("keepalive snapshot deferred: network worker is unavailable");
+            return;
+        }
         const int pending_tag_count = tag_commands.xgridTagCount();
         const int count = min(TAG_BATCH_SIZE, pending_tag_count);
         xgrid_mark(XS_SNAPSHOT_BEGIN, count);
@@ -802,84 +810,86 @@ class XGRID
                            " < required " + String((unsigned int)(doc_capacity + SNAPSHOT_HEAP_MARGIN)));
             return;
         }
-        DynamicJsonDocument doc(doc_capacity);
-        if (doc.capacity() == 0)
-        {
-            defer_snapshot("keepalive snapshot deferred: JSON document allocation failed");
-            return;
-        }
-        JsonObject config = doc.createNestedObject("config");
-        config_file_commands.get_config(config, true);
-        doc["serial_number"] = get_esp_name();
+        String body;
         const bool reader_connected = setup_done;
         const bool reading = read_on;
         const bool network_connected = is_connected();
-        JsonObject status = doc.createNestedObject("status");
-        status["connected"] = reader_connected;
-        status["network"] = eth_connected ? "ethernet" : (wifi_connected ? "wifi" : "offline");
-        status["network_connected"] = network_connected;
-        status["reading"] = reading;
-        status["reader_ready"] = reader_connected;
-        status["tag_count"] = pending_tag_count;
-        status["tags_in_payload"] = sent_key_count;
-        status["temperature"] = temperatura;
-        status["uptime_seconds"] = millis() / 1000UL;
+        {
+            DynamicJsonDocument doc(doc_capacity);
+            if (doc.capacity() == 0)
+            {
+                defer_snapshot("keepalive snapshot deferred: JSON document allocation failed");
+                return;
+            }
+            JsonObject config = doc.createNestedObject("config");
+            config_file_commands.get_config(config, true);
+            doc["serial_number"] = get_esp_name();
+            JsonObject status = doc.createNestedObject("status");
+            status["connected"] = reader_connected;
+            status["network"] = eth_connected ? "ethernet" : (wifi_connected ? "wifi" : "offline");
+            status["network_connected"] = network_connected;
+            status["reading"] = reading;
+            status["reader_ready"] = reader_connected;
+            status["tag_count"] = pending_tag_count;
+            status["tags_in_payload"] = sent_key_count;
+            status["temperature"] = temperatura;
+            status["uptime_seconds"] = millis() / 1000UL;
 
-        JsonArray tags = doc.createNestedArray("tags");
-        sent_key_count = 0;
-        for (int i = 0; i < count; ++i)
-        {
-            const TagRecord *record = tag_commands.getXgridTag(i);
-            if (!record)
-                continue;
-            JsonObject tag = tags.createNestedObject();
-            tag["antenna"] = record->ant_number;
-            tag["epc"] = record->epc;
-            tag["rssi"] = record->rssi;
-            tag["tid"] = record->tid;
-            sent_records[sent_key_count] = *record;
-            ++sent_key_count;
-        }
-        status["tags_in_payload"] = sent_key_count;
+            JsonArray tags = doc.createNestedArray("tags");
+            sent_key_count = 0;
+            for (int i = 0; i < count; ++i)
+            {
+                const TagRecord *record = tag_commands.getXgridTag(i);
+                if (!record)
+                    continue;
+                JsonObject tag = tags.createNestedObject();
+                tag["antenna"] = record->ant_number;
+                tag["epc"] = record->epc;
+                tag["rssi"] = record->rssi;
+                tag["tid"] = record->tid;
+                sent_records[sent_key_count] = *record;
+                ++sent_key_count;
+            }
+            status["tags_in_payload"] = sent_key_count;
 
-        if (doc.overflowed())
-        {
-            sent_key_count = 0;
-            lock();
-            last_snapshot_ms = millis();
-            last_error = "keepalive snapshot exceeded JSON capacity";
-            status_state = "payload_error";
-            log_locked(last_error);
-            unlock();
-            return;
-        }
-        String body;
-        const size_t serialized_size = measureJson(doc);
-        if (serialized_size >= REQUEST_CAPACITY)
-        {
-            sent_key_count = 0;
-            lock();
-            last_snapshot_ms = millis();
-            last_error = "keepalive payload exceeds request capacity";
-            status_state = "payload_error";
-            log_locked(last_error + ": measured_bytes=" + String(serialized_size));
-            log_resources_locked("snapshot_oversize");
-            unlock();
-            return;
-        }
-        if (!body.reserve(serialized_size) || serializeJson(doc, body) != serialized_size ||
-            body.length() != serialized_size)
-        {
-            sent_key_count = 0;
-            lock();
-            last_snapshot_ms = millis();
-            last_error = "keepalive payload serialization failed (out of memory)";
-            status_state = "payload_error";
-            log_locked(last_error + ": expected_bytes=" + String(serialized_size) +
-                       ", actual_bytes=" + String(body.length()));
-            log_resources_locked("snapshot_serialize_failed");
-            unlock();
-            return;
+            if (doc.overflowed())
+            {
+                sent_key_count = 0;
+                lock();
+                snapshot_defer_until_ms = millis() + HEAP_DEFER_MS;
+                last_error = "keepalive snapshot exceeded JSON capacity";
+                status_state = "payload_error";
+                log_locked(last_error);
+                unlock();
+                return;
+            }
+            const size_t serialized_size = measureJson(doc);
+            if (serialized_size >= REQUEST_CAPACITY)
+            {
+                sent_key_count = 0;
+                lock();
+                snapshot_defer_until_ms = millis() + HEAP_DEFER_MS;
+                last_error = "keepalive payload exceeds request capacity";
+                status_state = "payload_error";
+                log_locked(last_error + ": measured_bytes=" + String(serialized_size));
+                log_resources_locked("snapshot_oversize");
+                unlock();
+                return;
+            }
+            if (!body.reserve(serialized_size) || serializeJson(doc, body) != serialized_size ||
+                body.length() != serialized_size)
+            {
+                sent_key_count = 0;
+                lock();
+                snapshot_defer_until_ms = millis() + HEAP_DEFER_MS;
+                last_error = "keepalive payload serialization failed (out of memory)";
+                status_state = "payload_error";
+                log_locked(last_error + ": expected_bytes=" + String(serialized_size) +
+                           ", actual_bytes=" + String(body.length()));
+                log_resources_locked("snapshot_serialize_failed");
+                unlock();
+                return;
+            }
         }
         lock();
         log_resources_locked("snapshot_serialized");
@@ -888,22 +898,35 @@ class XGRID
         if (body.length() >= REQUEST_CAPACITY)
         {
             sent_key_count = 0;
-            last_snapshot_ms = millis();
+            snapshot_defer_until_ms = millis() + HEAP_DEFER_MS;
             last_error = "keepalive payload too large";
             status_state = "payload_error";
             log_locked(last_error);
         }
         else
         {
-            request_body = std::move(body);
-            snapshot_reader_connected = reader_connected;
-            snapshot_reading = reading;
-            snapshot_network_connected = network_connected;
-            snapshot_tag_count = sent_key_count;
-            request_ready = true;
-            last_snapshot_ms = millis();
-            snapshot_generation = config_generation;
-            tag_drain_pending = false;
+            int claimed_count = 0;
+            while (claimed_count < sent_key_count && tag_commands.claimXgridTag(sent_records[claimed_count]))
+                ++claimed_count;
+            if (claimed_count != sent_key_count)
+            {
+                tag_commands.restoreXgridBatch(sent_records, claimed_count);
+                sent_key_count = 0;
+                snapshot_defer_until_ms = millis() + HEAP_DEFER_MS;
+                last_error = "keepalive snapshot changed while claiming tags; retry deferred";
+                status_state = "payload_error";
+                log_locked(last_error);
+            }
+            else
+            {
+                request_body = std::move(body);
+                snapshot_reader_connected = reader_connected;
+                snapshot_reading = reading;
+                snapshot_network_connected = network_connected;
+                snapshot_tag_count = sent_key_count;
+                request_ready = true;
+                snapshot_generation = config_generation;
+            }
         }
         unlock();
         xgrid_mark(XS_SNAPSHOT_DONE, sent_key_count);
@@ -1138,16 +1161,53 @@ class XGRID
         unlock();
 
         const bool accepted = code >= 200 && code < 300;
+        const bool same_generation = received_generation == current_generation;
         xgrid_mark(XS_RESPONSE_BEGIN, (uint32_t)code);
+        int restored_to_outbox = 0;
+        bool more_batches_pending = false;
         if (accepted)
         {
-            for (int i = 0; i < sent_key_count; ++i)
-                tag_commands.removeTagIfUnchanged(sent_records[i]);
+            tag_commands.finishXgridBatch(sent_key_count);
             sent_key_count = 0;
-            tag_drain_pending = tag_commands.xgridTagCount() > 0;
+            more_batches_pending = same_generation && tag_commands.xgridTagCount() > 0;
+            if (!more_batches_pending)
+            {
+                if (same_generation)
+                {
+                    // The dispatched batch was removed when claimed. Do not clear the
+                    // shared tag stores here: they may now contain reads made in flight.
+                    tag_commands.clearXgridSentCycle();
+                    periodic_keepalive_due = false;
+                    last_periodic_keepalive_ms = millis();
+                    periodic_timer_started = true;
+                }
+                else
+                    tag_commands.clearXgridSentCycle();
+            }
+            lock();
+            log_locked("keepalive batch acknowledged; pending_tags=" + String(tag_commands.xgridTagCount()));
+            if (more_batches_pending)
+                log_locked("keepalive batch acknowledged; sending next batch, pending_tags=" +
+                           String(tag_commands.xgridTagCount()));
+            else if (same_generation)
+                log_locked("keepalive cycle complete; claimed tags cleared, new reads preserved");
+            else
+                log_locked("XGrid configuration changed; remaining tags kept for the next keepalive cycle");
+            unlock();
         }
         else
+        {
+            restored_to_outbox = sent_key_count;
+            tag_commands.restoreXgridBatch(sent_records, sent_key_count);
             sent_key_count = 0;
+            if (restored_to_outbox)
+            {
+                lock();
+                log_locked("keepalive batch rolled back; restored_tags=" + String(restored_to_outbox) +
+                           ", pending_tags=" + String(tag_commands.xgridTagCount()));
+                unlock();
+            }
+        }
         xgrid_mark(XS_RESPONSE_TAGS_REMOVED, tag_commands.xgridTagCount());
         if (!accepted || !response.length())
             return;
@@ -1336,7 +1396,6 @@ public:
         }
         const bool config_changed = xgrid_on != configured_enabled || xgrid_url != configured_url ||
                                     xgrid_username != configured_user || xgrid_password != configured_password ||
-                                    xgrid_ca_cert != configured_ca_cert ||
                                     xgrid_keepalive_interval != configured_keepalive_interval ||
                                     xgrid_refresh_interval != configured_refresh_interval;
         lock();
@@ -1345,13 +1404,18 @@ public:
             configured_url = xgrid_url;
             configured_user = xgrid_username;
             configured_password = xgrid_password;
-            configured_ca_cert = xgrid_ca_cert;
             configured_enabled = xgrid_on;
             configured_keepalive_interval = xgrid_keepalive_interval;
             configured_refresh_interval = xgrid_refresh_interval;
+            last_periodic_keepalive_ms = configured_enabled ? millis() : 0;
+            periodic_timer_started = configured_enabled;
+            periodic_keepalive_due = false;
             ++config_generation;
             if (!request_in_flight && !response_ready)
             {
+                if (request_ready && sent_key_count > 0)
+                    tag_commands.restoreXgridBatch(sent_records, sent_key_count);
+                String discarded(std::move(request_body));
                 request_ready = false;
                 sent_key_count = 0;
             }
@@ -1362,28 +1426,28 @@ public:
             log_locked("config accepted; enabled=" + String(xgrid_on ? "yes" : "no") +
                        ", endpoint='" + safe_endpoint(xgrid_url) + "', username='" + xgrid_username +
                        "', password=" + String(xgrid_password.length() ? "configured" : "missing") +
-                       ", ca=" + String(xgrid_ca_cert.length() ? "configured" : "missing") +
                        ", keepalive=" + String(xgrid_keepalive_interval) + "s, relogin=" +
                        String(xgrid_refresh_interval) + "min; next action=" + next_action);
         }
         bool has_response = response_ready;
         const bool enabled = configured_enabled && configured_url.length() && configured_user.length() && configured_password.length();
         const unsigned long snapshot_interval = (unsigned long)max(5, configured_keepalive_interval) * 1000UL;
-        const bool xgrid_at_capacity = tag_commands.xgridTagCount() >= TagStore::CAPACITY;
-        const bool interval_elapsed = !last_snapshot_ms || millis() - last_snapshot_ms >= snapshot_interval;
-        const bool tag_drain_due = tag_drain_pending &&
-                                   (!last_snapshot_ms || millis() - last_snapshot_ms >= TAG_DRAIN_INTERVAL_MS);
+        if (enabled && periodic_timer_started &&
+            millis() - last_periodic_keepalive_ms >= snapshot_interval)
+            periodic_keepalive_due = true;
+        const int buffered_tags = tag_commands.xgridTagCount() + tag_commands.xgrid_inflight_count;
+        if (enabled && buffered_tags >= TAG_CAPACITY_TRIGGER)
+            periodic_keepalive_due = true;
+        const bool interval_elapsed = periodic_keepalive_due;
         const bool worker_idle = !request_ready && !request_in_flight && !response_ready;
         if (snapshot_defer_until_ms && (long)(millis() - snapshot_defer_until_ms) >= 0)
             snapshot_defer_until_ms = 0;
         const bool snapshot_deferred = snapshot_defer_until_ms != 0;
-        const bool capacity_reached_now = enabled && worker_idle && xgrid_at_capacity && !xgrid_capacity_latched;
-        if (!xgrid_at_capacity)
-            xgrid_capacity_latched = false;
-        else if (capacity_reached_now)
-            xgrid_capacity_latched = true;
-        const bool can_snapshot = enabled && !snapshot_deferred && !request_ready && !request_in_flight && !response_ready &&
-                                  (tag_drain_due || capacity_reached_now || interval_elapsed);
+        const bool batch_retry_ready = !batch_retry_after_ms ||
+                                       (long)(millis() - batch_retry_after_ms) >= 0;
+        // Only the natural deadline starts a keepalive cycle. The cycle drains the
+        // outbox in TAG_BATCH_SIZE chunks before the interval timer is restarted.
+        const bool can_snapshot = enabled && !snapshot_deferred && worker_idle && interval_elapsed && batch_retry_ready;
         unlock();
 
         const uint32_t dropped_tags = tag_commands.xgridDroppedCount();

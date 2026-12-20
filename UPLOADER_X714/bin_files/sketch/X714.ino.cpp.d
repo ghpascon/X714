@@ -1,5 +1,5 @@
-/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o: \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp \
+/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o: \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/Arduino.h \
  /home/gabriel/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/include/newlib/platform_include/stdio.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/esp_arduino_version.h \
@@ -171,9 +171,9 @@
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/freertos_stats.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/io_pin_remap.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/Arduino.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/version.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/pins.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/helpers.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/version.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/pins.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/helpers.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEDevice.h \
  /home/gabriel/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/include/bt/include/esp32c3/include/esp_bt.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/WString.h \
@@ -291,13 +291,13 @@
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src/WiFiServer.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src/WiFiUdp.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Network/src/NetworkUdp.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/libs.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/libs.h \
  /home/gabriel/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/include/esp_system/include/esp_task_wdt.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/LittleFS/src/LittleFS.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/FS/src/FS.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/connection/_main.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/connection/_main.h \
  /home/gabriel/Desktop/_SMARTX/projects/X714/pins.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/connection/vars.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/connection/vars.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Ethernet/src/ETH.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/SPI/src/SPI.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/esp32-hal-spi.h \
@@ -408,10 +408,10 @@
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/MD5Builder.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/HashBuilder.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/HEXBuilder.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/connection/eth_callback.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/connection/telnet.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/myserial/_main.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/myserial/vars.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/connection/eth_callback.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/connection/telnet.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/myserial/_main.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/myserial/vars.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/USB.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBHIDKeyboard.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBHID.h \
@@ -426,53 +426,53 @@
  /home/gabriel/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/include/arduino_tinyusb/tinyusb/src/common/tusb_debug.h \
  /home/gabriel/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/include/arduino_tinyusb/tinyusb/src/class/hid/hid_device.h \
  /home/gabriel/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/include/arduino_tinyusb/tinyusb/src/class/hid/hid.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/myserial/ble.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/myserial/ble.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEServer.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLE2902.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/pins/_main.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/pins/vars.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/pins/output_func.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/pins/input_func.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/antena/_main.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/antena/antena_commands.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/antena/vars.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/tag/_main.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/tag/tag_commands.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/tag/vars.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/config_file/_main.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/config_file/vars.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/reader/_main.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/reader/vars.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/reader/reader_commands.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/reader/reader_periodic.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/reader/reader_read_commands.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/reader/reader_tag_ops.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/reader/reader_write_commands.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/reader/reader_serial.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/reader/reader_setup.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/reader/reader_verifications.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/reader/protected_mode.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/myserial_check/_main.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/myserial_check/vars.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/myserial_check/serial_write_commands.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/myserial_check/serial_reader_commands.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/web_server/_main.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/web_server/vars.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/pins/_main.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/pins/vars.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/pins/output_func.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/pins/input_func.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/antena/_main.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/antena/antena_commands.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/antena/vars.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/tag/_main.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/tag/tag_commands.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/tag/vars.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/config_file/_main.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/config_file/vars.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/reader/_main.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/reader/vars.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/reader/reader_commands.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/reader/reader_periodic.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/reader/reader_read_commands.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/reader/reader_tag_ops.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/reader/reader_write_commands.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/reader/reader_serial.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/reader/reader_setup.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/reader/reader_verifications.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/reader/protected_mode.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/myserial_check/_main.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/myserial_check/vars.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/myserial_check/serial_write_commands.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/myserial_check/serial_reader_commands.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/web_server/_main.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/web_server/vars.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/WebServer.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/HTTP_Method.h \
  /home/gabriel/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/include/http_parser/http_parser.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/Uri.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/middleware/Middleware.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/detail/RequestHandler.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/rgb/_main.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/rgb/vars.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/rgb/_main.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/rgb/vars.h \
  /home/gabriel/Arduino/libraries/Adafruit_NeoPixel/Adafruit_NeoPixel.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/webhook/_main.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/app/xgrid/_main.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/webhook/_main.h \
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/app/xgrid/_main.h \
  /home/gabriel/Arduino/libraries/asyncHTTPrequest/src/asyncHTTPrequest.h \
  /home/gabriel/Arduino/libraries/AsyncTCP/src/AsyncTCP.h \
  /home/gabriel/Arduino/libraries/AsyncTCP/src/AsyncTCPVersion.h \
  /home/gabriel/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/include/lwip/lwip/src/include/lwip/pbuf.h \
  /home/gabriel/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/include/lwip/lwip/src/include/lwip/err.h \
  /home/gabriel/Arduino/libraries/asyncHTTPrequest/src/xbuf.h \
- /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/vars.h
+ /home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/vars.h

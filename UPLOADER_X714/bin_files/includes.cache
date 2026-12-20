@@ -7,9 +7,9 @@
   },
   {
     "compile": {
-      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.d"
+      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -49,9 +49,9 @@
         "-I/home/gabriel/.arduino15/packages/esp32/tools/esp32s3-libs/3.3.10/qio_qspi/include",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/variants/esp32s3",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
-        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
+        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
         "-o",
         "/dev/null"
       ]
@@ -65,9 +65,9 @@
   },
   {
     "compile": {
-      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.d"
+      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -108,9 +108,9 @@
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/variants/esp32s3",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
-        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
+        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
         "-o",
         "/dev/null"
       ]
@@ -124,9 +124,9 @@
   },
   {
     "compile": {
-      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.d"
+      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -168,9 +168,9 @@
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/variants/esp32s3",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
-        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
+        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
         "-o",
         "/dev/null"
       ]
@@ -184,9 +184,9 @@
   },
   {
     "compile": {
-      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.d"
+      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -229,9 +229,9 @@
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Network/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
-        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
+        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
         "-o",
         "/dev/null"
       ]
@@ -245,9 +245,9 @@
   },
   {
     "compile": {
-      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.d"
+      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -291,9 +291,9 @@
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Network/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/LittleFS/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
-        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
+        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
         "-o",
         "/dev/null"
       ]
@@ -307,9 +307,9 @@
   },
   {
     "compile": {
-      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.d"
+      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -354,9 +354,9 @@
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Network/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/LittleFS/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/FS/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
-        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
+        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
         "-o",
         "/dev/null"
       ]
@@ -370,9 +370,9 @@
   },
   {
     "compile": {
-      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.d"
+      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -418,9 +418,9 @@
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/LittleFS/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/FS/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Ethernet/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
-        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
+        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
         "-o",
         "/dev/null"
       ]
@@ -434,9 +434,9 @@
   },
   {
     "compile": {
-      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.d"
+      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -483,9 +483,9 @@
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/FS/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Ethernet/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/SPI/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
-        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
+        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
         "-o",
         "/dev/null"
       ]
@@ -499,9 +499,9 @@
   },
   {
     "compile": {
-      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.d"
+      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -549,9 +549,9 @@
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Ethernet/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/SPI/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/HTTPClient/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
-        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
+        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
         "-o",
         "/dev/null"
       ]
@@ -565,9 +565,9 @@
   },
   {
     "compile": {
-      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.d"
+      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -616,9 +616,9 @@
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/SPI/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/HTTPClient/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/NetworkClientSecure/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
-        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
+        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
         "-o",
         "/dev/null"
       ]
@@ -632,9 +632,9 @@
   },
   {
     "compile": {
-      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.d"
+      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -684,9 +684,9 @@
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/HTTPClient/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/NetworkClientSecure/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/ESPmDNS/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
-        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
+        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
         "-o",
         "/dev/null"
       ]
@@ -700,9 +700,9 @@
   },
   {
     "compile": {
-      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.d"
+      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -753,9 +753,9 @@
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/NetworkClientSecure/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/ESPmDNS/src",
         "-I/home/gabriel/Arduino/libraries/ArduinoJson/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
-        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
+        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
         "-o",
         "/dev/null"
       ]
@@ -769,9 +769,9 @@
   },
   {
     "compile": {
-      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.d"
+      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -823,9 +823,9 @@
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/ESPmDNS/src",
         "-I/home/gabriel/Arduino/libraries/ArduinoJson/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Update/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
-        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
+        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
         "-o",
         "/dev/null"
       ]
@@ -839,9 +839,9 @@
   },
   {
     "compile": {
-      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.d"
+      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -894,9 +894,9 @@
         "-I/home/gabriel/Arduino/libraries/ArduinoJson/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Update/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
-        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
+        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
         "-o",
         "/dev/null"
       ]
@@ -910,9 +910,9 @@
   },
   {
     "compile": {
-      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.d"
+      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -966,9 +966,9 @@
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Update/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
-        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
+        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
         "-o",
         "/dev/null"
       ]
@@ -982,9 +982,9 @@
   },
   {
     "compile": {
-      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.d"
+      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -1039,9 +1039,9 @@
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src",
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
-        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
+        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
         "-o",
         "/dev/null"
       ]
@@ -1055,9 +1055,9 @@
   },
   {
     "compile": {
-      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.d"
+      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -1113,9 +1113,9 @@
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src",
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
-        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
+        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
         "-o",
         "/dev/null"
       ]
@@ -1129,9 +1129,9 @@
   },
   {
     "compile": {
-      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp.d"
+      "source_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -1188,9 +1188,9 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
-        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/sketch/X714.ino.cpp",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
+        "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/sketch/X714.ino.cpp",
         "-o",
         "/dev/null"
       ]
@@ -1202,8 +1202,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLE2901.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLE2901.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLE2901.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLE2901.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLE2901.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -1260,8 +1260,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLE2901.cpp",
         "-o",
         "/dev/null"
@@ -1274,8 +1274,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLE2902.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLE2902.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLE2902.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLE2902.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLE2902.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -1332,8 +1332,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLE2902.cpp",
         "-o",
         "/dev/null"
@@ -1346,8 +1346,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLE2904.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLE2904.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLE2904.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLE2904.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLE2904.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -1404,8 +1404,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLE2904.cpp",
         "-o",
         "/dev/null"
@@ -1418,8 +1418,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEAddress.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEAddress.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEAddress.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEAddress.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEAddress.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -1476,8 +1476,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEAddress.cpp",
         "-o",
         "/dev/null"
@@ -1490,8 +1490,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEAdvertisedDevice.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEAdvertisedDevice.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEAdvertisedDevice.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEAdvertisedDevice.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEAdvertisedDevice.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -1548,8 +1548,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEAdvertisedDevice.cpp",
         "-o",
         "/dev/null"
@@ -1562,8 +1562,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEAdvertising.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEAdvertising.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEAdvertising.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEAdvertising.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEAdvertising.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -1620,8 +1620,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEAdvertising.cpp",
         "-o",
         "/dev/null"
@@ -1634,8 +1634,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEBeacon.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEBeacon.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEBeacon.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEBeacon.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEBeacon.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -1692,8 +1692,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEBeacon.cpp",
         "-o",
         "/dev/null"
@@ -1706,8 +1706,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLECharacteristic.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLECharacteristic.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLECharacteristic.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLECharacteristic.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLECharacteristic.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -1764,8 +1764,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLECharacteristic.cpp",
         "-o",
         "/dev/null"
@@ -1778,8 +1778,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLECharacteristicMap.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLECharacteristicMap.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLECharacteristicMap.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLECharacteristicMap.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLECharacteristicMap.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -1836,8 +1836,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLECharacteristicMap.cpp",
         "-o",
         "/dev/null"
@@ -1850,8 +1850,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEClient.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEClient.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEClient.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEClient.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEClient.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -1908,8 +1908,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEClient.cpp",
         "-o",
         "/dev/null"
@@ -1922,8 +1922,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEDescriptor.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEDescriptor.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEDescriptor.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEDescriptor.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEDescriptor.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -1980,8 +1980,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEDescriptor.cpp",
         "-o",
         "/dev/null"
@@ -1994,8 +1994,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEDescriptorMap.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEDescriptorMap.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEDescriptorMap.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEDescriptorMap.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEDescriptorMap.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -2052,8 +2052,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEDescriptorMap.cpp",
         "-o",
         "/dev/null"
@@ -2066,8 +2066,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEDevice.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEDevice.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEDevice.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEDevice.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEDevice.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -2124,8 +2124,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEDevice.cpp",
         "-o",
         "/dev/null"
@@ -2138,8 +2138,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEEddystoneTLM.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEEddystoneTLM.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEEddystoneTLM.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEEddystoneTLM.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEEddystoneTLM.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -2196,8 +2196,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEEddystoneTLM.cpp",
         "-o",
         "/dev/null"
@@ -2210,8 +2210,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEEddystoneURL.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEEddystoneURL.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEEddystoneURL.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEEddystoneURL.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEEddystoneURL.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -2268,8 +2268,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEEddystoneURL.cpp",
         "-o",
         "/dev/null"
@@ -2282,8 +2282,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEExceptions.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEExceptions.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEExceptions.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEExceptions.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEExceptions.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -2340,8 +2340,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEExceptions.cpp",
         "-o",
         "/dev/null"
@@ -2354,8 +2354,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEHIDDevice.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEHIDDevice.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEHIDDevice.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEHIDDevice.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEHIDDevice.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -2412,8 +2412,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEHIDDevice.cpp",
         "-o",
         "/dev/null"
@@ -2426,8 +2426,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLERemoteCharacteristic.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLERemoteCharacteristic.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLERemoteCharacteristic.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLERemoteCharacteristic.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLERemoteCharacteristic.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -2484,8 +2484,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLERemoteCharacteristic.cpp",
         "-o",
         "/dev/null"
@@ -2498,8 +2498,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLERemoteDescriptor.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLERemoteDescriptor.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLERemoteDescriptor.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLERemoteDescriptor.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLERemoteDescriptor.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -2556,8 +2556,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLERemoteDescriptor.cpp",
         "-o",
         "/dev/null"
@@ -2570,8 +2570,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLERemoteService.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLERemoteService.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLERemoteService.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLERemoteService.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLERemoteService.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -2628,8 +2628,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLERemoteService.cpp",
         "-o",
         "/dev/null"
@@ -2642,8 +2642,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEScan.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEScan.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEScan.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEScan.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEScan.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -2700,8 +2700,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEScan.cpp",
         "-o",
         "/dev/null"
@@ -2714,8 +2714,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLESecurity.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLESecurity.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLESecurity.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLESecurity.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLESecurity.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -2772,8 +2772,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLESecurity.cpp",
         "-o",
         "/dev/null"
@@ -2786,8 +2786,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEServer.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEServer.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEServer.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEServer.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEServer.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -2844,8 +2844,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEServer.cpp",
         "-o",
         "/dev/null"
@@ -2858,8 +2858,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEService.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEService.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEService.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEService.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEService.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -2916,8 +2916,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEService.cpp",
         "-o",
         "/dev/null"
@@ -2930,8 +2930,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEServiceMap.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEServiceMap.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEServiceMap.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEServiceMap.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEServiceMap.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -2988,8 +2988,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEServiceMap.cpp",
         "-o",
         "/dev/null"
@@ -3002,8 +3002,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEUUID.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEUUID.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEUUID.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEUUID.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEUUID.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -3060,8 +3060,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEUUID.cpp",
         "-o",
         "/dev/null"
@@ -3074,8 +3074,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEUtils.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEUtils.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEUtils.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEUtils.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEUtils.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -3132,8 +3132,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEUtils.cpp",
         "-o",
         "/dev/null"
@@ -3146,8 +3146,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEValue.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEValue.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/BLEValue.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEValue.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/BLEValue.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -3204,8 +3204,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/BLEValue.cpp",
         "-o",
         "/dev/null"
@@ -3218,8 +3218,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/FreeRTOS.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/FreeRTOS.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/FreeRTOS.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/FreeRTOS.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/FreeRTOS.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -3276,8 +3276,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/FreeRTOS.cpp",
         "-o",
         "/dev/null"
@@ -3290,8 +3290,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/GeneralUtils.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/GeneralUtils.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/BLE/GeneralUtils.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/GeneralUtils.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/BLE/GeneralUtils.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -3348,8 +3348,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/BLE/src/GeneralUtils.cpp",
         "-o",
         "/dev/null"
@@ -3362,8 +3362,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src/AP.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WiFi/AP.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WiFi/AP.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WiFi/AP.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WiFi/AP.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -3420,8 +3420,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src/AP.cpp",
         "-o",
         "/dev/null"
@@ -3434,8 +3434,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src/STA.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WiFi/STA.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WiFi/STA.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WiFi/STA.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WiFi/STA.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -3492,8 +3492,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src/STA.cpp",
         "-o",
         "/dev/null"
@@ -3506,8 +3506,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src/WiFi.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WiFi/WiFi.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WiFi/WiFi.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WiFi/WiFi.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WiFi/WiFi.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -3564,8 +3564,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src/WiFi.cpp",
         "-o",
         "/dev/null"
@@ -3578,8 +3578,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src/WiFiAP.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WiFi/WiFiAP.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WiFi/WiFiAP.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WiFi/WiFiAP.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WiFi/WiFiAP.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -3636,8 +3636,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src/WiFiAP.cpp",
         "-o",
         "/dev/null"
@@ -3650,8 +3650,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src/WiFiGeneric.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WiFi/WiFiGeneric.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WiFi/WiFiGeneric.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WiFi/WiFiGeneric.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WiFi/WiFiGeneric.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -3708,8 +3708,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src/WiFiGeneric.cpp",
         "-o",
         "/dev/null"
@@ -3722,8 +3722,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src/WiFiMulti.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WiFi/WiFiMulti.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WiFi/WiFiMulti.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WiFi/WiFiMulti.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WiFi/WiFiMulti.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -3780,8 +3780,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src/WiFiMulti.cpp",
         "-o",
         "/dev/null"
@@ -3794,8 +3794,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src/WiFiSTA.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WiFi/WiFiSTA.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WiFi/WiFiSTA.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WiFi/WiFiSTA.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WiFi/WiFiSTA.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -3852,8 +3852,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src/WiFiSTA.cpp",
         "-o",
         "/dev/null"
@@ -3866,8 +3866,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src/WiFiScan.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WiFi/WiFiScan.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WiFi/WiFiScan.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WiFi/WiFiScan.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WiFi/WiFiScan.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -3924,8 +3924,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WiFi/src/WiFiScan.cpp",
         "-o",
         "/dev/null"
@@ -3938,8 +3938,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Network/src/NetworkClient.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Network/NetworkClient.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Network/NetworkClient.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Network/NetworkClient.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Network/NetworkClient.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -3996,8 +3996,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Network/src/NetworkClient.cpp",
         "-o",
         "/dev/null"
@@ -4010,8 +4010,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Network/src/NetworkEvents.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Network/NetworkEvents.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Network/NetworkEvents.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Network/NetworkEvents.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Network/NetworkEvents.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -4068,8 +4068,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Network/src/NetworkEvents.cpp",
         "-o",
         "/dev/null"
@@ -4082,8 +4082,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Network/src/NetworkInterface.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Network/NetworkInterface.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Network/NetworkInterface.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Network/NetworkInterface.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Network/NetworkInterface.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -4140,8 +4140,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Network/src/NetworkInterface.cpp",
         "-o",
         "/dev/null"
@@ -4154,8 +4154,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Network/src/NetworkManager.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Network/NetworkManager.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Network/NetworkManager.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Network/NetworkManager.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Network/NetworkManager.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -4212,8 +4212,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Network/src/NetworkManager.cpp",
         "-o",
         "/dev/null"
@@ -4226,8 +4226,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Network/src/NetworkServer.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Network/NetworkServer.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Network/NetworkServer.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Network/NetworkServer.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Network/NetworkServer.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -4284,8 +4284,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Network/src/NetworkServer.cpp",
         "-o",
         "/dev/null"
@@ -4298,8 +4298,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Network/src/NetworkUdp.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Network/NetworkUdp.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Network/NetworkUdp.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Network/NetworkUdp.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Network/NetworkUdp.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -4356,8 +4356,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Network/src/NetworkUdp.cpp",
         "-o",
         "/dev/null"
@@ -4370,8 +4370,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/LittleFS/src/LittleFS.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/LittleFS/LittleFS.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/LittleFS/LittleFS.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/LittleFS/LittleFS.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/LittleFS/LittleFS.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -4428,8 +4428,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/LittleFS/src/LittleFS.cpp",
         "-o",
         "/dev/null"
@@ -4442,8 +4442,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/FS/src/FS.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/FS/FS.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/FS/FS.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/FS/FS.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/FS/FS.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -4500,8 +4500,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/FS/src/FS.cpp",
         "-o",
         "/dev/null"
@@ -4514,8 +4514,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/FS/src/vfs_api.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/FS/vfs_api.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/FS/vfs_api.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/FS/vfs_api.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/FS/vfs_api.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -4572,8 +4572,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/FS/src/vfs_api.cpp",
         "-o",
         "/dev/null"
@@ -4586,8 +4586,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Ethernet/src/ETH.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Ethernet/ETH.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Ethernet/ETH.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Ethernet/ETH.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Ethernet/ETH.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -4644,8 +4644,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Ethernet/src/ETH.cpp",
         "-o",
         "/dev/null"
@@ -4658,8 +4658,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/SPI/src/SPI.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/SPI/SPI.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/SPI/SPI.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/SPI/SPI.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/SPI/SPI.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -4716,8 +4716,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/SPI/src/SPI.cpp",
         "-o",
         "/dev/null"
@@ -4730,8 +4730,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/HTTPClient/src/HTTPClient.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/HTTPClient/HTTPClient.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/HTTPClient/HTTPClient.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/HTTPClient/HTTPClient.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/HTTPClient/HTTPClient.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -4788,8 +4788,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/HTTPClient/src/HTTPClient.cpp",
         "-o",
         "/dev/null"
@@ -4802,8 +4802,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/NetworkClientSecure/src/NetworkClientSecure.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/NetworkClientSecure/NetworkClientSecure.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/NetworkClientSecure/NetworkClientSecure.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/NetworkClientSecure/NetworkClientSecure.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/NetworkClientSecure/NetworkClientSecure.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -4860,8 +4860,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/NetworkClientSecure/src/NetworkClientSecure.cpp",
         "-o",
         "/dev/null"
@@ -4874,8 +4874,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/NetworkClientSecure/src/ssl_client.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/NetworkClientSecure/ssl_client.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/NetworkClientSecure/ssl_client.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/NetworkClientSecure/ssl_client.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/NetworkClientSecure/ssl_client.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -4932,8 +4932,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/NetworkClientSecure/src/ssl_client.cpp",
         "-o",
         "/dev/null"
@@ -4946,8 +4946,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/ESPmDNS/src/ESPmDNS.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/ESPmDNS/ESPmDNS.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/ESPmDNS/ESPmDNS.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/ESPmDNS/ESPmDNS.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/ESPmDNS/ESPmDNS.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -5004,8 +5004,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/ESPmDNS/src/ESPmDNS.cpp",
         "-o",
         "/dev/null"
@@ -5018,8 +5018,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Update/src/HttpsOTAUpdate.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Update/HttpsOTAUpdate.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Update/HttpsOTAUpdate.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Update/HttpsOTAUpdate.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Update/HttpsOTAUpdate.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -5076,8 +5076,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Update/src/HttpsOTAUpdate.cpp",
         "-o",
         "/dev/null"
@@ -5090,8 +5090,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Update/src/Updater.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Update/Updater.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Update/Updater.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Update/Updater.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Update/Updater.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -5148,8 +5148,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Update/src/Updater.cpp",
         "-o",
         "/dev/null"
@@ -5162,8 +5162,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Update/src/Updater_Signing.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Update/Updater_Signing.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Update/Updater_Signing.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Update/Updater_Signing.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Update/Updater_Signing.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -5220,8 +5220,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Update/src/Updater_Signing.cpp",
         "-o",
         "/dev/null"
@@ -5234,8 +5234,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBAudioCard.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBAudioCard.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBAudioCard.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBAudioCard.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBAudioCard.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -5292,8 +5292,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBAudioCard.cpp",
         "-o",
         "/dev/null"
@@ -5306,8 +5306,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBHID.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBHID.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBHID.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBHID.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBHID.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -5364,8 +5364,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBHID.cpp",
         "-o",
         "/dev/null"
@@ -5378,8 +5378,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBHIDConsumerControl.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBHIDConsumerControl.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBHIDConsumerControl.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBHIDConsumerControl.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBHIDConsumerControl.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -5436,8 +5436,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBHIDConsumerControl.cpp",
         "-o",
         "/dev/null"
@@ -5450,8 +5450,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBHIDGamepad.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBHIDGamepad.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBHIDGamepad.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBHIDGamepad.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBHIDGamepad.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -5508,8 +5508,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBHIDGamepad.cpp",
         "-o",
         "/dev/null"
@@ -5522,8 +5522,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBHIDKeyboard.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBHIDKeyboard.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBHIDKeyboard.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBHIDKeyboard.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBHIDKeyboard.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -5580,8 +5580,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBHIDKeyboard.cpp",
         "-o",
         "/dev/null"
@@ -5594,8 +5594,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBHIDMouse.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBHIDMouse.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBHIDMouse.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBHIDMouse.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBHIDMouse.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -5652,8 +5652,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBHIDMouse.cpp",
         "-o",
         "/dev/null"
@@ -5666,8 +5666,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBHIDSystemControl.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBHIDSystemControl.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBHIDSystemControl.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBHIDSystemControl.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBHIDSystemControl.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -5724,8 +5724,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBHIDSystemControl.cpp",
         "-o",
         "/dev/null"
@@ -5738,8 +5738,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBHIDVendor.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBHIDVendor.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBHIDVendor.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBHIDVendor.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBHIDVendor.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -5796,8 +5796,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBHIDVendor.cpp",
         "-o",
         "/dev/null"
@@ -5810,8 +5810,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBMIDI.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBMIDI.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBMIDI.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBMIDI.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBMIDI.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -5868,8 +5868,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBMIDI.cpp",
         "-o",
         "/dev/null"
@@ -5882,8 +5882,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBVendor.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBVendor.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/USBVendor.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBVendor.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/USBVendor.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -5940,8 +5940,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/USBVendor.cpp",
         "-o",
         "/dev/null"
@@ -5954,8 +5954,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_da_DK.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_da_DK.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_da_DK.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_da_DK.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_da_DK.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -6012,8 +6012,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_da_DK.cpp",
         "-o",
         "/dev/null"
@@ -6026,8 +6026,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_de_DE.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_de_DE.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_de_DE.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_de_DE.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_de_DE.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -6084,8 +6084,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_de_DE.cpp",
         "-o",
         "/dev/null"
@@ -6098,8 +6098,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_en_US.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_en_US.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_en_US.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_en_US.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_en_US.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -6156,8 +6156,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_en_US.cpp",
         "-o",
         "/dev/null"
@@ -6170,8 +6170,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_es_ES.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_es_ES.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_es_ES.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_es_ES.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_es_ES.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -6228,8 +6228,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_es_ES.cpp",
         "-o",
         "/dev/null"
@@ -6242,8 +6242,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_fr_CH.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_fr_CH.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_fr_CH.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_fr_CH.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_fr_CH.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -6300,8 +6300,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_fr_CH.cpp",
         "-o",
         "/dev/null"
@@ -6314,8 +6314,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_fr_FR.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_fr_FR.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_fr_FR.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_fr_FR.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_fr_FR.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -6372,8 +6372,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_fr_FR.cpp",
         "-o",
         "/dev/null"
@@ -6386,8 +6386,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_hu_HU.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_hu_HU.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_hu_HU.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_hu_HU.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_hu_HU.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -6444,8 +6444,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_hu_HU.cpp",
         "-o",
         "/dev/null"
@@ -6458,8 +6458,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_it_IT.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_it_IT.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_it_IT.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_it_IT.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_it_IT.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -6516,8 +6516,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_it_IT.cpp",
         "-o",
         "/dev/null"
@@ -6530,8 +6530,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_ja_JP.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_ja_JP.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_ja_JP.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_ja_JP.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_ja_JP.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -6588,8 +6588,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_ja_JP.cpp",
         "-o",
         "/dev/null"
@@ -6602,8 +6602,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_pt_BR.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_pt_BR.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_pt_BR.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_pt_BR.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_pt_BR.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -6660,8 +6660,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_pt_BR.cpp",
         "-o",
         "/dev/null"
@@ -6674,8 +6674,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_pt_PT.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_pt_PT.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_pt_PT.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_pt_PT.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_pt_PT.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -6732,8 +6732,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_pt_PT.cpp",
         "-o",
         "/dev/null"
@@ -6746,8 +6746,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_sv_SE.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_sv_SE.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_sv_SE.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_sv_SE.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/USB/keyboardLayout/KeyboardLayout_sv_SE.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -6804,8 +6804,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/USB/src/keyboardLayout/KeyboardLayout_sv_SE.cpp",
         "-o",
         "/dev/null"
@@ -6818,8 +6818,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/Parsing.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WebServer/Parsing.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WebServer/Parsing.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WebServer/Parsing.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WebServer/Parsing.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -6876,8 +6876,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/Parsing.cpp",
         "-o",
         "/dev/null"
@@ -6890,8 +6890,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/WebServer.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WebServer/WebServer.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WebServer/WebServer.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WebServer/WebServer.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WebServer/WebServer.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -6948,8 +6948,8 @@
         "-I/home/gabriel/Arduino/libraries/Adafruit_NeoPixel",
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/WebServer.cpp",
         "-o",
         "/dev/null"
@@ -6965,8 +6965,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/WebServer.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WebServer/WebServer.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WebServer/WebServer.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WebServer/WebServer.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WebServer/WebServer.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -7024,8 +7024,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/WebServer.cpp",
         "-o",
         "/dev/null"
@@ -7038,8 +7038,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/detail/mimetable.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WebServer/detail/mimetable.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WebServer/detail/mimetable.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WebServer/detail/mimetable.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WebServer/detail/mimetable.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -7097,8 +7097,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/detail/mimetable.cpp",
         "-o",
         "/dev/null"
@@ -7111,8 +7111,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/middleware/AuthenticationMiddleware.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WebServer/middleware/AuthenticationMiddleware.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WebServer/middleware/AuthenticationMiddleware.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WebServer/middleware/AuthenticationMiddleware.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WebServer/middleware/AuthenticationMiddleware.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -7170,8 +7170,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/middleware/AuthenticationMiddleware.cpp",
         "-o",
         "/dev/null"
@@ -7184,8 +7184,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/middleware/CorsMiddleware.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WebServer/middleware/CorsMiddleware.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WebServer/middleware/CorsMiddleware.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WebServer/middleware/CorsMiddleware.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WebServer/middleware/CorsMiddleware.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -7243,8 +7243,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/middleware/CorsMiddleware.cpp",
         "-o",
         "/dev/null"
@@ -7257,8 +7257,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/middleware/LoggingMiddleware.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WebServer/middleware/LoggingMiddleware.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WebServer/middleware/LoggingMiddleware.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WebServer/middleware/LoggingMiddleware.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WebServer/middleware/LoggingMiddleware.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -7316,8 +7316,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/middleware/LoggingMiddleware.cpp",
         "-o",
         "/dev/null"
@@ -7330,8 +7330,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/middleware/MiddlewareChain.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WebServer/middleware/MiddlewareChain.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/WebServer/middleware/MiddlewareChain.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WebServer/middleware/MiddlewareChain.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/WebServer/middleware/MiddlewareChain.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -7389,8 +7389,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/WebServer/src/middleware/MiddlewareChain.cpp",
         "-o",
         "/dev/null"
@@ -7403,8 +7403,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/Arduino/libraries/Adafruit_NeoPixel/Adafruit_NeoPixel.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Adafruit_NeoPixel/Adafruit_NeoPixel.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Adafruit_NeoPixel/Adafruit_NeoPixel.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Adafruit_NeoPixel/Adafruit_NeoPixel.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Adafruit_NeoPixel/Adafruit_NeoPixel.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -7462,8 +7462,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/Arduino/libraries/Adafruit_NeoPixel/Adafruit_NeoPixel.cpp",
         "-o",
         "/dev/null"
@@ -7476,8 +7476,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/Arduino/libraries/Adafruit_NeoPixel/Adafruit_Neopixel_RP2.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Adafruit_NeoPixel/Adafruit_Neopixel_RP2.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Adafruit_NeoPixel/Adafruit_Neopixel_RP2.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Adafruit_NeoPixel/Adafruit_Neopixel_RP2.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Adafruit_NeoPixel/Adafruit_Neopixel_RP2.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -7535,8 +7535,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/Arduino/libraries/Adafruit_NeoPixel/Adafruit_Neopixel_RP2.cpp",
         "-o",
         "/dev/null"
@@ -7549,8 +7549,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/Arduino/libraries/Adafruit_NeoPixel/esp.c",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Adafruit_NeoPixel/esp.c.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Adafruit_NeoPixel/esp.c.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Adafruit_NeoPixel/esp.c.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Adafruit_NeoPixel/esp.c.d"
     },
     "compile_task": {
       "args": [
@@ -7608,8 +7608,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/Arduino/libraries/Adafruit_NeoPixel/esp.c",
         "-o",
         "/dev/null"
@@ -7622,8 +7622,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/Arduino/libraries/Adafruit_NeoPixel/esp8266.c",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Adafruit_NeoPixel/esp8266.c.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Adafruit_NeoPixel/esp8266.c.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Adafruit_NeoPixel/esp8266.c.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Adafruit_NeoPixel/esp8266.c.d"
     },
     "compile_task": {
       "args": [
@@ -7681,8 +7681,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/Arduino/libraries/Adafruit_NeoPixel/esp8266.c",
         "-o",
         "/dev/null"
@@ -7695,8 +7695,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/Arduino/libraries/Adafruit_NeoPixel/kendyte_k210.c",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Adafruit_NeoPixel/kendyte_k210.c.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Adafruit_NeoPixel/kendyte_k210.c.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Adafruit_NeoPixel/kendyte_k210.c.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Adafruit_NeoPixel/kendyte_k210.c.d"
     },
     "compile_task": {
       "args": [
@@ -7754,8 +7754,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/Arduino/libraries/Adafruit_NeoPixel/kendyte_k210.c",
         "-o",
         "/dev/null"
@@ -7768,8 +7768,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/Arduino/libraries/Adafruit_NeoPixel/psoc6.c",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Adafruit_NeoPixel/psoc6.c.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Adafruit_NeoPixel/psoc6.c.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Adafruit_NeoPixel/psoc6.c.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Adafruit_NeoPixel/psoc6.c.d"
     },
     "compile_task": {
       "args": [
@@ -7827,8 +7827,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/Arduino/libraries/Adafruit_NeoPixel/psoc6.c",
         "-o",
         "/dev/null"
@@ -7841,8 +7841,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/Arduino/libraries/asyncHTTPrequest/src/asyncHTTPrequest.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/asyncHTTPrequest/asyncHTTPrequest.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/asyncHTTPrequest/asyncHTTPrequest.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/asyncHTTPrequest/asyncHTTPrequest.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/asyncHTTPrequest/asyncHTTPrequest.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -7900,8 +7900,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/Arduino/libraries/asyncHTTPrequest/src/asyncHTTPrequest.cpp",
         "-o",
         "/dev/null"
@@ -7914,8 +7914,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/Arduino/libraries/asyncHTTPrequest/src/xbuf.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/asyncHTTPrequest/xbuf.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/asyncHTTPrequest/xbuf.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/asyncHTTPrequest/xbuf.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/asyncHTTPrequest/xbuf.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -7973,8 +7973,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/Arduino/libraries/asyncHTTPrequest/src/xbuf.cpp",
         "-o",
         "/dev/null"
@@ -7987,8 +7987,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/Arduino/libraries/AsyncTCP/src/AsyncTCP.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/AsyncTCP/AsyncTCP.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/AsyncTCP/AsyncTCP.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/AsyncTCP/AsyncTCP.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/AsyncTCP/AsyncTCP.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -8046,8 +8046,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/Arduino/libraries/AsyncTCP/src/AsyncTCP.cpp",
         "-o",
         "/dev/null"
@@ -8060,8 +8060,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src/PBKDF2_HMACBuilder.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Hash/PBKDF2_HMACBuilder.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Hash/PBKDF2_HMACBuilder.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Hash/PBKDF2_HMACBuilder.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Hash/PBKDF2_HMACBuilder.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -8119,8 +8119,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src/PBKDF2_HMACBuilder.cpp",
         "-o",
         "/dev/null"
@@ -8133,8 +8133,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src/SHA1Builder.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Hash/SHA1Builder.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Hash/SHA1Builder.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Hash/SHA1Builder.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Hash/SHA1Builder.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -8192,8 +8192,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src/SHA1Builder.cpp",
         "-o",
         "/dev/null"
@@ -8206,8 +8206,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src/SHA2Builder.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Hash/SHA2Builder.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Hash/SHA2Builder.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Hash/SHA2Builder.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Hash/SHA2Builder.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -8265,8 +8265,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src/SHA2Builder.cpp",
         "-o",
         "/dev/null"
@@ -8279,8 +8279,8 @@
   {
     "compile": {
       "source_path": "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src/SHA3Builder.cpp",
-      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Hash/SHA3Builder.cpp.o",
-      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/Hash/SHA3Builder.cpp.d"
+      "object_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Hash/SHA3Builder.cpp.o",
+      "depfile_path": "/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/Hash/SHA3Builder.cpp.d"
     },
     "compile_task": {
       "args": [
@@ -8338,8 +8338,8 @@
         "-I/home/gabriel/Arduino/libraries/asyncHTTPrequest/src",
         "-I/home/gabriel/Arduino/libraries/AsyncTCP/src",
         "-I/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/build_opt.h",
-        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/file_opts",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/build_opt.h",
+        "@/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/file_opts",
         "/home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/Hash/src/SHA3Builder.cpp",
         "-o",
         "/dev/null"

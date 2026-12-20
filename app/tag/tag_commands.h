@@ -23,8 +23,10 @@ struct StringEqual
 class TAG_COMMANDS
 {
 public:
-	TagStore store;		  // fonte de verdade: todas as tags lidas
-	TagStore xgrid_store; // outbox independente; webhook nao pode consumir tags pendentes do XGrid
+	TagStore store;			   // fonte de verdade: todas as tags lidas
+	TagStore xgrid_store;	   // outbox independente; webhook nao pode consumir tags pendentes do XGrid
+	TagStore xgrid_sent_store; // tags ja confirmadas no ciclo atual do keepalive
+	int xgrid_inflight_count = 0;
 	bool send_protect_mode = false;
 	std::unordered_map<String, String, StringHash, StringEqual> target_map;
 	uint32_t xgrid_dropped_total = 0;
@@ -47,12 +49,59 @@ public:
 	uint32_t xgridDroppedCount() const { return xgrid_dropped_total; }
 	const TagRecord *getXgridTag(int i) const { return xgrid_store.get(i); }
 	bool removeTagByKey(const char *key) { return store.removeByKey(key); }
-	bool removeTagIfUnchanged(const TagRecord &snapshot)
+	bool claimXgridTag(const TagRecord &snapshot)
 	{
 		const TagRecord *current = xgrid_store.findByKey(snapshot.key());
 		if (!current || current->generation != snapshot.generation)
 			return false;
-		return xgrid_store.removeByKey(snapshot.key());
+		if (!xgrid_store.removeByKey(snapshot.key()))
+			return false;
+		const TagRecord *inventory = store.findByKey(snapshot.key());
+		if (inventory && strcmp(inventory->epc, snapshot.epc) == 0)
+			store.removeByKey(snapshot.key());
+		// Marca de dedupe com capacidade fixa: se encher, descarta a mais antiga em vez de falhar
+		// (falhar faria a mesma tag voltar ao outbox e ser reenviada a cada leitura).
+		if (xgrid_sent_store.isFull())
+			xgrid_sent_store.removeOldest();
+		xgrid_sent_store.upsert(snapshot.epc, snapshot.tid, snapshot.ant_number, snapshot.rssi);
+		++xgrid_inflight_count;
+		return true;
+	}
+	void restoreXgridBatch(const TagRecord *records, int count)
+	{
+		for (int i = 0; i < count; ++i)
+		{
+			const TagRecord &record = records[i];
+			const TagRecord *inventory = store.findByKey(record.key());
+			if (!inventory)
+			{
+				if (store.isFull())
+					store.removeOldest();
+				store.upsert(record.epc, record.tid, record.ant_number, record.rssi);
+			}
+			if (!xgrid_store.containsKey(record.key()))
+				xgrid_store.upsert(record.epc, record.tid, record.ant_number, record.rssi);
+			const TagRecord *sent = xgrid_sent_store.findByKey(record.key());
+			if (sent && strcmp(sent->epc, record.epc) == 0)
+				xgrid_sent_store.removeByKey(record.key());
+		}
+		xgrid_inflight_count = max(0, xgrid_inflight_count - count);
+	}
+	void finishXgridBatch(int count)
+	{
+		xgrid_inflight_count = max(0, xgrid_inflight_count - count);
+	}
+	void clearXgridSentCycle() { xgrid_sent_store.clear(); }
+	bool enqueueXgridTag(const String &epc, const String &tid, int ant, int rssi)
+	{
+		const int queued_limit = TagStore::CAPACITY - xgrid_inflight_count;
+		if (xgrid_store.size() >= queued_limit)
+		{
+			if (xgrid_inflight_count || !xgrid_store.removeOldest())
+				return false;
+			++xgrid_dropped_total;
+		}
+		return xgrid_store.upsert(epc.c_str(), tid.c_str(), ant, rssi);
 	}
 
 	String add_tag(const String &current_epc, const String &current_tid, int current_ant, int current_rssi)
@@ -69,6 +118,9 @@ public:
 
 		// Chave da tag: TID quando existe (FastID), senao o proprio EPC
 		const String &tag_key = current_tid.length() > 0 ? current_tid : current_epc;
+		const TagRecord *sent = xgrid_sent_store.findByKey(tag_key.c_str());
+		if (sent && strcmp(sent->epc, current_epc.c_str()) != 0)
+			xgrid_sent_store.removeByKey(tag_key.c_str());
 
 		// SET ANT LED
 		pins.trigger_ant_led(current_ant);
@@ -100,20 +152,29 @@ public:
 		if (existing)
 		{
 			if (current_epc.equals(existing->epc))
+			{
+				// Evita reenviar leituras repetidas durante o ciclo atual do keepalive.
+				if (!xgrid_store.containsKey(tag_key.c_str()) &&
+					!xgrid_sent_store.containsKey(tag_key.c_str()) &&
+					!enqueueXgridTag(current_epc, current_tid, current_ant, current_rssi))
+					++xgrid_dropped_total;
 				return "";
+			}
 			store.removeByKey(tag_key.c_str());
 			xgrid_store.removeByKey(tag_key.c_str());
+			xgrid_sent_store.removeByKey(tag_key.c_str());
 		}
 
 		// Se estiver cheio, remove o mais antigo para abrir espaco ao novo.
 		if (store.isFull())
 			store.removeOldest();
-		if (xgrid_store.isFull() && xgrid_store.removeOldest())
-			++xgrid_dropped_total;
-
 		if (!store.upsert(current_epc.c_str(), current_tid.c_str(), current_ant, current_rssi))
 			return "";
-		xgrid_store.upsert(current_epc.c_str(), current_tid.c_str(), current_ant, current_rssi);
+		if (!xgrid_sent_store.containsKey(tag_key.c_str()))
+		{
+			if (!enqueueXgridTag(current_epc, current_tid, current_ant, current_rssi))
+				++xgrid_dropped_total;
+		}
 
 		if (buzzer_on)
 			pins.turn_on_buzzer();
@@ -159,6 +220,7 @@ public:
 	{
 		store.clear();
 		xgrid_store.clear();
+		xgrid_sent_store.clear();
 		myserial.write("#TAGS_CLEARED");
 	}
 

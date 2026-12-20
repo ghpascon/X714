@@ -1,4 +1,4 @@
-/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.DnEw6r/bin_files/libraries/NetworkClientSecure/NetworkClientSecure.cpp.o: \
+/home/gabriel/Desktop/_SMARTX/projects/X714/UPLOADER_X714/.build-stage.Z7U4UR/bin_files/libraries/NetworkClientSecure/NetworkClientSecure.cpp.o: \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/NetworkClientSecure/src/NetworkClientSecure.cpp \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/libraries/NetworkClientSecure/src/NetworkClientSecure.h \
  /home/gabriel/.arduino15/packages/esp32/hardware/esp32/3.3.10/cores/esp32/Arduino.h \
