@@ -50,6 +50,7 @@ Todas as rotas HTML e API exigem autenticacao HTTP Basic.
 - `GET /gpo_test`
 - `GET /eth_config`
 - `GET /webhook_config`
+- `GET /xgrid_config`
 - `GET /prefix`
 - `GET /protected_inventory`
 - `GET /wifi_config`
@@ -63,7 +64,7 @@ Todas as rotas HTML e API exigem autenticacao HTTP Basic.
 - `GET /api/v1/config`
 - `POST /api/v1/config`
 
-O GET retorna o mapa atual em `data`, com tipos JSON nativos. Indicadores somente de leitura (limites do buzzer e presença de credenciais) ficam em `meta` e não devem ser enviados no patch. O POST recebe um patch parcial: chaves omitidas permanecem inalteradas. O mapa inteiro é validado antes de qualquer alteração; chave desconhecida, tipo incorreto ou valor fora da faixa retorna `400` sem aplicar o patch.
+O GET retorna o mapa atual em `data`, com tipos JSON nativos e chaves em ordem alfabética. O keepalive XGrid usa o mesmo `get_config()` para seu objeto `config`, portanto a configuração também sai nessa ordem. Indicadores somente de leitura (limites do buzzer e presença de credenciais) ficam em `meta` e não devem ser enviados no patch. O POST recebe um patch parcial: chaves omitidas permanecem inalteradas. O mapa inteiro é validado antes de qualquer alteração; chave desconhecida, tipo incorreto ou valor fora da faixa retorna `400` sem aplicar o patch.
 
 Exemplo de atualização:
 
@@ -76,11 +77,11 @@ Exemplo de atualização:
 }
 ```
 
-As chaves seguem os nomes da configuração persistida (`session`, `start_reading`, `dhcp_on`, `wifi_ssid`, `webhook_url`, `rf_mode`, `inv_mask`, etc.). Antenas são objetos `antenna_1` até `antenna_4` com propriedades parciais `active`, `power` e `rssi`. `write_power` aceita `"auto"` ou um inteiro. Campos booleanos usam `true`/`false`.
+As chaves seguem os nomes da configuração persistida (`session`, `start_reading`, `dhcp_on`, `wifi_ssid`, `webhook_url`, `rf_mode`, `inv_mask`, etc.). Antenas são objetos `antenna_1` até `antenna_4` com propriedades parciais `active`, `power` e `rssi`. `write_power` aceita `"auto"` ou um inteiro. Campos booleanos usam `true`/`false`. O XGrid também aceita `xgrid_on`, `xgrid_url`, `xgrid_username`, `xgrid_password`, `xgrid_ca_cert` (certificado raiz PEM para HTTPS), `xgrid_keepalive_interval` (segundos, mínimo 5) e `xgrid_refresh_interval` (minutos, mínimo 1). Enviar `xgrid_password: ""` mantém a senha atual; a senha do XGrid nunca é retornada.
 
-Senhas nunca são retornadas: `meta` informa somente `wifi_password_configured` e `protected_inventory_password_configured`. As credenciais podem ser definidas via POST. Ao atualizar Wi-Fi ou senha protegida pela interface, campo de senha vazio é omitido e não altera o valor armazenado.
+O GET desta API mantém a redação de senhas de Wi-Fi e do inventário protegido: `meta` informa apenas se estão configuradas. A senha do XGrid também é sempre retornada vazia. As credenciais podem ser definidas via POST; campo `xgrid_password` vazio não altera o valor armazenado. No payload de saída do XGrid, por outro lado, a configuração completa inclui as demais credenciais porque o servidor solicitado precisa recebê-las; somente `xgrid_password` é forçada a string vazia. Proteja o endpoint XGrid e os registros do servidor de destino.
 
-Após sucesso, a resposta inclui `restart_required`. Alterações de `hotspot_on`, `hotspot_name` e a limpeza de `wifi_ssid` (volta ao modo AP) exigem reinicialização para entrar em vigor. Mudanças de leitor/antena agendam o setup do leitor; `read_tid` limpa o inventário em memória; Ethernet reaplica a configuração de IP; credenciais Wi-Fi reconectam a estação. Prefixo e webhook são aplicados em tempo real. A persistência usa o salvamento periódico existente.
+Após sucesso, a resposta inclui `restart_required`. Wi-Fi e hotspot (incluindo limpar `wifi_ssid` para voltar ao modo AP) são reconfigurados em tempo real; ao trocar nome/modo do AP, clientes podem precisar reconectar. Mudanças de leitor/antena agendam o setup do leitor; `read_tid` limpa o inventário em memória; Ethernet reaplica a configuração de IP. Prefixo e webhook são aplicados em tempo real. A configuração unificada e os endpoints legados de configuração solicitam persistência no próximo ciclo do loop; setters seriais de configuração também enfileiram a gravação. O salvamento periódico permanece como recuperação.
 
 As rotas agrupadas antigas continuam disponíveis para compatibilidade. As páginas de configuração fornecidas usam `/api/v1/config`.
 
@@ -89,6 +90,14 @@ As rotas agrupadas antigas continuam disponíveis para compatibilidade. As pági
 - `GET /api/v1/status`
 
 Resposta: status da API.
+
+### XGrid
+
+- `GET /api/v1/xgrid/status`
+
+Retorna o estado do cliente XGrid, usuário/role autenticados, último código HTTP, erro recente e tempos desde o login/último sucesso. Token e senha nunca são incluídos. Consulte [docs/xgrid.md](xgrid.md) para contrato de envio, login e jobs `config_reader`.
+
+A tela de configuração é `/xgrid_config`, acessível também pelo botão **XGRID CONFIG** na página HOME.
 
 ### Device
 
@@ -106,6 +115,10 @@ Retorna dados do equipamento:
 - `POST /api/v1/device/restart`
 
 Reinicia o dispositivo.
+
+### Rede Wi-Fi
+
+A conexão Wi-Fi em modo estação do X714 aceita somente redes **2,4 GHz (802.11 b/g/n)**. Redes **5 GHz não são suportadas**. Em roteadores com SSID combinado, habilite a banda 2,4 GHz e, se necessário, separe os nomes das bandas para conectar o leitor à rede correta. A tela `/wifi_config` mostra este aviso.
 
 ### Reader
 
@@ -321,7 +334,7 @@ Retorna:
 
 - `wifi_ssid`
 - `wifi_password_configured` (boolean; segredo nunca é retornado)
-- `hotspot_name` (vale apos reiniciar; vazio = nome padrao)
+- `hotspot_name` (aplicado em tempo real; vazio = nome padrao)
 - `connected`
 - `current_ip`
 

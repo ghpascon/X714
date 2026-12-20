@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>X714 XGRID CONFIG</title>
+    <link rel="stylesheet" type="text/css" href="/style.css" />
+    <style>
+      .xgrid-card {
+        width: min(980px, 94vw);
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: rgba(19, 31, 43, 0.72);
+        box-shadow: 0 10px 28px var(--shadow);
+      }
+      .xgrid-card h2 {
+        margin: 8px 0 14px;
+        color: var(--accent);
+      }
+      .xgrid-field {
+        display: grid;
+        grid-template-columns: minmax(150px, 0.8fr) minmax(220px, 1.2fr);
+        align-items: center;
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 1px solid rgba(51, 71, 92, 0.55);
+      }
+      .xgrid-field label {
+        font-size: clamp(14px, 2vw, 19px);
+        text-align: left;
+      }
+      .xgrid-field input,
+      .xgrid-field select,
+      .xgrid-field textarea {
+        width: 100%;
+        min-height: 44px;
+        border-radius: 9px;
+        border: 1px solid var(--border);
+        padding: 9px 11px;
+        font: inherit;
+        color: var(--text-primary);
+        background: var(--bg-panel-soft);
+      }
+      .xgrid-field textarea {
+        min-height: 140px;
+        resize: vertical;
+        font-family: monospace;
+        font-size: 13px;
+      }
+      .xgrid-help {
+        color: var(--text-muted);
+        font-size: 14px;
+        line-height: 1.5;
+        text-align: left;
+      }
+      .xgrid-actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .xgrid-actions button {
+        font-size: clamp(15px, 2vw, 20px);
+      }
+      .xgrid-state {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 10px;
+        width: min(980px, 94vw);
+      }
+      .xgrid-state-item {
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg-panel);
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+      .xgrid-state-item strong {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--text-muted);
+        font-size: 13px;
+        text-transform: uppercase;
+      }
+      .xgrid-state-item span {
+        color: var(--text-primary);
+        font-size: 16px;
+      }
+      @media (max-width: 600px) {
+        .xgrid-field {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+        .xgrid-card {
+          padding: 13px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container0">
+      <div class="container1">
+        <div class="container2"><label class="SMTX">X714</label></div>
+        <div class="container2">
+          <button onclick="location.href = '/'">HOME</button>
+        </div>
+      </div>
+
+      <div class="container1"><h1>XGRID CONFIG</h1></div>
+      <div
+        id="status-banner"
+        class="status-banner"
+        role="status"
+        aria-live="polite"
+      ></div>
+
+      <form id="xgrid-form" class="xgrid-card">
+        <h2>Conexão com XGrid</h2>
+        <div class="xgrid-field">
+          <label for="xgrid_on">Integração</label>
+          <select id="xgrid_on">
+            <option value="false">Desabilitada</option>
+            <option value="true">Habilitada</option>
+          </select>
+        </div>
+        <div class="xgrid-field">
+          <label for="xgrid_url">URL base</label>
+          <input
+            id="xgrid_url"
+            type="url"
+            placeholder="https://xgrid.exemplo.com"
+            autocomplete="url"
+          />
+        </div>
+        <div class="xgrid-field">
+          <label for="xgrid_username">Usuário</label>
+          <input id="xgrid_username" type="text" autocomplete="username" />
+        </div>
+        <div class="xgrid-field">
+          <label for="xgrid_password">Senha</label>
+          <input
+            id="xgrid_password"
+            type="password"
+            autocomplete="new-password"
+            placeholder="Vazia = manter senha atual"
+          />
+        </div>
+        <div class="xgrid-field">
+          <label for="xgrid_keepalive_interval">Keepalive (segundos)</label>
+          <input
+            id="xgrid_keepalive_interval"
+            type="number"
+            min="5"
+            max="3600"
+            step="1"
+          />
+        </div>
+        <div class="xgrid-field">
+          <label for="xgrid_refresh_interval">Novo login (minutos)</label>
+          <input
+            id="xgrid_refresh_interval"
+            type="number"
+            min="1"
+            max="1440"
+            step="1"
+          />
+        </div>
+        <div class="xgrid-field">
+          <label for="xgrid_ca_cert">Certificado CA (PEM)</label>
+          <textarea
+            id="xgrid_ca_cert"
+            spellcheck="false"
+            placeholder="Cole aqui o certificado raiz PEM para validar HTTPS"
+          ></textarea>
+        </div>
+        <p class="xgrid-help">
+          A senha atual nunca é mostrada. Deixe o campo de senha vazio para
+          mantê-la; informe outra senha para substituí-la. HTTPS exige um
+          certificado CA válido. O status não exibe token ou senha.
+        </p>
+        <div class="xgrid-actions">
+          <button type="submit">SALVAR CONFIGURAÇÃO</button>
+          <button type="button" id="refresh-status">ATUALIZAR STATUS</button>
+        </div>
+      </form>
+
+      <div class="container1"><h2>Status XGrid</h2></div>
+      <div class="xgrid-state" aria-live="polite">
+        <div class="xgrid-state-item">
+          <strong>Estado</strong><span id="state">-</span>
+        </div>
+        <div class="xgrid-state-item">
+          <strong>Autenticado</strong><span id="authenticated">-</span>
+        </div>
+        <div class="xgrid-state-item">
+          <strong>Conectado como</strong><span id="connected-as">-</span>
+        </div>
+        <div class="xgrid-state-item">
+          <strong>Role</strong><span id="role">-</span>
+        </div>
+        <div class="xgrid-state-item">
+          <strong>Último HTTP</strong><span id="http-code">-</span>
+        </div>
+        <div class="xgrid-state-item">
+          <strong>Último sucesso</strong><span id="last-success">-</span>
+        </div>
+        <div class="xgrid-state-item">
+          <strong>Erro atual</strong><span id="last-error">-</span>
+        </div>
+        <div class="xgrid-state-item">
+          <strong>Tags pendentes</strong><span id="pending-tags">-</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const byId = (id) => document.getElementById(id);
+      function showMessage(message, isError = false) {
+        const banner = byId("status-banner");
+        banner.textContent = message;
+        banner.classList.remove("ok", "error");
+        banner.classList.add(isError ? "error" : "ok");
+      }
+
+      async function loadConfig() {
+        const response = await fetch("/api/v1/config", {
+          credentials: "same-origin",
+        });
+        if (!response.ok)
+          throw new Error(
+            "Falha ao carregar configuração (HTTP " + response.status + ")",
+          );
+        const result = await response.json();
+        const data = result.data || {};
+        byId("xgrid_on").value = String(Boolean(data.xgrid_on));
+        byId("xgrid_url").value = data.xgrid_url || "";
+        byId("xgrid_username").value = data.xgrid_username || "";
+        // Intencionalmente não preencher nem exibir a senha armazenada.
+        byId("xgrid_password").value = "";
+        byId("xgrid_keepalive_interval").value =
+          data.xgrid_keepalive_interval || 30;
+        byId("xgrid_refresh_interval").value =
+          data.xgrid_refresh_interval || 15;
+        byId("xgrid_ca_cert").value = data.xgrid_ca_cert || "";
+      }
+
+      async function loadStatus() {
+        try {
+          const response = await fetch("/api/v1/xgrid/status", {
+            credentials: "same-origin",
+          });
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          const result = await response.json();
+          const data = result.data || {};
+          byId("state").textContent = data.state || "-";
+          byId("authenticated").textContent = data.authenticated
+            ? "Sim"
+            : "Não";
+          byId("connected-as").textContent = data.connected_as || "-";
+          byId("role").textContent = data.role || "-";
+          byId("http-code").textContent = data.last_http_code || "-";
+          byId("last-success").textContent = data.last_success_ms_ago
+            ? Math.floor(data.last_success_ms_ago / 1000) + " s atrás"
+            : "Nunca";
+          byId("last-error").textContent = data.last_error || "Nenhum";
+          byId("pending-tags").textContent = data.pending_tags ?? "-";
+        } catch (error) {
+          byId("state").textContent = "Status indisponível";
+          byId("last-error").textContent = String(error);
+        }
+      }
+
+      byId("xgrid-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const patch = {
+          xgrid_on: byId("xgrid_on").value === "true",
+          xgrid_url: byId("xgrid_url").value.trim(),
+          xgrid_username: byId("xgrid_username").value.trim(),
+          xgrid_password: byId("xgrid_password").value,
+          xgrid_keepalive_interval: Number(
+            byId("xgrid_keepalive_interval").value,
+          ),
+          xgrid_refresh_interval: Number(byId("xgrid_refresh_interval").value),
+          xgrid_ca_cert: byId("xgrid_ca_cert").value,
+        };
+        try {
+          const response = await fetch("/api/v1/config", {
+            method: "POST",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(patch),
+          });
+          const result = await response.json();
+          if (!response.ok || result.status !== "ok")
+            throw new Error(result.message || "HTTP " + response.status);
+          byId("xgrid_password").value = "";
+          showMessage("Configuração XGrid salva.");
+          await loadStatus();
+        } catch (error) {
+          showMessage("Erro ao salvar XGrid: " + error, true);
+        }
+      });
+
+      byId("refresh-status").addEventListener("click", loadStatus);
+      loadConfig().catch((error) => showMessage(String(error), true));
+      loadStatus();
+      setInterval(loadStatus, 5000);
+    </script>
+  </body>
+</html>

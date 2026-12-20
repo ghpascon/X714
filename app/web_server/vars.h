@@ -1,6 +1,8 @@
 #include <WebServer.h>
 WebServer server(80);
 
+void xgrid_add_status(JsonObject status);
+
 #include <Update.h>
 
 extern READER reader_module;
@@ -51,6 +53,7 @@ extern bool simple_send;
 extern String simple_send_format;
 
 extern bool hotspot_on;
+extern bool xgrid_on;
 extern String hotspot_name;
 extern bool keyboard;
 extern bool buzzer_on;
@@ -83,5 +86,6 @@ extern String protected_inventory_password;
 extern bool wifi_connected;
 extern String wifi_ssid;
 extern String wifi_password;
+extern CONNECTION connection;
 
 extern bool fs_loaded;

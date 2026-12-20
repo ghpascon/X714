@@ -94,6 +94,9 @@ static bool serve_fs_file(const char *file_path, const char *content_type)
 
 class WEB_SERVER
 {
+private:
+    bool server_started = false;
+
 public:
     void apply_config_effects(uint16_t effects)
     {
@@ -103,44 +106,32 @@ public:
             reader_module.request_setup();
         if (effects & CONFIG_FILE::APPLY_ETHERNET)
             connection.setup();
-        if ((effects & CONFIG_FILE::APPLY_WIFI) && wifi_ssid.length() > 0)
+        if (effects & CONFIG_FILE::APPLY_WIFI)
         {
-            WiFi.disconnect(true);
-            WiFi.mode(WIFI_STA);
-            WiFi.begin(wifi_ssid.c_str(), wifi_password.c_str());
+            connection.configure_wifi();
+            if (!server_started && (hotspot_on || wifi_ssid.length() > 0 || xgrid_on))
+                setup(false);
+            myserial.write("[config] Wi-Fi/AP runtime settings applied");
         }
     }
 
-    void setup()
+    void setup(bool configure_network = true)
     {
-        if (!hotspot_on && wifi_ssid.length() == 0)
+        if (server_started)
             return;
-        config_web_server();
+        if (!hotspot_on && wifi_ssid.length() == 0 && !xgrid_on)
+            return;
+        if (configure_network)
+            config_web_server();
         api_routes();
 
         server.begin();
+        server_started = true;
     }
 
     void config_web_server()
     {
-        if (wifi_ssid.length() > 0)
-        {
-            // Modo Station: conecta à rede Wi-Fi configurada
-            Serial.println("[wifi] Iniciando modo Station com SSID: " + wifi_ssid);
-            WiFi.disconnect(true);
-            WiFi.mode(WIFI_STA);
-            WiFi.begin(wifi_ssid.c_str(), wifi_password.c_str());
-        }
-        else
-        {
-            // Modo AP: inicia o hotspot
-            const String ssid = hotspot_name.length() > 0 ? hotspot_name : get_esp_name();
-            const char *password = "smartx12345";
-            WiFi.disconnect(true);
-            WiFi.mode(WIFI_AP);
-            WiFi.setTxPower(WIFI_POWER_11dBm);
-            WiFi.softAP(ssid.c_str(), password, 6, false, 2);
-        }
+        connection.configure_wifi();
     }
 
     void api_routes()
@@ -177,6 +168,9 @@ public:
         server.on("/webhook_config", HTTP_GET, []()
                   { serve_fs_file("/html/webhook_config.html", "text/html"); });
 
+        server.on("/xgrid_config", HTTP_GET, []()
+                  { serve_fs_file("/html/xgrid_config.html", "text/html"); });
+
         server.on("/prefix", HTTP_GET, []()
                   { serve_fs_file("/html/prefix.html", "text/html"); });
 
@@ -195,7 +189,7 @@ public:
                       if (!ensure_html_route_auth())
                           return;
 
-                      DynamicJsonDocument doc(4096);
+                      DynamicJsonDocument doc(8192);
                       doc["status"] = "ok";
                       JsonObject data = doc.createNestedObject("data");
                       config_file_commands.get_config(data);
@@ -211,7 +205,7 @@ public:
                       if (!ensure_html_route_auth())
                           return;
 
-                      DynamicJsonDocument body(4096);
+                      DynamicJsonDocument body(8192);
                       if (!parse_json_body(body))
                           return;
 
@@ -246,6 +240,16 @@ public:
                       if (!ensure_html_route_auth())
                           return;
                       send_status_ok(); });
+
+        server.on("/api/v1/xgrid/status", HTTP_GET, []()
+                  {
+                      if (!ensure_html_route_auth())
+                          return;
+                      DynamicJsonDocument response(1024);
+                      response["status"] = "ok";
+                      JsonObject data = response.createNestedObject("data");
+                      xgrid_add_status(data);
+                      send_json_response(200, response); });
 
         // Device info
         server.on("/api/v1/device/info", HTTP_GET, []()
@@ -442,6 +446,9 @@ public:
                           indicator_time = next_indicator_time;
                       }
 
+                      if (!body["start_reading"].isNull())
+                          read_on = start_reading;
+                      config_file_commands.request_save();
                       send_status_ok(); });
 
         // Lista de RF modes validos
@@ -708,6 +715,7 @@ public:
                           ant_check = body["ant_check"].as<bool>();
 
                       reader_module.setup_reader();
+                      config_file_commands.request_save();
                       send_status_ok(); });
 
         // Antenna config
@@ -774,6 +782,7 @@ public:
                       }
 
                       reader_module.setup_reader();
+                      config_file_commands.request_save();
                       send_status_ok(); });
 
         // GPO
@@ -857,6 +866,7 @@ public:
                       }
 
                       connection.setup();
+                      config_file_commands.request_save();
                       send_status_ok(); });
 
         // Wi-Fi
@@ -873,6 +883,19 @@ public:
                       data["hotspot_name"] = hotspot_name;
                       data["connected"] = wifi_connected;
                       data["current_ip"] = wifi_connected ? WiFi.localIP().toString() : "-";
+                      const wl_status_t station_status = WiFi.status();
+                      data["station_status"] = (int)station_status;
+                      data["station_status_label"] = station_status == WL_CONNECTED ? "CONNECTED" :
+                                                      station_status == WL_NO_SSID_AVAIL ? "SSID_NOT_FOUND" :
+                                                      station_status == WL_CONNECT_FAILED ? "CONNECT_FAILED" :
+                                                      station_status == WL_CONNECTION_LOST ? "CONNECTION_LOST" :
+                                                      station_status == WL_DISCONNECTED ? "DISCONNECTED" : "CONNECTING";
+                      data["wifi_mode"] = (int)WiFi.getMode();
+                      data["auto_reconnect"] = WiFi.getAutoReconnect();
+                      data["retry_attempts"] = connection.wifi_retry_count();
+                      data["retry_interval_ms"] = connection.wifi_retry_delay_ms();
+                      data["disconnect_reason"] = (int)wifi_disconnect_reason;
+                      data["disconnect_reason_name"] = WiFi.disconnectReasonName((wifi_err_reason_t)wifi_disconnect_reason);
                       send_json_response(200, doc); });
 
         server.on("/api/v1/network/wifi", HTTP_POST, []()
@@ -890,17 +913,13 @@ public:
                           wifi_password = body["wifi_password"].as<String>();
                       if (!body["hotspot_name"].isNull())
                       {
-                          hotspot_name = body["hotspot_name"].as<String>(); // vale apos reiniciar
+                          hotspot_name = body["hotspot_name"].as<String>();
                           hotspot_name.trim();
                       }
 
-                      if (wifi_ssid.length() > 0)
-                      {
-                          WiFi.disconnect(true);
-                          WiFi.mode(WIFI_STA);
-                          WiFi.begin(wifi_ssid.c_str(), wifi_password.c_str());
-                      }
+                      connection.configure_wifi();
 
+                      config_file_commands.request_save();
                       send_status_ok(); });
 
         // Webhook
@@ -933,6 +952,7 @@ public:
                       if (!body["webhook_interval"].isNull())
                           webhook_interval = body["webhook_interval"].as<int>();
 
+                      config_file_commands.request_save();
                       send_status_ok(); });
 
         // Prefix
@@ -959,6 +979,7 @@ public:
                       if (!body["prefix"].isNull())
                           prefix = body["prefix"].as<String>();
 
+                      config_file_commands.request_save();
                       send_status_ok(); });
 
         // Protected inventory
@@ -1002,6 +1023,7 @@ public:
                       }
 
                       reader_module.setup_reader();
+                      config_file_commands.request_save();
                       send_status_ok(); });
 
         // Firmware update
@@ -1143,19 +1165,12 @@ public:
 
     void loop()
     {
-        server.handleClient();
-
-        // Reconecta ao Wi-Fi em modo Station se a conexão cair
-        if (wifi_ssid.length() > 0 && !wifi_connected)
+        if (!server_started)
         {
-            static unsigned long last_reconnect = 0;
-            const unsigned long reconnect_interval = 30000; // 30 segundos
-            if (millis() - last_reconnect > reconnect_interval)
-            {
-                last_reconnect = millis();
-                Serial.println("[wifi] Tentando reconectar ao Wi-Fi...");
-                WiFi.reconnect();
-            }
+            setup(false);
+            if (!server_started)
+                return;
         }
+        server.handleClient();
     }
 };

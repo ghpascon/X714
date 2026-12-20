@@ -1,5 +1,6 @@
 #line 1 "/home/gabriel/Desktop/_SMARTX/projects/X714/app/config_file/vars.h"
 const String config_file = "/config.txt";
+extern MySerial myserial;
 
 extern ANTENA_COMMANDS antena_commands;
 extern ANTENA antena[];
@@ -36,6 +37,14 @@ extern String subnet_mask;
 extern bool webhook_on;
 extern String webhook_url;
 extern int webhook_interval;
+
+extern bool xgrid_on;
+extern String xgrid_url;
+extern String xgrid_username;
+extern String xgrid_password;
+extern String xgrid_ca_cert;
+extern int xgrid_keepalive_interval;
+extern int xgrid_refresh_interval;
 
 extern String prefix;
 

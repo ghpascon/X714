@@ -3,6 +3,30 @@
 
 class MySerial
 {
+private:
+    static const char *wifi_status_label(wl_status_t status)
+    {
+        switch (status)
+        {
+        case WL_IDLE_STATUS:
+            return "IDLE";
+        case WL_NO_SSID_AVAIL:
+            return "NO_SSID_AVAILABLE";
+        case WL_SCAN_COMPLETED:
+            return "SCAN_COMPLETED";
+        case WL_CONNECTED:
+            return "CONNECTED";
+        case WL_CONNECT_FAILED:
+            return "CONNECT_FAILED";
+        case WL_CONNECTION_LOST:
+            return "CONNECTION_LOST";
+        case WL_DISCONNECTED:
+            return "DISCONNECTED";
+        default:
+            return "UNKNOWN";
+        }
+    }
+
 public:
     void setup()
     {
@@ -42,7 +66,7 @@ public:
     void connection_state_changed()
     {
         static String last_eth_state = "";
-        static bool last_wifi_connected = false;
+        static uint32_t last_wifi_event_sequence = 0;
 
         if (eth_state != last_eth_state)
         {
@@ -52,12 +76,31 @@ public:
             last_eth_state = eth_state;
         }
 
-        if (wifi_connected != last_wifi_connected)
+        const uint32_t event_sequence = wifi_event_sequence;
+        if (event_sequence != last_wifi_event_sequence)
         {
-            write("WiFi state: " + String(wifi_connected ? "connected" : "disconnected"));
-            if (wifi_connected)
+            last_wifi_event_sequence = event_sequence;
+            const uint8_t event_kind = wifi_event_kind;
+            if (event_kind == 1)
+                write("[wifi] station interface started");
+            else if (event_kind == 2)
+            {
+                write("[wifi] connected; ssid='" + WiFi.SSID() + "', ip=" + WiFi.localIP().toString() +
+                      ", gateway=" + WiFi.gatewayIP().toString() + ", rssi=" + String(WiFi.RSSI()) + " dBm");
                 stop_bt_for_network("WiFi");
-            last_wifi_connected = wifi_connected;
+            }
+            else if (event_kind == 3)
+            {
+                const uint16_t reason = wifi_disconnect_reason;
+                write("[wifi] disconnected; reason=" + String(reason) + " (" +
+                      String(WiFi.disconnectReasonName((wifi_err_reason_t)reason)) + "), status=" +
+                      String(wifi_status_label(WiFi.status())) + "(" + String((int)WiFi.status()) + ")" +
+                      (reason == 36
+                           ? "; note=STA_LEAVING usually means local station stop/reconfigure, not AP authentication rejection"
+                           : ""));
+            }
+            else if (event_kind == 4)
+                write("[wifi] station interface stopped");
         }
     }
 
@@ -212,3 +255,10 @@ private:
         reset_usb_cdc();
     }
 };
+
+extern MySerial myserial;
+
+void wifi_log(const String &message)
+{
+    myserial.write(message);
+}

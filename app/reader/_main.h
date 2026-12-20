@@ -71,6 +71,7 @@ public:
 	{
 		setup_pending = true;
 		last_command_ms = millis();
+		myserial.write("[reader] setup scheduled; applying after 1s without commands");
 	}
 
 	void setup_reader()

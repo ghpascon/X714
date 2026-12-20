@@ -7,6 +7,7 @@ CONFIG_FILE="$SCRIPT_DIR/build_config.json"
 VERBOSE=1
 STAGING_DIR=""
 START_TIME="$(date +%s)"
+BUILD_COMPLETE=0
 
 log() {
     printf '[%s] [%s] %s\n' "$(date '+%H:%M:%S')" "$1" "$2"
@@ -23,7 +24,11 @@ cleanup() {
         rm -rf -- "$STAGING_DIR"
     fi
     if (( status != 0 )); then
-        log "ERRO" "Build interrompido (código $status); os destinos anteriores foram mantidos ou restaurados." >&2
+        if (( BUILD_COMPLETE )); then
+            log "ERRO" "Uploader terminou com código $status." >&2
+        else
+            log "ERRO" "Build interrompido (código $status); os destinos anteriores foram mantidos ou restaurados." >&2
+        fi
     fi
 }
 trap cleanup EXIT
@@ -75,11 +80,14 @@ SKETCH="$(resolve_path "$(config_string '.sketch')")"
 BUILD_OUTPUT="$(resolve_path "$(config_string '.build_output')")"
 DATA_SOURCE="$(resolve_path "$(config_string '.data_source')")"
 UPLOADER_DATA="$(resolve_path "$(config_string '.uploader_data')")"
+UPLOADER_DIR="$(dirname -- "$UPLOADER_DATA")"
+UPLOADER_MAIN="$UPLOADER_DIR/main"
 
 [[ -x "$ARDUINO_CLI" ]] || fail "Arduino CLI não executável: $ARDUINO_CLI"
 [[ -f "$ARDUINO_CLI_CONFIG" ]] || fail "Configuração do Arduino CLI não encontrada: $ARDUINO_CLI_CONFIG"
 [[ -e "$SKETCH" ]] || fail "Sketch não encontrado: $SKETCH"
 [[ -d "$DATA_SOURCE" ]] || fail "Pasta de dados não encontrada: $DATA_SOURCE"
+[[ -x "$UPLOADER_MAIN" ]] || fail "Uploader não encontrado ou não executável: $UPLOADER_MAIN"
 [[ "$BUILD_OUTPUT" != "$REPO_ROOT" && "$UPLOADER_DATA" != "$REPO_ROOT" ]] || fail "Destino inseguro: não pode ser a raiz do projeto"
 [[ "$BUILD_OUTPUT" != "$UPLOADER_DATA" ]] || fail "Os destinos do build e dos dados não podem ser iguais"
 
@@ -171,3 +179,19 @@ elapsed_seconds=$(( $(date +%s) - START_TIME ))
 log "OK" "Build concluído: $artifact_count arquivos em $BUILD_OUTPUT."
 log "OK" "Pasta de dados sincronizada: $data_file_count arquivos em $UPLOADER_DATA."
 log "OK" "Tempo total: ${elapsed_seconds}s."
+BUILD_COMPLETE=1
+
+log "INFO" "Entrando em $UPLOADER_DIR para iniciar o uploader..."
+pushd "$UPLOADER_DIR" >/dev/null
+uploader_status=0
+if ./main; then
+    :
+else
+    uploader_status=$?
+fi
+popd >/dev/null
+
+if (( uploader_status != 0 )); then
+    exit "$uploader_status"
+fi
+log "OK" "Uploader finalizado; diretório original restaurado."

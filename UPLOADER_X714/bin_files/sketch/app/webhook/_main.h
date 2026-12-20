@@ -106,6 +106,7 @@ public:
 private:
     String payload;              // buffer JSON reutilizável
     unsigned long last_post = 0; // timestamp da última postagem
+    bool was_at_capacity = false;
     static constexpr int batch_size = 30;
 
     // Conta quantas tags estao preenchidas
@@ -117,11 +118,17 @@ private:
         const unsigned int period_ms = webhook_interval; // intervalo de envio
         if (!webhook_on || !is_connected() || webhook_url.length() == 0)
             return;
-        if (millis() - last_post < period_ms && count_tags() < max_tags)
+        const int current_count = count_tags();
+        const bool at_capacity = current_count >= max_tags;
+        const bool capacity_reached_now = at_capacity && !was_at_capacity;
+        if (!at_capacity)
+            was_at_capacity = false;
+        if (millis() - last_post < period_ms && !capacity_reached_now)
             return;
         last_post = millis();
+        was_at_capacity = at_capacity;
 
-        int total = count_tags();
+        int total = current_count;
         if (total <= 0)
         {
             // Keep-alive quando não há tags
@@ -162,6 +169,6 @@ private:
         }
 
         if (all_ok)
-            tag_commands.clear_tags();
+            tag_commands.clear_webhook_tags();
     }
 };

@@ -24,7 +24,8 @@ struct StringEqual
 class TAG_COMMANDS
 {
 public:
-	TagStore store; // fonte de verdade: todas as tags lidas
+	TagStore store;		  // fonte de verdade: todas as tags lidas
+	TagStore xgrid_store; // outbox independente; webhook nao pode consumir tags pendentes do XGrid
 	bool send_protect_mode = false;
 	std::unordered_map<String, String, StringHash, StringEqual> target_map;
 
@@ -42,6 +43,16 @@ public:
 	// Acessores publicos para consumidores (web server, webhook)
 	int tagCount() const { return store.size(); }
 	const TagRecord *getTag(int i) const { return store.get(i); }
+	int xgridTagCount() const { return xgrid_store.size(); }
+	const TagRecord *getXgridTag(int i) const { return xgrid_store.get(i); }
+	bool removeTagByKey(const char *key) { return store.removeByKey(key); }
+	bool removeTagIfUnchanged(const TagRecord &snapshot)
+	{
+		const TagRecord *current = xgrid_store.findByKey(snapshot.key());
+		if (!current || current->generation != snapshot.generation)
+			return false;
+		return xgrid_store.removeByKey(snapshot.key());
+	}
 
 	String add_tag(const String &current_epc, const String &current_tid, int current_ant, int current_rssi)
 	{
@@ -95,9 +106,12 @@ public:
 		// Se estiver cheio, remove o mais antigo para abrir espaco ao novo.
 		if (store.isFull())
 			store.removeOldest();
+		if (xgrid_store.isFull())
+			xgrid_store.removeOldest();
 
 		if (!store.upsert(current_epc.c_str(), current_tid.c_str(), current_ant, current_rssi))
 			return "";
+		xgrid_store.upsert(current_epc.c_str(), current_tid.c_str(), current_ant, current_rssi);
 
 		if (buzzer_on)
 			pins.turn_on_buzzer();
@@ -140,6 +154,14 @@ public:
 	}
 
 	void clear_tags()
+	{
+		store.clear();
+		xgrid_store.clear();
+		myserial.write("#TAGS_CLEARED");
+	}
+
+	// Compatibilidade: sucesso do webhook limpa apenas sua propria fila.
+	void clear_webhook_tags()
 	{
 		store.clear();
 		myserial.write("#TAGS_CLEARED");

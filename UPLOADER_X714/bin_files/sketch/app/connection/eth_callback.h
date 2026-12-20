@@ -1,5 +1,5 @@
 #line 1 "/home/gabriel/Desktop/_SMARTX/projects/X714/app/connection/eth_callback.h"
-void WiFiEvent(arduino_event_id_t event)
+void WiFiEvent(arduino_event_id_t event, arduino_event_info_t info)
 {
     switch (event)
     {
@@ -44,13 +44,24 @@ void WiFiEvent(arduino_event_id_t event)
         eth_ip = "";
         break;
     case ARDUINO_EVENT_WIFI_STA_GOT_IP:
-        Serial.print("WiFi STA Connected, IPv4: ");
-        Serial.println(WiFi.localIP());
         wifi_connected = true;
+        wifi_event_kind = 2;
+        ++wifi_event_sequence;
         break;
     case ARDUINO_EVENT_WIFI_STA_DISCONNECTED:
-        Serial.println("WiFi STA Disconnected");
         wifi_connected = false;
+        wifi_disconnect_reason = info.wifi_sta_disconnected.reason;
+        wifi_event_kind = 3;
+        ++wifi_event_sequence;
+        break;
+    case ARDUINO_EVENT_WIFI_STA_START:
+        wifi_event_kind = 1;
+        ++wifi_event_sequence;
+        break;
+    case ARDUINO_EVENT_WIFI_STA_STOP:
+        wifi_connected = false;
+        wifi_event_kind = 4;
+        ++wifi_event_sequence;
         break;
     default:
         break;

@@ -19,6 +19,8 @@ public:
             if (command_prefix.startsWith("#set_cmd:") || command_prefix.startsWith("#set_config:"))
             {
                 check_commands(cmd);
+                if (is_configuration_command(command_prefix))
+                    config_file_commands.request_save();
                 return; // não continua separando
             }
 
@@ -34,7 +36,10 @@ public:
                     separatorIndex = cmd.length();
                     last_cmd = true;
                 }
-                check_commands(cmd.substring(startIndex, separatorIndex)); // Processa o comando
+                String current_command = cmd.substring(startIndex, separatorIndex);
+                check_commands(current_command); // Processa o comando
+                if (is_configuration_command(current_command))
+                    config_file_commands.request_save();
                 startIndex = separatorIndex;
                 if (last_cmd)
                     break;
@@ -43,6 +48,35 @@ public:
     }
 
 private:
+    bool is_configuration_command(String cmd)
+    {
+        cmd.toLowerCase();
+        cmd.trim();
+        return cmd.startsWith("#set_config:") || cmd.startsWith("#set_cmd:") ||
+               cmd.startsWith("#prefix:") || cmd.startsWith("#set_ant:") ||
+               cmd.startsWith("#session:") || cmd.startsWith("#read_power:") ||
+               cmd.startsWith("#buzzer:") || cmd.startsWith("#buzzer_pwm:") ||
+               cmd.startsWith("#set_buzzer_freq:") || cmd.startsWith("#set_indicator_time:") ||
+               cmd.startsWith("#gpi_stop_delay:") || cmd.startsWith("#decode_gtin:") ||
+               cmd.startsWith("#start_reading:") || cmd.startsWith("#gpi_start:") ||
+               cmd.startsWith("#always_send:") || cmd.startsWith("#simple_send:") ||
+               cmd.startsWith("#simple_send_format:") || cmd.startsWith("#keyboard:") ||
+               cmd.startsWith("readmode") || cmd.startsWith("initreadtag:") ||
+               cmd.startsWith("readpower:") || cmd.startsWith("gen2session:") ||
+               cmd.startsWith("#protected_mode:") || cmd.startsWith("#protected_inventory:") ||
+               cmd.startsWith("#hotspot_name:") || cmd.startsWith("#hotspot") ||
+               cmd.startsWith("#dhcp:") || cmd.startsWith("#static_ip:") ||
+               cmd.startsWith("#gateway_ip:") || cmd.startsWith("#subnet_mask:") ||
+               cmd.startsWith("#wifi_ssid:") || cmd.startsWith("#wifi_password:") ||
+               cmd.startsWith("#webhook:") || cmd.startsWith("#webhook_url:") ||
+               cmd.startsWith("#webhook_interval:") || cmd.startsWith("#write_prefix:") ||
+               cmd.startsWith("#rf_mode:") || cmd.startsWith("#read_tid:") ||
+               cmd.startsWith("#q_value:") || cmd.startsWith("#inv_target:") ||
+               cmd.startsWith("#scan_time:") || cmd.startsWith("#inv_mask:") ||
+               cmd.startsWith("#write_retry:") || cmd.startsWith("#write_power:") ||
+               cmd.startsWith("#ant_check:") || cmd.startsWith("#read_interval:");
+    }
+
     String sanitize_cmd_input(const String &input)
     {
         String sanitized;
@@ -76,11 +110,10 @@ private:
             reader_module.request_setup();
         if (effects & CONFIG_FILE::APPLY_ETHERNET)
             connection.setup();
-        if ((effects & CONFIG_FILE::APPLY_WIFI) && wifi_ssid.length() > 0)
+        if (effects & CONFIG_FILE::APPLY_WIFI)
         {
-            WiFi.disconnect(true);
-            WiFi.mode(WIFI_STA);
-            WiFi.begin(wifi_ssid.c_str(), wifi_password.c_str());
+            connection.configure_wifi();
+            myserial.write("[config] Wi-Fi/AP runtime settings applied");
         }
     }
 
@@ -242,7 +275,7 @@ public:
         {
             String json = original_cmd.substring(original_cmd.indexOf(':') + 1);
             json.trim();
-            DynamicJsonDocument doc(4096);
+            DynamicJsonDocument doc(8192);
             const DeserializationError parse_error = deserializeJson(doc, json);
             if (parse_error || !doc.is<JsonObject>())
             {
@@ -299,6 +332,10 @@ public:
         else if (cmd == "#get_state")
         {
             myserial.write(read_on ? "#READING" : "#IDLE");
+        }
+        else if (cmd == "#get_xgrid_status")
+        {
+            xgrid_emit_serial_status();
         }
         else if (cmd == "#get_power")
         {
@@ -558,11 +595,15 @@ public:
         {
             hotspot_name = original_cmd.substring(original_cmd.indexOf(':') + 1);
             hotspot_name.trim();
-            myserial.write("#HOTSPOT_NAME:" + hotspot_name); // vale apos reiniciar
+            connection.configure_wifi();
+            config_file_commands.request_save();
+            myserial.write("#HOTSPOT_NAME:" + hotspot_name);
         }
         else if (cmd.startsWith("#hotspot"))
         {
             hotspot_on = cmd.endsWith("on");
+            connection.configure_wifi();
+            config_file_commands.request_save();
             myserial.write("#HOTSPOT:" + String(hotspot_on ? "ON" : "OFF"));
         }
 
@@ -617,24 +658,14 @@ public:
         else if (cmd.startsWith("#wifi_ssid:"))
         {
             wifi_ssid = original_cmd.substring(original_cmd.indexOf(':') + 1);
-            if (wifi_ssid.length() > 0)
-            {
-                WiFi.disconnect(true);
-                WiFi.mode(WIFI_STA);
-                WiFi.begin(wifi_ssid.c_str(), wifi_password.c_str());
-            }
+            connection.configure_wifi();
             myserial.write("#WIFI_SSID:" + wifi_ssid);
         }
         else if (cmd.startsWith("#wifi_password:"))
         {
             wifi_password = original_cmd.substring(original_cmd.indexOf(':') + 1);
-            if (wifi_ssid.length() > 0)
-            {
-                WiFi.disconnect(true);
-                WiFi.mode(WIFI_STA);
-                WiFi.begin(wifi_ssid.c_str(), wifi_password.c_str());
-            }
-            myserial.write("#WIFI_PASSWORD:" + wifi_password);
+            connection.configure_wifi();
+            myserial.write(String("#WIFI_PASSWORD:") + (wifi_password.length() > 0 ? "CONFIGURED" : "EMPTY"));
         }
 
         // ================= Webhook Commands =================

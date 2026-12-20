@@ -29,6 +29,7 @@ private:
 
 	// Buffer reutilizado para montar a string de configuração (reduz fragmentação)
 	String new_config;
+	bool force_save = false;
 
 	// Adler-32 checksum
 	uint32_t adler32(const String &s)
@@ -155,6 +156,7 @@ private:
 			   key == "simple_send" || key == "hotspot_on" || key == "keyboard" ||
 			   key == "buzzer_on" || key == "buzzer_pwm" || key == "decode_gtin" ||
 			   key == "dhcp_on" || key == "webhook_on" ||
+			   key == "xgrid_on" ||
 			   key == "protected_inventory_enabled" || key == "read_tid" || key == "ant_check";
 	}
 
@@ -164,6 +166,7 @@ private:
 			   key == "gateway_ip" || key == "subnet_mask" || key == "webhook_url" ||
 			   key == "prefix" || key == "protected_inventory_password" ||
 			   key == "wifi_ssid" || key == "wifi_password" || key == "write_prefix" ||
+			   key == "xgrid_url" || key == "xgrid_username" || key == "xgrid_password" || key == "xgrid_ca_cert" ||
 			   key == "inv_target" || key == "inv_mask" || key == "write_power";
 	}
 
@@ -171,6 +174,7 @@ private:
 	{
 		return key == "session" || key == "gpi_stop_delay" || key == "buzzer_freq" ||
 			   key == "indicator_time" || key == "webhook_interval" || key == "read_interval" ||
+			   key == "xgrid_keepalive_interval" || key == "xgrid_refresh_interval" ||
 			   key == "rf_mode" || key == "q_value" || key == "scan_time" ||
 			   key == "write_retry";
 	}
@@ -207,6 +211,8 @@ private:
 				(key == "buzzer_freq" && (number < min_buzzer_freq || number > max_buzzer_freq)) ||
 				(key == "indicator_time" && number < 0) ||
 				(key == "webhook_interval" && number < 0) ||
+				(key == "xgrid_keepalive_interval" && (number < 5 || number > 3600)) ||
+				(key == "xgrid_refresh_interval" && (number < 1 || number > 1440)) ||
 				(key == "read_interval" && number < 50) ||
 				(key == "rf_mode" && !rf_mode_is_valid(number)) ||
 				(key == "q_value" && (number < 0 || number > 15)) ||
@@ -227,7 +233,17 @@ private:
 		}
 
 		text = value.as<String>();
-		if (text.length() > 512 || text.indexOf('\n') >= 0 || text.indexOf('\r') >= 0)
+		if (key == "xgrid_ca_cert")
+		{
+			text.replace("\r", "");
+			text.replace("\n", "\\n");
+			if (text.length() > 4096 || (text.length() && text.indexOf("-----BEGIN CERTIFICATE-----") < 0))
+			{
+				error = "xgrid_ca_cert must be a PEM certificate no longer than 4096 characters";
+				return false;
+			}
+		}
+		else if (text.length() > 512 || text.indexOf('\n') >= 0 || text.indexOf('\r') >= 0)
 		{
 			error = "string is too long or contains a line break";
 			return false;
@@ -271,6 +287,24 @@ private:
 				error = "invalid write_power";
 				return false;
 			}
+		}
+		else if (key == "xgrid_url")
+		{
+			if (text.length() > 0 && !text.startsWith("http://") && !text.startsWith("https://"))
+			{
+				error = "xgrid_url must start with http:// or https://";
+				return false;
+			}
+		}
+		else if (key == "xgrid_username" && text.length() > 128)
+		{
+			error = "xgrid_username exceeds 128 characters";
+			return false;
+		}
+		else if (key == "xgrid_password" && text.length() > 256)
+		{
+			error = "xgrid_password exceeds 256 characters";
+			return false;
 		}
 		else if (key == "static_ip" || key == "gateway_ip" || key == "subnet_mask")
 		{
@@ -316,6 +350,14 @@ private:
 	{
 		if (key == "wifi_password")
 			return wifi_password != text;
+		if (key == "xgrid_password")
+			return text.length() > 0 && xgrid_password != text;
+		if (key == "xgrid_ca_cert")
+		{
+			String decoded = text;
+			decoded.replace("\\n", "\n");
+			return xgrid_ca_cert != decoded;
+		}
 		if (key == "protected_inventory_password")
 			return protected_inventory_password != text;
 		if (is_bool_config_key(key))
@@ -539,6 +581,42 @@ private:
 			handled = true;
 			return true;
 		}
+		else if (parameter.startsWith("xgrid_on:"))
+		{
+			xgrid_on = parameter.endsWith("on");
+			return true;
+		}
+		else if (parameter.startsWith("xgrid_url:"))
+		{
+			xgrid_url = trimStr(parameter.substring(parameter.indexOf(":") + 1));
+			return true;
+		}
+		else if (parameter.startsWith("xgrid_username:"))
+		{
+			xgrid_username = trimStr(parameter.substring(parameter.indexOf(":") + 1));
+			return true;
+		}
+		else if (parameter.startsWith("xgrid_password:"))
+		{
+			xgrid_password = trimStr(parameter.substring(parameter.indexOf(":") + 1));
+			return true;
+		}
+		else if (parameter.startsWith("xgrid_ca_cert:"))
+		{
+			xgrid_ca_cert = trimStr(parameter.substring(parameter.indexOf(":") + 1));
+			xgrid_ca_cert.replace("\\n", "\n");
+			return true;
+		}
+		else if (parameter.startsWith("xgrid_keepalive_interval:"))
+		{
+			xgrid_keepalive_interval = parameter.substring(parameter.indexOf(":") + 1).toInt();
+			return true;
+		}
+		else if (parameter.startsWith("xgrid_refresh_interval:"))
+		{
+			xgrid_refresh_interval = parameter.substring(parameter.indexOf(":") + 1).toInt();
+			return true;
+		}
 		else if (parameter.startsWith("prefix:"))
 		{
 			prefix = parameter.substring(parameter.indexOf(":") + 1);
@@ -665,6 +743,12 @@ private:
 	}
 
 public:
+	void request_save()
+	{
+		LockGuard lock(config_mutex);
+		force_save = true;
+	}
+
 	bool initialize()
 	{
 		if (!config_mutex)
@@ -685,6 +769,8 @@ public:
 	// Canonical configuration view. Secrets are opt-in so network APIs can keep redacting them.
 	void get_config(JsonObject data, bool include_secrets = false)
 	{
+		data["always_send"] = always_send;
+		data["ant_check"] = ant_check;
 		for (int i = 0; i < ant_qtd; ++i)
 		{
 			JsonObject item = data.createNestedObject("antenna_" + String(i + 1));
@@ -692,46 +778,51 @@ public:
 			item["power"] = antena[i].power;
 			item["rssi"] = antena[i].rssi;
 		}
-		data["session"] = session;
-		data["start_reading"] = start_reading;
-		data["gpi_start"] = gpi_start;
-		data["gpi_stop_delay"] = gpi_stop_delay;
-		data["always_send"] = always_send;
-		data["simple_send"] = simple_send;
-		data["simple_send_format"] = simple_send_format;
-		data["hotspot_on"] = hotspot_on;
-		data["hotspot_name"] = hotspot_name;
-		data["keyboard"] = keyboard;
+		data["buzzer_freq"] = buzzer_freq;
 		data["buzzer_on"] = buzzer_on;
 		data["buzzer_pwm"] = buzzer_pwm;
-		data["buzzer_freq"] = buzzer_freq;
-		data["indicator_time"] = indicator_time;
 		data["decode_gtin"] = decode_gtin;
 		data["dhcp_on"] = dhcp_on;
-		data["static_ip"] = static_ip;
 		data["gateway_ip"] = gateway_ip;
-		data["subnet_mask"] = subnet_mask;
-		data["read_interval"] = read_interval;
-		data["webhook_on"] = webhook_on;
-		data["webhook_url"] = webhook_url;
-		data["webhook_interval"] = webhook_interval;
+		data["gpi_start"] = gpi_start;
+		data["gpi_stop_delay"] = gpi_stop_delay;
+		data["hotspot_name"] = hotspot_name;
+		data["hotspot_on"] = hotspot_on;
+		data["indicator_time"] = indicator_time;
+		data["inv_mask"] = inventory_mask_to_string(inv_mask_mem, inv_mask_addr, inv_mask_data);
+		data["inv_target"] = inv_target ? "b" : "a";
+		data["keyboard"] = keyboard;
 		data["prefix"] = prefix;
 		data["protected_inventory_enabled"] = protected_inventory_enabled;
 		if (include_secrets)
 			data["protected_inventory_password"] = protected_inventory_password;
-		data["wifi_ssid"] = wifi_ssid;
+		data["q_value"] = q_value;
+		data["read_interval"] = read_interval;
+		data["read_tid"] = read_tid;
+		data["rf_mode"] = rf_mode;
+		data["scan_time"] = scan_time;
+		data["session"] = session;
+		data["simple_send"] = simple_send;
+		data["simple_send_format"] = simple_send_format;
+		data["start_reading"] = start_reading;
+		data["static_ip"] = static_ip;
+		data["subnet_mask"] = subnet_mask;
+		data["webhook_interval"] = webhook_interval;
+		data["webhook_on"] = webhook_on;
+		data["webhook_url"] = webhook_url;
 		if (include_secrets)
 			data["wifi_password"] = wifi_password;
-		data["write_prefix"] = write_prefix;
-		data["rf_mode"] = rf_mode;
-		data["read_tid"] = read_tid;
-		data["q_value"] = q_value;
-		data["inv_target"] = inv_target ? "b" : "a";
-		data["scan_time"] = scan_time;
-		data["inv_mask"] = inventory_mask_to_string(inv_mask_mem, inv_mask_addr, inv_mask_data);
-		data["write_retry"] = write_retry;
+		data["wifi_ssid"] = wifi_ssid;
 		data["write_power"] = write_power == 0 ? "auto" : String(write_power);
-		data["ant_check"] = ant_check;
+		data["write_prefix"] = write_prefix;
+		data["write_retry"] = write_retry;
+		data["xgrid_ca_cert"] = xgrid_ca_cert;
+		data["xgrid_keepalive_interval"] = xgrid_keepalive_interval;
+		data["xgrid_on"] = xgrid_on;
+		data["xgrid_password"] = "";
+		data["xgrid_refresh_interval"] = xgrid_refresh_interval;
+		data["xgrid_url"] = xgrid_url;
+		data["xgrid_username"] = xgrid_username;
 	}
 
 	JsonObject get_config(JsonDocument &document, bool include_secrets = false)
@@ -837,7 +928,7 @@ public:
 		}
 
 		// Apply only after the whole patch passed validation.
-		DynamicJsonDocument current_doc(4096);
+		DynamicJsonDocument current_doc(8192);
 		JsonObject current_config = current_doc.to<JsonObject>();
 		get_config(current_config);
 		if (patch.containsKey("start_reading") && next_start_reading && !patch.containsKey("gpi_start"))
@@ -866,6 +957,8 @@ public:
 			String value_text;
 			String value_error;
 			validate_json_value(key, pair.value(), value_text, value_error); // guaranteed by validation pass
+			if (key == "xgrid_password" && value_text.length() == 0)
+				continue; // Blank means "unchanged"; the current XGrid secret is never returned.
 			const bool changed = config_value_changed(key, current_config[key], value_text);
 			if (!save_parameter(key + ":" + value_text))
 			{
@@ -881,13 +974,12 @@ public:
 				effects |= APPLY_CLEAR_TAGS;
 			if (changed && (key == "dhcp_on" || key == "static_ip" || key == "gateway_ip" || key == "subnet_mask"))
 				effects |= APPLY_ETHERNET;
-			if (changed && (key == "wifi_ssid" || key == "wifi_password"))
+			if (changed && (key == "wifi_ssid" || key == "wifi_password" ||
+							key == "hotspot_on" || key == "hotspot_name"))
 				effects |= APPLY_WIFI;
-			if (changed && (key == "hotspot_on" || key == "hotspot_name"))
-				effects |= APPLY_RESTART_REQUIRED;
-			if (changed && key == "wifi_ssid" && wifi_ssid.length() == 0)
-				effects |= APPLY_RESTART_REQUIRED;
 		}
+		force_save = true;
+		myserial.write("[config] accepted; persistence queued");
 
 		return true;
 	}
@@ -898,15 +990,15 @@ public:
 		const int save_time = 10000; // intervalo mínimo entre salvamentos (ms)
 		static unsigned long last_save_time = 0;
 		static String old_config = "";
-		static bool first_time = true;
 		static bool reserved_capacity = false; // reserva apenas uma vez
 
-		if ((millis() - last_save_time) < save_time)
+		if ((millis() - last_save_time) < save_time && !force_save)
 			return;
 
 		LockGuard lock(config_mutex);
 
 		last_save_time = millis();
+		force_save = false; // falhas serão tentadas novamente pelo intervalo periódico, sem loop de gravação
 
 		// Na primeira chamada, reservar uma capacidade aproximada para reduzir realocações
 		if (!reserved_capacity)
@@ -957,6 +1049,15 @@ public:
 		new_config += "webhook_on:" + String(webhook_on ? "on" : "off") + "\n";
 		new_config += "webhook_url:" + webhook_url + "\n";
 		new_config += "webhook_interval:" + String(webhook_interval) + "\n";
+		new_config += "xgrid_on:" + String(xgrid_on ? "on" : "off") + "\n";
+		new_config += "xgrid_url:" + xgrid_url + "\n";
+		new_config += "xgrid_username:" + xgrid_username + "\n";
+		new_config += "xgrid_password:" + xgrid_password + "\n";
+		String saved_xgrid_ca = xgrid_ca_cert;
+		saved_xgrid_ca.replace("\n", "\\n");
+		new_config += "xgrid_ca_cert:" + saved_xgrid_ca + "\n";
+		new_config += "xgrid_keepalive_interval:" + String(xgrid_keepalive_interval) + "\n";
+		new_config += "xgrid_refresh_interval:" + String(xgrid_refresh_interval) + "\n";
 		new_config += "prefix:" + prefix + "\n";
 		// Protected Inventory
 		new_config += "protected_inventory_enabled:" + String(protected_inventory_enabled ? "on" : "off") + "\n";
@@ -979,19 +1080,12 @@ public:
 		new_config += "write_power:" + (write_power == 0 ? String("auto") : String(write_power)) + "\n";
 		new_config += "ant_check:" + String(ant_check ? "on" : "off") + "\n";
 
-		// Na primeira chamada, apenas inicializa a referência e não salva
-		if (first_time)
+		// Se não mudou, nao precisa gravar; limpa a solicitacao pendente.
+		if (new_config == old_config)
 		{
-			old_config = new_config;
-			first_time = false;
+			force_save = false;
 			return;
 		}
-
-		// Se não mudou, não precisa salvar
-		if (new_config == old_config)
-			return;
-
-		old_config = new_config; // atualiza cache
 
 		// Reescreve o arquivo de forma atômica
 		if (!fs_loaded)
@@ -1002,7 +1096,10 @@ public:
 		if (!writeAtomic(new_config))
 		{
 			Serial.println("[config] Falha ao salvar configuracao");
+			return;
 		}
+		old_config = new_config;
+		force_save = false;
 	}
 
 	// Carrega a configuração do arquivo

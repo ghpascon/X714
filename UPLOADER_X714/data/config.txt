@@ -23,6 +23,13 @@ subnet_mask:255.255.255.0
 webhook_on:off
 webhook_url:http://192.168.1.10:5001
 webhook_interval:10000
+xgrid_on:off
+xgrid_url:
+xgrid_username:
+xgrid_password:
+xgrid_ca_cert:
+xgrid_keepalive_interval:30
+xgrid_refresh_interval:15
 prefix:
 protected_inventory_enabled:off
 protected_inventory_password:00000000

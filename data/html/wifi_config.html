@@ -5,6 +5,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>X714 WIFI CONFIG</title>
     <link rel="stylesheet" type="text/css" href="/style.css" />
+    <style>
+      .wifi-compatibility {
+        width: min(900px, 94vw);
+        margin: 8px auto;
+        padding: 14px 18px;
+        border: 1px solid #ffb41f;
+        border-left: 6px solid #ffb41f;
+        border-radius: 10px;
+        background: rgba(255, 180, 31, 0.12);
+        color: #fff0cf;
+        font-size: clamp(15px, 2vw, 19px);
+        line-height: 1.5;
+        text-align: left;
+      }
+      .wifi-compatibility strong {
+        color: #ffca68;
+      }
+    </style>
   </head>
 
   <body class="eth">
@@ -81,11 +99,15 @@
       <div class="container1">
         <div id="status-banner" class="status-banner"></div>
       </div>
-
       <div class="container1">
-        <h1>CURRENT CONFIG</h1>
+        <p class="wifi-compatibility">
+          <strong>Compatibilidade Wi-Fi:</strong> este leitor conecta-se somente
+          a redes <strong>2,4 GHz (802.11 b/g/n)</strong>. Redes de
+          <strong>5 GHz não são aceitas</strong>. Se o roteador usa o mesmo nome
+          para as duas bandas, habilite/separe a rede 2,4 GHz e conecte o leitor
+          a ela.
+        </p>
       </div>
-
       <div class="container1">
         <table class="table_2" id="dataTable">
           <thead>
@@ -178,8 +200,15 @@
           const rows = [
             ["SSID", data.wifi_ssid || "-"],
             ["HOTSPOT NAME", data.hotspot_name || "(padrao)"],
-            ["CONNECTION", data.connected ? "CONNECTED" : "DISCONNECTED"],
+            [
+              "CONNECTION",
+              data.connected
+                ? "CONNECTED"
+                : data.station_status_label || "DISCONNECTED",
+            ],
             ["CURRENT IP", data.current_ip || "-"],
+            ["LAST DISCONNECT", data.disconnect_reason_name || "-"],
+            ["REASON CODE", String(data.disconnect_reason ?? "-")],
           ];
 
           rows.forEach((row) => {

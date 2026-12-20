@@ -1,5 +1,6 @@
 #line 1 "/home/gabriel/Desktop/_SMARTX/projects/X714/app/myserial_check/vars.h"
 extern READER reader_module;
+extern CONFIG_FILE config_file_commands;
 
 extern bool read_on;
 
@@ -70,3 +71,5 @@ extern String inv_mask_data;
 extern byte write_retry;
 extern byte write_power;
 extern bool ant_check;
+
+void xgrid_emit_serial_status();

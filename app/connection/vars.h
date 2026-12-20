@@ -26,5 +26,12 @@ extern String subnet_mask;
 extern bool wifi_connected;
 extern String wifi_ssid;
 extern String wifi_password;
+extern bool hotspot_on;
+extern String hotspot_name;
+extern volatile uint32_t wifi_event_sequence;
+extern volatile uint8_t wifi_event_kind;
+extern volatile uint16_t wifi_disconnect_reason;
 
 extern String eth_state;
+
+void wifi_log(const String &message);

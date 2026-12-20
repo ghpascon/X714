@@ -46,13 +46,14 @@ Exemplo valido:
 
 ### Conectividade e informacoes
 
-| Comando           | Descricao                         | Resposta                                                                            |
-| ----------------- | --------------------------------- | ----------------------------------------------------------------------------------- |
-| `#ping` ou `ping` | Teste de conectividade            | `#PONG`                                                                             |
-| `#get_state`      | Estado de leitura                 | `#READING` ou `#IDLE`                                                               |
-| `#get_info`       | Informacoes gerais                | `#NAME:...`, `#BT_MAC:...`, `#ETH_MAC:...`, `#IP:...`, `#VERSION:...`, `#POWER:...` |
-| `#get_serial`     | Nome/serial logico do dispositivo | `#SERIAL:...`                                                                       |
-| `#restart`        | Reinicia ESP                      | sem resposta (reinicia)                                                             |
+| Comando             | Descricao                         | Resposta                                                                            |
+| ------------------- | --------------------------------- | ----------------------------------------------------------------------------------- |
+| `#ping` ou `ping`   | Teste de conectividade            | `#PONG`                                                                             |
+| `#get_state`        | Estado de leitura                 | `#READING` ou `#IDLE`                                                               |
+| `#get_info`         | Informacoes gerais                | `#NAME:...`, `#BT_MAC:...`, `#ETH_MAC:...`, `#IP:...`, `#VERSION:...`, `#POWER:...` |
+| `#get_serial`       | Nome/serial logico do dispositivo | `#SERIAL:...`                                                                       |
+| `#get_xgrid_status` | Estado do XGrid (sem segredos)    | `#XGRID_STATUS:{...}`                                                               |
+| `#restart`          | Reinicia ESP                      | sem resposta (reinicia)                                                             |
 
 ### Leitura de tags e buffer
 
@@ -129,29 +130,29 @@ Exemplos:
 
 Salvos em `config.txt`. Os que alteram o setup do modulo (`rf_mode`, `write_retry`, `write_power`, `ant_check`) reaplicam o setup automaticamente.
 
-| Comando                                                                          | Descricao                                                                                                           | Resposta                                                            |
-| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `#rf_mode:[N]`                                                                   | Define o RF mode (padrao `5`); valores validos em `#rf_modes`                                                       | `#RF_MODE:[n]`                                                      |
-| `#get_rf_mode`                                                                   | Mostra o valor local e consulta o ativo no modulo                                                                   | `#RF_MODE:[n]` e `#RF_MODE_READER:[n]`                              |
-| `#rf_modes`                                                                      | Lista RF modes validos                                                                                              | `#RF_MODES:[n1],[n2],...`                                           |
-| `#rf_modes_info`                                                                 | Lista cada RF mode com descricao (modulacao, Tari, LF, codificacao)                                                 | `#RF_MODE_INFO:[n]=[descricao]` por linha e `#RF_MODE_INFO:END`     |
-| `#read_tid:on/off`                                                               | Inventario le EPC+TID (`on`) ou somente EPC (`off`; chave da tag passa a ser o EPC)                                 | `#READ_TID:on/off`                                                  |
-| `#q_value:[0-15]`                                                                | Valor Q inicial do inventario                                                                                       | `#Q_VALUE:[n]`                                                      |
-| `#inv_target:a/b`                                                                | Target do inventario                                                                                                | `#INV_TARGET:A/B`                                                   |
-| `#scan_time:[0-255]`                                                             | Tempo de varredura por antena (x100 ms; 0 = minimo)                                                                 | `#SCAN_TIME:[n]`                                                    |
-| `#inv_mask:[epc/tid/user];[HEX]` ou `#inv_mask:[epc/tid/user];[ADDR_BITS];[HEX]` | Filtro (mascara) no inventario; tamanho em bits calculado pelo HEX (4 bits/caractere); sem ADDR: epc=32, tid/user=0 | `#INV_MASK:[mem];[addr];[hex]`                                      |
-| `#inv_mask:off`                                                                  | Remove filtro                                                                                                       | `#INV_MASK:off`                                                     |
-| `#get_inventory_config`                                                          | Resumo da configuracao de inventario                                                                                | `#INVENTORY_CONFIG:rf_mode=..;read_tid=..;...`                      |
-| `#write_retry:[0-7]`                                                             | Tentativas de escrita do modulo                                                                                     | `#WRITE_RETRY:[n]`                                                  |
-| `#write_power:auto/[dBm]`                                                        | Potencia dedicada para escrita (`auto` = a de leitura)                                                              | `#WRITE_POWER:auto/[n]`                                             |
-| `#ant_check:on/off`                                                              | Verificacao de antena conectada                                                                                     | `#ANT_CHECK:on/off`                                                 |
-| `#get_reader_config`                                                             | Mostra todos os parametros acima                                                                                    | uma linha por parametro                                             |
-| `#get_reader_info`                                                               | Firmware, tipo, faixa de frequencia, potencia e antenas do modulo                                                   | `#READER_INFO:fw=..;type=..;...`                                    |
-| `#get_temp`                                                                      | Temperatura do modulo                                                                                               | `#TEMPERATURA:[valor]`                                              |
-| `#read_interval:[MS]`                                                            | Intervalo minimo entre envios da mesma tag (minimo 50 ms)                                                           | `#READ_INTERVAL:[ms]`                                               |
-| `#get_read_interval`                                                             | Le o intervalo de leitura                                                                                           | `#READ_INTERVAL:[ms]`                                               |
-| `#get_config`                                                                    | Retorna o mapa JSON completo das configuracoes, incluindo senhas                                                    | `#CFG:{JSON}` em uma linha                                          |
-| `#set_config:{JSON}`                                                             | Atualiza um patch do mapa unificado; chaves omitidas permanecem inalteradas; valida tudo antes de aplicar           | `#SET_CONFIG:OK[:RESTART_REQUIRED]` ou `#SET_CONFIG:ERROR:[motivo]` |
+| Comando                                                                          | Descricao                                                                                                           | Resposta                                                        |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `#rf_mode:[N]`                                                                   | Define o RF mode (padrao `5`); valores validos em `#rf_modes`                                                       | `#RF_MODE:[n]`                                                  |
+| `#get_rf_mode`                                                                   | Mostra o valor local e consulta o ativo no modulo                                                                   | `#RF_MODE:[n]` e `#RF_MODE_READER:[n]`                          |
+| `#rf_modes`                                                                      | Lista RF modes validos                                                                                              | `#RF_MODES:[n1],[n2],...`                                       |
+| `#rf_modes_info`                                                                 | Lista cada RF mode com descricao (modulacao, Tari, LF, codificacao)                                                 | `#RF_MODE_INFO:[n]=[descricao]` por linha e `#RF_MODE_INFO:END` |
+| `#read_tid:on/off`                                                               | Inventario le EPC+TID (`on`) ou somente EPC (`off`; chave da tag passa a ser o EPC)                                 | `#READ_TID:on/off`                                              |
+| `#q_value:[0-15]`                                                                | Valor Q inicial do inventario                                                                                       | `#Q_VALUE:[n]`                                                  |
+| `#inv_target:a/b`                                                                | Target do inventario                                                                                                | `#INV_TARGET:A/B`                                               |
+| `#scan_time:[0-255]`                                                             | Tempo de varredura por antena (x100 ms; 0 = minimo)                                                                 | `#SCAN_TIME:[n]`                                                |
+| `#inv_mask:[epc/tid/user];[HEX]` ou `#inv_mask:[epc/tid/user];[ADDR_BITS];[HEX]` | Filtro (mascara) no inventario; tamanho em bits calculado pelo HEX (4 bits/caractere); sem ADDR: epc=32, tid/user=0 | `#INV_MASK:[mem];[addr];[hex]`                                  |
+| `#inv_mask:off`                                                                  | Remove filtro                                                                                                       | `#INV_MASK:off`                                                 |
+| `#get_inventory_config`                                                          | Resumo da configuracao de inventario                                                                                | `#INVENTORY_CONFIG:rf_mode=..;read_tid=..;...`                  |
+| `#write_retry:[0-7]`                                                             | Tentativas de escrita do modulo                                                                                     | `#WRITE_RETRY:[n]`                                              |
+| `#write_power:auto/[dBm]`                                                        | Potencia dedicada para escrita (`auto` = a de leitura)                                                              | `#WRITE_POWER:auto/[n]`                                         |
+| `#ant_check:on/off`                                                              | Verificacao de antena conectada                                                                                     | `#ANT_CHECK:on/off`                                             |
+| `#get_reader_config`                                                             | Mostra todos os parametros acima                                                                                    | uma linha por parametro                                         |
+| `#get_reader_info`                                                               | Firmware, tipo, faixa de frequencia, potencia e antenas do modulo                                                   | `#READER_INFO:fw=..;type=..;...`                                |
+| `#get_temp`                                                                      | Temperatura do modulo                                                                                               | `#TEMPERATURA:[valor]`                                          |
+| `#read_interval:[MS]`                                                            | Intervalo minimo entre envios da mesma tag (minimo 50 ms)                                                           | `#READ_INTERVAL:[ms]`                                           |
+| `#get_read_interval`                                                             | Le o intervalo de leitura                                                                                           | `#READ_INTERVAL:[ms]`                                           |
+| `#get_config`                                                                    | Retorna o mapa JSON completo das configuracoes, incluindo senhas                                                    | `#CFG:{JSON}` em uma linha                                      |
+| `#set_config:{JSON}`                                                             | Atualiza um patch do mapa unificado; chaves omitidas permanecem inalteradas; valida tudo antes de aplicar           | `#SET_CONFIG:OK` ou `#SET_CONFIG:ERROR:[motivo]`                |
 
 Exemplos:
 
@@ -163,7 +164,7 @@ Exemplos:
 #set_config:{"prefix":"LOJA-","read_interval":250,"antenna_1":{"active":true,"power":30,"rssi":45}}
 ```
 
-No `#set_config`, booleanos são `true`/`false`; antenas usam objetos `antenna_1` a `antenna_4`; `write_power` aceita `"auto"` ou inteiro. Campos não fornecidos não são alterados. A resposta de `#get_config` contém o mesmo mapa JSON da API, mas inclui `wifi_password` e `protected_inventory_password`; proteja o acesso à serial e evite registrar essa resposta. Mudanças em `hotspot_on` ou `hotspot_name` retornam `RESTART_REQUIRED`.
+No `#set_config`, booleanos são `true`/`false`; antenas usam objetos `antenna_1` a `antenna_4`; `write_power` aceita `"auto"` ou inteiro. Campos não fornecidos não são alterados. A resposta de `#get_config` contém o mesmo mapa JSON da API, mas inclui `wifi_password` e `protected_inventory_password`; proteja o acesso à serial e evite registrar essa resposta. Mudanças em Wi-Fi/hotspot são aplicadas em tempo real; clientes conectados ao AP podem precisar reconectar.
 
 ### Potencia, sessao, antena e modo
 
@@ -208,19 +209,21 @@ No `#set_config`, booleanos são `true`/`false`; antenas usam objetos `antenna_1
 
 ### Rede, Wi-Fi e webhook
 
-| Comando                        | Descricao                                                   | Resposta                    |
-| ------------------------------ | ----------------------------------------------------------- | --------------------------- |
-| `#hotspot:on` / `#hotspot:off` | Liga/desliga hotspot                                        | `#HOTSPOT:ON/OFF`           |
-| `#hotspot_name:[NOME]`         | Nome (SSID) do hotspot; vale apos reiniciar; vazio = padrao | `#HOTSPOT_NAME:[nome]`      |
-| `#dhcp:on` / `#dhcp:off`       | Liga/desliga DHCP da Ethernet                               | `#DHCP:ENABLED/DISABLED`    |
-| `#static_ip:[IP]`              | Define IP estatico                                          | `#STATIC_IP:[ip]`           |
-| `#gateway_ip:[IP]`             | Define gateway                                              | `#GATEWAY_IP:[ip]`          |
-| `#subnet_mask:[MASK]`          | Define mascara                                              | `#SUBNET_MASK:[mask]`       |
-| `#wifi_ssid:[SSID]`            | Define SSID de STA                                          | `#WIFI_SSID:[ssid]`         |
-| `#wifi_password:[SENHA]`       | Define senha de STA                                         | `#WIFI_PASSWORD:[senha]`    |
-| `#webhook:on` / `#webhook:off` | Liga/desliga envio webhook                                  | `#WEBHOOK:ENABLED/DISABLED` |
-| `#webhook_url:[URL]`           | Define URL do webhook                                       | `#WEBHOOK_URL:[url]`        |
-| `#webhook_interval:[MS]`       | Intervalo de envio do webhook                               | `#WEBHOOK_INTERVAL:[ms]`    |
+**Compatibilidade da estação Wi-Fi:** somente redes 2,4 GHz (802.11 b/g/n). Redes 5 GHz não são aceitas; em SSID combinado, garanta que o roteador também ofereça a banda 2,4 GHz.
+
+| Comando                        | Descricao                                                      | Resposta                               |
+| ------------------------------ | -------------------------------------------------------------- | -------------------------------------- |
+| `#hotspot:on` / `#hotspot:off` | Liga/desliga hotspot                                           | `#HOTSPOT:ON/OFF`                      |
+| `#hotspot_name:[NOME]`         | Nome (SSID) do hotspot; aplicado em tempo real; vazio = padrao | `#HOTSPOT_NAME:[nome]`                 |
+| `#dhcp:on` / `#dhcp:off`       | Liga/desliga DHCP da Ethernet                                  | `#DHCP:ENABLED/DISABLED`               |
+| `#static_ip:[IP]`              | Define IP estatico                                             | `#STATIC_IP:[ip]`                      |
+| `#gateway_ip:[IP]`             | Define gateway                                                 | `#GATEWAY_IP:[ip]`                     |
+| `#subnet_mask:[MASK]`          | Define mascara                                                 | `#SUBNET_MASK:[mask]`                  |
+| `#wifi_ssid:[SSID]`            | Define SSID de STA                                             | `#WIFI_SSID:[ssid]`                    |
+| `#wifi_password:[SENHA]`       | Define senha de STA; a senha não é ecoada                      | `#WIFI_PASSWORD:CONFIGURED` ou `EMPTY` |
+| `#webhook:on` / `#webhook:off` | Liga/desliga envio webhook                                     | `#WEBHOOK:ENABLED/DISABLED`            |
+| `#webhook_url:[URL]`           | Define URL do webhook                                          | `#WEBHOOK_URL:[url]`                   |
+| `#webhook_interval:[MS]`       | Intervalo de envio do webhook                                  | `#WEBHOOK_INTERVAL:[ms]`               |
 
 ### GPIO de saida (GPO)
 
@@ -358,7 +361,7 @@ Esta secao lista mensagens que podem chegar sem um comando imediato do host.
 3. O equipamento pode emitir eventos espontaneos a qualquer momento durante a operacao.
 4. O host deve tratar o protocolo como stream de linhas, e nao como request/response estrito.
 5. `#read:on`/`#read:off` e `#restart` nao tem resposta direta: o evento `#READ:ON/OFF` so chega se o estado realmente mudou.
-6. `#hotspot_name` so vale depois de reiniciar.
+6. `#hotspot_name` é aplicado em tempo real; clientes do AP podem precisar reconectar.
 
 ## Programa de teste via serial (Python + Poetry)
 

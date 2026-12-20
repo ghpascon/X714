@@ -2,6 +2,8 @@
 
 ## 1) Acesso ao leitor no browser
 
+O Wi-Fi do leitor opera somente em **2,4 GHz (802.11 b/g/n)**; redes **5 GHz não são suportadas**. Se o roteador combinar as bandas em um único SSID e a conexão falhar, habilite a rede 2,4 GHz ou configure um SSID separado para essa banda.
+
 Antes de configurar webhook, consulte o manual de conexao do leitor para o procedimento completo de rede e acesso web.
 
 Resumo rapido para acesso via hotspot do leitor:
@@ -65,7 +67,8 @@ Quando ha leitura de tag, o payload segue este formato:
       "ant": 1,
       "rssi": 45
     }
-  },{
+  },
+  {
     "device": "SMTX-XXXXXXXXXXXX",
     "event_type": "tag",
     "event_data": {
@@ -75,10 +78,11 @@ Quando ha leitura de tag, o payload segue este formato:
       "rssi": 45
     }
   }
-
 ]
 ```
 
 Observacao:
 
 - Quando existir mais de uma tag no ciclo, o leitor envia um array com varios objetos `event_type: "tag"` no mesmo POST (em batches).
+- O webhook permanece disponível para compatibilidade. Sua fila de tags é independente da outbox XGrid, então o sucesso de um destino não confirma nem apaga as tags pendentes do outro.
+- Para configurar XGrid, ver autenticação, formato keepalive, jobs e status, consulte [docs/xgrid.md](xgrid.md).

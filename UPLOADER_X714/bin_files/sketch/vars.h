@@ -46,6 +46,7 @@ bool ant_check = false;     // verificacao de antena (comando 0x66)
 // ==================== Servidor Web ====================
 WEB_SERVER web_server;
 WEBHOOK webhook;
+XGRID xgrid;
 
 // ==================== Configurações ====================
 CONFIG_FILE config_file_commands;
@@ -88,6 +89,9 @@ String eth_state = "";
 bool wifi_connected = false;
 String wifi_ssid = "";
 String wifi_password = "";
+volatile uint32_t wifi_event_sequence = 0;
+volatile uint8_t wifi_event_kind = 0; // 1=start, 2=got IP, 3=disconnect, 4=stop
+volatile uint16_t wifi_disconnect_reason = 0;
 
 // ==================== Ethernet Configuration ====================
 bool dhcp_on = false;
@@ -99,6 +103,15 @@ String subnet_mask = "255.255.255.0";
 bool webhook_on = false;
 String webhook_url = "http://192.168.1.10:5001";
 int webhook_interval = 10000;
+
+// XGrid
+bool xgrid_on = false;
+String xgrid_url = "";
+String xgrid_username = "";
+String xgrid_password = "";
+String xgrid_ca_cert = "";
+int xgrid_keepalive_interval = 30; // seconds
+int xgrid_refresh_interval = 15;   // minutes
 
 // ======= prefix =======
 String prefix = "";

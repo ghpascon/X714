@@ -8,10 +8,11 @@
 // Usa char arrays fixos para eliminar fragmentacao de heap.
 struct TagRecord
 {
-	char epc[25];	   // hex EPC null-terminated  (24 chars)
-	char tid[25];	   // hex TID null-terminated  (24 chars) — chave unica (vazio se read_tid estiver OFF)
-	int8_t ant_number; // porta de antena (1-4)
-	int8_t rssi;	   // valor de RSSI
+	char epc[25];		 // hex EPC null-terminated  (24 chars)
+	char tid[25];		 // hex TID null-terminated  (24 chars) — chave unica (vazio se read_tid estiver OFF)
+	int8_t ant_number;	 // porta de antena (1-4)
+	int8_t rssi;		 // valor de RSSI
+	uint32_t generation; // identidade da instancia para confirmacoes assincronas
 
 	// Chave unica da tag: TID quando existe, senao o EPC (leitura somente EPC).
 	const char *key() const { return tid[0] ? tid : epc; }
@@ -24,7 +25,7 @@ struct TagRecord
 class TagStore
 {
 public:
-	static constexpr int CAPACITY = 300;	  // max tags simultaneas
+	static constexpr int CAPACITY = 200;	  // max tags simultaneas
 	static constexpr int HASH_CAP = 512;	  // deve ser potencia de 2, > CAPACITY
 	static constexpr int16_t SLOT_EMPTY = -1; // sentinela: slot vazio
 
@@ -52,6 +53,7 @@ public:
 				_strcpy24(r.tid, tid);
 				r.ant_number = (int8_t)ant;
 				r.rssi = (int8_t)rssi;
+				r.generation = ++_next_generation;
 				_htid[idx] = (int16_t)_count;
 				_order[_count] = (int16_t)_count;
 				_count++;
@@ -113,6 +115,7 @@ private:
 	int16_t _htid[HASH_CAP];  // chave (TID ou EPC) hash → indice no pool (-1 = vazio)
 	int16_t _order[CAPACITY]; // ordem de insercao → indice no pool
 	int _count = 0;
+	uint32_t _next_generation = 0;
 
 	void _clear_tables()
 	{

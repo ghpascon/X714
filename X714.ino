@@ -11,8 +11,6 @@
 #include "libs.h"
 #include "vars.h"
 
-static TaskHandle_t core0TaskHandle = NULL;
-static const uint32_t CORE0_TASK_STACK_SIZE = 12288; // bytes
 static const size_t STACK_WARN_WATERMARK_BYTES = 1024;
 
 static void warn_low_stack(const char *task_name, TaskHandle_t handle)
@@ -22,41 +20,6 @@ static void warn_low_stack(const char *task_name, TaskHandle_t handle)
     if (free_bytes < STACK_WARN_WATERMARK_BYTES)
     {
         Serial.printf("[stack] WARN %s low stack: %u bytes free\n", task_name, (unsigned int)free_bytes);
-    }
-}
-
-// ==================== Core 0 Task (RGB + Pins) ====================
-void core0Task(void *pvParameters)
-{
-    // Configure watchdog for Core 0
-    esp_task_wdt_add(NULL);
-
-    while (true)
-    {
-        // Reset watchdog for Core 0
-        esp_task_wdt_reset();
-
-        // RGB state management
-        rgb.state();
-
-        // Check inputs
-        pins.check_inputs();
-
-        // Update outputs
-        pins.set_outputs();
-
-        // Save configuration
-        config_file_commands.save_config();
-
-        static unsigned long last_stack_check = 0;
-        if (millis() - last_stack_check > 5000)
-        {
-            last_stack_check = millis();
-            warn_low_stack("Core0Task", NULL);
-        }
-
-        // Small delay to prevent task from starving other processes
-        vTaskDelay(pdMS_TO_TICKS(10)); // 10ms delay
     }
 }
 
@@ -102,31 +65,21 @@ void setup()
 
     // Initialize modules
     myserial.setup();
-    if (hotspot_on)
-    {
+    connection.register_wifi_events();
+    if (hotspot_on || wifi_ssid.length() > 0 || xgrid_on)
         connection.setup();
+    if (hotspot_on || wifi_ssid.length() > 0 || xgrid_on)
+    {
         web_server.setup();
-        webhook.setup();
     }
+    if (hotspot_on)
+        webhook.setup();
     tag_commands.clear_tags();
     rgb.setup();
     pins.setup();
     reader_module.setup();
 
-    // Create task for Core 0 (RGB + Pins)
-    BaseType_t task_ok = xTaskCreatePinnedToCore(
-        core0Task,             // Function to implement the task
-        "Core0Task",           // Name of the task
-        CORE0_TASK_STACK_SIZE, // Stack size in bytes (ESP32/ESP-IDF)
-        NULL,                  // Task input parameter
-        1,                     // Priority of the task (1 = low priority)
-        &core0TaskHandle,      // Task handle
-        0                      // Core where the task should run (0)
-    );
-    if (task_ok != pdPASS)
-    {
-        Serial.println("[task] Erro ao criar Core0Task");
-    }
+    xgrid.setup();
 }
 
 // ==================== Loop (Core 1 - Main) ====================
@@ -145,19 +98,25 @@ void loop()
     // Process serial communication
     myserial.loop();
 
+    rgb.state();
+    pins.check_inputs();
+    pins.set_outputs();
+    config_file_commands.save_config();
+
     tag_commands.ensure_protect_mode_correct();
 
     // Process reader module (Core 1)
     reader_module.functions();
     myserialcheck.loop();
 
-    if (hotspot_on)
+    if (hotspot_on || wifi_ssid.length() > 0 || xgrid_on)
     {
         // Handle web server requests (synchronous server)
         web_server.loop();
 
-        // Webhook tick
-        webhook.loop();
+        if (hotspot_on)
+            webhook.loop();
     }
+    xgrid.loop();
     delay(10); // Small delay to prevent task from starving other processes
 }

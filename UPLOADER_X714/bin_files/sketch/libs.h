@@ -20,3 +20,4 @@
 #include "app/web_server/_main.h"
 #include "app/rgb/_main.h"
 #include "app/webhook/_main.h"
+#include "app/xgrid/_main.h"
