@@ -179,6 +179,11 @@ private:
 			   key == "write_retry";
 	}
 
+	bool is_password_config_key(const String &key)
+	{
+		return key == "wifi_password" || key == "protected_inventory_password" || key == "xgrid_password";
+	}
+
 	bool validate_json_value(const String &key, JsonVariantConst value, String &text, String &error)
 	{
 		if (value.isNull())
@@ -319,10 +324,6 @@ private:
 		{
 			error = "protected_inventory_password must contain 8 hex characters";
 			return false;
-		}
-		else if (key == "protected_inventory_password" && text.length() == 0)
-		{
-			text = "00000000";
 		}
 		else if ((key == "wifi_ssid" && text.length() > 32) ||
 				 (key == "wifi_password" && text.length() > 64) ||
@@ -598,7 +599,9 @@ private:
 		}
 		else if (parameter.startsWith("xgrid_password:"))
 		{
-			xgrid_password = trimStr(parameter.substring(parameter.indexOf(":") + 1));
+			String value = trimStr(parameter.substring(parameter.indexOf(":") + 1));
+			if (value.length() > 0)
+				xgrid_password = value;
 			return true;
 		}
 		else if (parameter.startsWith("xgrid_ca_cert:"))
@@ -634,8 +637,9 @@ private:
 		}
 		else if (parameter.startsWith("protected_inventory_password:"))
 		{
-			protected_inventory_password = parameter.substring(parameter.indexOf(":") + 1);
-			protected_inventory_password = trimStr(protected_inventory_password);
+			String value = trimStr(parameter.substring(parameter.indexOf(":") + 1));
+			if (value.length() > 0)
+				protected_inventory_password = value;
 			handled = true;
 			return true;
 		}
@@ -650,8 +654,9 @@ private:
 		}
 		else if (parameter.startsWith("wifi_password:"))
 		{
-			wifi_password = parameter.substring(parameter.indexOf(":") + 1);
-			wifi_password = trimStr(wifi_password);
+			String value = trimStr(parameter.substring(parameter.indexOf(":") + 1));
+			if (value.length() > 0)
+				wifi_password = value;
 			handled = true;
 			return true;
 		}
@@ -767,7 +772,9 @@ public:
 	};
 
 	// Canonical configuration view. Secrets are opt-in so network APIs can keep redacting them.
-	void get_config(JsonObject data, bool include_secrets = false)
+	// remote_safe: usado pelo XGrid; omite o certificado CA (grande e sem utilidade remota)
+	// e nunca exporta senhas (vazio em set_config significa "manter atual").
+	void get_config(JsonObject data, bool remote_safe = false)
 	{
 		data["always_send"] = always_send;
 		data["ant_check"] = ant_check;
@@ -794,8 +801,7 @@ public:
 		data["keyboard"] = keyboard;
 		data["prefix"] = prefix;
 		data["protected_inventory_enabled"] = protected_inventory_enabled;
-		if (include_secrets)
-			data["protected_inventory_password"] = protected_inventory_password;
+		data["protected_inventory_password"] = remote_safe ? String("") : protected_inventory_password;
 		data["q_value"] = q_value;
 		data["read_interval"] = read_interval;
 		data["read_tid"] = read_tid;
@@ -810,25 +816,26 @@ public:
 		data["webhook_interval"] = webhook_interval;
 		data["webhook_on"] = webhook_on;
 		data["webhook_url"] = webhook_url;
-		if (include_secrets)
-			data["wifi_password"] = wifi_password;
+		data["wifi_password"] = remote_safe ? String("") : wifi_password;
 		data["wifi_ssid"] = wifi_ssid;
 		data["write_power"] = write_power == 0 ? "auto" : String(write_power);
 		data["write_prefix"] = write_prefix;
 		data["write_retry"] = write_retry;
-		data["xgrid_ca_cert"] = xgrid_ca_cert;
+		if (!remote_safe)
+			data["xgrid_ca_cert"] = xgrid_ca_cert;
 		data["xgrid_keepalive_interval"] = xgrid_keepalive_interval;
 		data["xgrid_on"] = xgrid_on;
+		// A senha XGrid nunca é exportada; campo vazio em POST mantém a senha salva.
 		data["xgrid_password"] = "";
 		data["xgrid_refresh_interval"] = xgrid_refresh_interval;
 		data["xgrid_url"] = xgrid_url;
 		data["xgrid_username"] = xgrid_username;
 	}
 
-	JsonObject get_config(JsonDocument &document, bool include_secrets = false)
+	JsonObject get_config(JsonDocument &document)
 	{
 		JsonObject data = document.to<JsonObject>();
-		get_config(data, include_secrets);
+		get_config(data);
 		return data;
 	}
 
@@ -928,7 +935,7 @@ public:
 		}
 
 		// Apply only after the whole patch passed validation.
-		DynamicJsonDocument current_doc(8192);
+		DynamicJsonDocument current_doc(8192 + xgrid_ca_cert.length());
 		JsonObject current_config = current_doc.to<JsonObject>();
 		get_config(current_config);
 		if (patch.containsKey("start_reading") && next_start_reading && !patch.containsKey("gpi_start"))
@@ -957,8 +964,8 @@ public:
 			String value_text;
 			String value_error;
 			validate_json_value(key, pair.value(), value_text, value_error); // guaranteed by validation pass
-			if (key == "xgrid_password" && value_text.length() == 0)
-				continue; // Blank means "unchanged"; the current XGrid secret is never returned.
+			if (is_password_config_key(key) && value_text.length() == 0)
+				continue; // Senha vazia significa "manter atual"; não limpa nem dispara reconfiguração.
 			const bool changed = config_value_changed(key, current_config[key], value_text);
 			if (!save_parameter(key + ":" + value_text))
 			{

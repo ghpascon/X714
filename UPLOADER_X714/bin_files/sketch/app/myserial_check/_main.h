@@ -75,6 +75,10 @@ private:
                cmd.startsWith("#q_value:") || cmd.startsWith("#inv_target:") ||
                cmd.startsWith("#scan_time:") || cmd.startsWith("#inv_mask:") ||
                cmd.startsWith("#write_retry:") || cmd.startsWith("#write_power:") ||
+               cmd.startsWith("#xgrid_on:") || cmd.startsWith("#xgrid_url:") ||
+               cmd.startsWith("#xgrid_username:") || cmd.startsWith("#xgrid_password:") ||
+               cmd.startsWith("#xgrid_ca_cert:") || cmd.startsWith("#xgrid_keepalive_interval:") ||
+               cmd.startsWith("#xgrid_refresh_interval:") ||
                cmd.startsWith("#ant_check:") || cmd.startsWith("#read_interval:");
     }
 
@@ -239,7 +243,10 @@ private:
 
         String enable_str = (p1 == -1) ? payload : payload.substring(0, p1);
         enable_str.toLowerCase();
-        String password = (p1 == -1) ? "00000000" : payload.substring(p1 + 1);
+        String password = (p1 == -1) ? protected_inventory_password : payload.substring(p1 + 1);
+        password.trim();
+        if (password.length() == 0)
+            password = protected_inventory_password;
 
         // Validate enable parameter
         if (enable_str != "on" && enable_str != "off" && enable_str != "true" && enable_str != "false")
@@ -251,14 +258,94 @@ private:
         // Password will be validated inside protected_inventory function
         bool enable = (enable_str == "on" || enable_str == "true");
 
-        // Save configuration
+        if (password.length() > 0)
+        {
+            if (!validateHex(password, 8))
+            {
+                myserial.write("#ERROR:Invalid protected inventory password");
+                return;
+            }
+            protected_inventory_password = password;
+        }
+        // Senha omitida/vazia mantém o valor salvo; enabled continua atualizável.
         protected_inventory_enabled = enable;
-        protected_inventory_password = password;
 
         // enable + password
         myserial.write(String(enable) + " " + password);
 
         reader_module.protected_inventory(enable, password);
+    }
+
+    bool handle_xgrid_config_command(const String &original_cmd, const String &normalized_cmd)
+    {
+        const char *keys[] = {
+            "xgrid_on", "xgrid_url", "xgrid_username", "xgrid_password", "xgrid_ca_cert",
+            "xgrid_keepalive_interval", "xgrid_refresh_interval"};
+        const bool boolean_key = normalized_cmd.startsWith("#xgrid_on:");
+        const bool numeric_key = normalized_cmd.startsWith("#xgrid_keepalive_interval:") ||
+                                 normalized_cmd.startsWith("#xgrid_refresh_interval:");
+
+        const char *matched_key = nullptr;
+        for (const char *key : keys)
+        {
+            const String prefix = String("#") + key + ":";
+            if (normalized_cmd.startsWith(prefix))
+            {
+                matched_key = key;
+                break;
+            }
+        }
+        if (!matched_key)
+            return false;
+
+        const int colon = original_cmd.indexOf(':');
+        String value = colon >= 0 ? original_cmd.substring(colon + 1) : "";
+        value.trim();
+
+        DynamicJsonDocument patch(4608);
+        if (boolean_key)
+        {
+            value.toLowerCase();
+            if (value == "on" || value == "true" || value == "1")
+                patch[matched_key] = true;
+            else if (value == "off" || value == "false" || value == "0")
+                patch[matched_key] = false;
+            else
+            {
+                myserial.write("#XGRID:ERROR:xgrid_on expects on/off");
+                return true;
+            }
+        }
+        else if (numeric_key)
+        {
+            if (!is_decimal_string(value))
+            {
+                myserial.write("#XGRID:ERROR:interval expects an integer");
+                return true;
+            }
+            patch[matched_key] = value.toInt();
+        }
+        else
+        {
+            patch[matched_key] = value;
+        }
+
+        uint16_t effects = CONFIG_FILE::APPLY_NONE;
+        String error;
+        if (!config_file_commands.set_config(patch.as<JsonObjectConst>(), effects, error))
+        {
+            myserial.write("#XGRID:ERROR:" + error);
+            return true;
+        }
+        apply_config_effects(effects);
+
+        if (String(matched_key) == "xgrid_password")
+            myserial.write(String("#XGRID:OK:xgrid_password=") + (value.length() ? "CONFIGURED" : "UNCHANGED"));
+        else if (String(matched_key) == "xgrid_ca_cert")
+            myserial.write(String("#XGRID:OK:xgrid_ca_cert=") + (xgrid_ca_cert.length() ? "CONFIGURED" : "EMPTY"));
+        else
+            myserial.write(String("#XGRID:OK:") + matched_key + "=" + value);
+        return true;
     }
 
 public:
@@ -271,6 +358,9 @@ public:
         if (cmd.length() == 0)
             return;
         last_command_ms = millis();
+
+        if (handle_xgrid_config_command(original_cmd, cmd))
+            return;
 
         if (cmd.startsWith("#set_config:"))
         {
@@ -664,9 +754,25 @@ public:
         }
         else if (cmd.startsWith("#wifi_password:"))
         {
-            wifi_password = original_cmd.substring(original_cmd.indexOf(':') + 1);
-            connection.configure_wifi();
-            myserial.write(String("#WIFI_PASSWORD:") + (wifi_password.length() > 0 ? "CONFIGURED" : "EMPTY"));
+            String value = original_cmd.substring(original_cmd.indexOf(':') + 1);
+            value.trim();
+            if (value.length() == 0)
+            {
+                myserial.write("#WIFI_PASSWORD:UNCHANGED");
+                return;
+            }
+
+            DynamicJsonDocument patch(256);
+            patch["wifi_password"] = value;
+            uint16_t effects = CONFIG_FILE::APPLY_NONE;
+            String error;
+            if (!config_file_commands.set_config(patch.as<JsonObjectConst>(), effects, error))
+            {
+                myserial.write("#WIFI_PASSWORD:ERROR:" + error);
+                return;
+            }
+            apply_config_effects(effects);
+            myserial.write("#WIFI_PASSWORD:CONFIGURED");
         }
 
         // ================= Webhook Commands =================

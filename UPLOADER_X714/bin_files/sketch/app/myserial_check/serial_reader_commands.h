@@ -164,7 +164,7 @@ public:
         else if (cmd == "#get_config")
         {
             DynamicJsonDocument doc(8192);
-            config_file_commands.get_config(doc, true);
+            config_file_commands.get_config(doc);
             if (doc.overflowed())
             {
                 myserial.write("#CFG:ERROR:configuration map overflow");

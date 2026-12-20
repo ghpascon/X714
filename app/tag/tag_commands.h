@@ -27,6 +27,7 @@ public:
 	TagStore xgrid_store; // outbox independente; webhook nao pode consumir tags pendentes do XGrid
 	bool send_protect_mode = false;
 	std::unordered_map<String, String, StringHash, StringEqual> target_map;
+	uint32_t xgrid_dropped_total = 0;
 
 	void ensure_protect_mode_correct()
 	{
@@ -43,6 +44,7 @@ public:
 	int tagCount() const { return store.size(); }
 	const TagRecord *getTag(int i) const { return store.get(i); }
 	int xgridTagCount() const { return xgrid_store.size(); }
+	uint32_t xgridDroppedCount() const { return xgrid_dropped_total; }
 	const TagRecord *getXgridTag(int i) const { return xgrid_store.get(i); }
 	bool removeTagByKey(const char *key) { return store.removeByKey(key); }
 	bool removeTagIfUnchanged(const TagRecord &snapshot)
@@ -100,13 +102,14 @@ public:
 			if (current_epc.equals(existing->epc))
 				return "";
 			store.removeByKey(tag_key.c_str());
+			xgrid_store.removeByKey(tag_key.c_str());
 		}
 
 		// Se estiver cheio, remove o mais antigo para abrir espaco ao novo.
 		if (store.isFull())
 			store.removeOldest();
-		if (xgrid_store.isFull())
-			xgrid_store.removeOldest();
+		if (xgrid_store.isFull() && xgrid_store.removeOldest())
+			++xgrid_dropped_total;
 
 		if (!store.upsert(current_epc.c_str(), current_tid.c_str(), current_ant, current_rssi))
 			return "";

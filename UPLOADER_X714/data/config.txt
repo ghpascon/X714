@@ -23,18 +23,18 @@ subnet_mask:255.255.255.0
 webhook_on:off
 webhook_url:http://192.168.1.10:5001
 webhook_interval:10000
-xgrid_on:off
-xgrid_url:
-xgrid_username:
-xgrid_password:
+xgrid_on:on
+xgrid_url:http://192.168.10.8:8000
+xgrid_username:Renan
+xgrid_password:Smtx4321$
 xgrid_ca_cert:
 xgrid_keepalive_interval:30
 xgrid_refresh_interval:15
 prefix:
 protected_inventory_enabled:off
 protected_inventory_password:00000000
-wifi_ssid:
-wifi_password:
+wifi_ssid:Annya 2.4G
+wifi_password:300422Gg@
 write_prefix:
 read_interval:50
 hotspot_name:

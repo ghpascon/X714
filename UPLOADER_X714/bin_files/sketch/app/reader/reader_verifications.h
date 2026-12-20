@@ -218,10 +218,16 @@ public:
 	void reset_no_read()
 	{
 		const int timeout_no_read = 1800000;
-		static unsigned long current_timeout_no_read = 0;
+		// Se o equipamento inicializar com leitura desligada, conte a inatividade
+		// desde a primeira verificação, não desde millis()==0 (boot).
+		static unsigned long current_timeout_no_read = millis();
 		if (read_on)
 			current_timeout_no_read = millis();
 		if (millis() - current_timeout_no_read > timeout_no_read)
+		{
+			myserial.write("[reader] idle for 30 minutes; restarting ESP32");
+			delay(100);
 			ESP.restart();
+		}
 	}
 };

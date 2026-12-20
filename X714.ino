@@ -10,8 +10,38 @@
 #include <freertos/semphr.h>
 #include "libs.h"
 #include "vars.h"
+#include <esp_system.h>
 
 static const size_t STACK_WARN_WATERMARK_BYTES = 1024;
+
+static const char *reset_reason_name(esp_reset_reason_t reason)
+{
+    switch (reason)
+    {
+    case ESP_RST_POWERON:
+        return "power_on";
+    case ESP_RST_EXT:
+        return "external_reset";
+    case ESP_RST_SW:
+        return "software_reset";
+    case ESP_RST_PANIC:
+        return "panic";
+    case ESP_RST_INT_WDT:
+        return "interrupt_watchdog";
+    case ESP_RST_TASK_WDT:
+        return "task_watchdog";
+    case ESP_RST_WDT:
+        return "watchdog";
+    case ESP_RST_DEEPSLEEP:
+        return "deep_sleep";
+    case ESP_RST_BROWNOUT:
+        return "brownout";
+    case ESP_RST_SDIO:
+        return "sdio";
+    default:
+        return "other";
+    }
+}
 
 static void warn_low_stack(const char *task_name, TaskHandle_t handle)
 {
@@ -27,6 +57,10 @@ static void warn_low_stack(const char *task_name, TaskHandle_t handle)
 void setup()
 {
     Serial.begin(115200);
+    const esp_reset_reason_t reset_reason = esp_reset_reason();
+    Serial.printf("[boot] reset_reason=%s (%d), free_heap=%u\n",
+                  reset_reason_name(reset_reason), (int)reset_reason,
+                  (unsigned int)ESP.getFreeHeap());
     if (!config_file_commands.initialize())
         Serial.println("[config] Aviso: mutex de configuracao indisponivel");
     // Initialize the file system (tenta montar; se falhar, tenta formatar)
@@ -72,6 +106,9 @@ void setup()
     {
         web_server.setup();
     }
+    Serial.printf("[boot] network config: ethernet_state=%s, wifi_ssid=%s, hotspot=%s, wifi_status=%d\n",
+                  eth_state.c_str(), wifi_ssid.length() ? "configured" : "missing",
+                  hotspot_on ? "on" : "off", (int)WiFi.status());
     if (hotspot_on)
         webhook.setup();
     tag_commands.clear_tags();

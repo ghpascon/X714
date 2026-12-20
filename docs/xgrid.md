@@ -11,7 +11,19 @@ A integração é configurada pelo patch `POST /api/v1/config` ou pelo comando s
 - `xgrid_keepalive_interval`: intervalo de envio em segundos (padrão 30; mínimo 5).
 - `xgrid_refresh_interval`: intervalo para novo login em minutos (padrão 15; mínimo 1).
 
-A senha não é devolvida por `get_config()` nem no status. A resposta sempre contém `xgrid_password: ""`; enviar esse valor vazio significa manter a senha salva. Para trocar a senha, envie uma nova string não vazia. O token existe somente em RAM e nunca é salvo em `config.txt`. O certificado CA é público e pode ser retornado dentro da configuração.
+A única senha que não é devolvida por `get_config()` é `xgrid_password`, sempre enviada como string vazia. Em todos os patches/jobs, senha omitida ou vazia significa manter o valor atual, sem limpar senha nem disparar reconfiguração por causa daquele campo. As outras credenciais de configuração (incluindo Wi‑Fi e inventário protegido) são retornadas nos mapas de configuração e no keepalive. Para substituir qualquer senha, envie uma nova string não vazia válida. O token existe somente em RAM e nunca é salvo em `config.txt`. O certificado CA é público e pode ser retornado dentro da configuração.
+
+Também é possível configurar por comandos seriais diretos (todos passam pela mesma validação de `#set_config` e são salvos):
+
+- `#xgrid_on:on` / `#xgrid_on:off`
+- `#xgrid_url:http://servidor:8000`
+- `#xgrid_username:usuario`
+- `#xgrid_password:nova-senha` (a resposta confirma somente `CONFIGURED`; o valor não é ecoado)
+- `#xgrid_keepalive_interval:30` (5–3600 segundos)
+- `#xgrid_refresh_interval:15` (1–1440 minutos)
+- `#get_xgrid_status` consulta conexão/autenticação sem revelar senha ou token.
+
+Para configurar certificado CA, prefira `#set_config:{JSON}` com `xgrid_ca_cert` como string PEM e `\\n` entre linhas; certificados extensos podem exceder o tamanho do buffer de um comando serial direto. A integração só conecta depois que estiver habilitada e URL, usuário e senha estiverem configurados.
 
 Exemplo de configuração:
 
@@ -46,7 +58,7 @@ A cada `xgrid_refresh_interval` minutos, o firmware descarta o token e faz um no
 
 ## Exemplo de envio keepalive
 
-A rota é `POST {xgrid_url}/api/x714/keepalive`. O firmware envia JSON com `serial_number`, `tags`, `status` e `config`. O bearer é enviado somente no header. Cada requisição leva até a capacidade máxima atual do TagStore (300 tags); cada objeto contém EPC, TID, antena e RSSI. Se a fila atingir a capacidade antes do intervalo configurado, o envio é disparado imediatamente. Se não há tags, `tags` é `[]` e ainda assim ocorre o heartbeat no intervalo configurado.
+A rota é `POST {xgrid_url}/api/x714/keepalive`. O firmware envia JSON com `serial_number`, `tags`, `status` e `config`. O bearer é enviado somente no header. Cada requisição leva no máximo 50 tags (cada objeto contém EPC, TID, antena e RSSI); a outbox mantém até 200 tags pendentes. Se a fila atingir a capacidade antes do intervalo configurado, o envio é disparado imediatamente. Após um lote aceito, lotes restantes são enviados em sequência; há no máximo um POST XGrid em andamento por vez. Se a outbox encher antes de conseguir escoar, as tags mais antigas são descartadas e `dropped_tags_total`/log de overflow informam o total. Se não há tags, `tags` é `[]` e ainda assim ocorre o heartbeat no intervalo configurado.
 
 ```http
 POST /api/x714/keepalive HTTP/1.1

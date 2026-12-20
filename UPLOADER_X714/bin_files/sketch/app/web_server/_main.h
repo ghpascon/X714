@@ -879,6 +879,7 @@ public:
                       doc["status"] = "ok";
                       JsonObject data = doc.createNestedObject("data");
                       data["wifi_ssid"] = wifi_ssid;
+                      data["wifi_password"] = wifi_password;
                       data["wifi_password_configured"] = wifi_password.length() > 0;
                       data["hotspot_name"] = hotspot_name;
                       data["connected"] = wifi_connected;
@@ -907,19 +908,41 @@ public:
                       if (!parse_json_body(body))
                           return;
 
+                      bool wifi_config_changed = false;
                       if (!body["wifi_ssid"].isNull())
-                          wifi_ssid = body["wifi_ssid"].as<String>();
+                      {
+                          const String next_ssid = body["wifi_ssid"].as<String>();
+                          if (next_ssid != wifi_ssid)
+                          {
+                              wifi_ssid = next_ssid;
+                              wifi_config_changed = true;
+                          }
+                      }
                       if (!body["wifi_password"].isNull())
-                          wifi_password = body["wifi_password"].as<String>();
+                      {
+                          const String next_password = body["wifi_password"].as<String>();
+                          if (next_password.length() > 0 && next_password != wifi_password)
+                          {
+                              wifi_password = next_password;
+                              wifi_config_changed = true;
+                          }
+                      }
                       if (!body["hotspot_name"].isNull())
                       {
-                          hotspot_name = body["hotspot_name"].as<String>();
-                          hotspot_name.trim();
+                          String next_name = body["hotspot_name"].as<String>();
+                          next_name.trim();
+                          if (next_name != hotspot_name)
+                          {
+                              hotspot_name = next_name;
+                              wifi_config_changed = true;
+                          }
                       }
 
-                      connection.configure_wifi();
-
-                      config_file_commands.request_save();
+                      if (wifi_config_changed)
+                      {
+                          connection.configure_wifi();
+                          config_file_commands.request_save();
+                      }
                       send_status_ok(); });
 
         // Webhook
@@ -992,6 +1015,7 @@ public:
                       doc["status"] = "ok";
                       JsonObject data = doc.createNestedObject("data");
                       data["enabled"] = protected_inventory_enabled;
+                      data["password"] = protected_inventory_password;
                       data["password_configured"] = protected_inventory_password.length() > 0;
                       send_json_response(200, doc); });
 
@@ -1004,16 +1028,25 @@ public:
                       if (!parse_json_body(body))
                           return;
 
+                      bool protected_config_changed = false;
+                      bool next_enabled = protected_inventory_enabled;
+                      String next_password = protected_inventory_password;
                       if (!body["enabled"].isNull())
-                          protected_inventory_enabled = body["enabled"].as<bool>();
+                      {
+                          next_enabled = body["enabled"].as<bool>();
+                      }
 
                       if (!body["password"].isNull())
                       {
                           String pwd = body["password"].as<String>();
                           pwd.toUpperCase();
-                          if (validateHex(pwd, 8) || pwd.length() == 0)
+                          if (pwd.length() == 0)
                           {
-                              protected_inventory_password = pwd.length() == 0 ? "00000000" : pwd;
+                              // Senha vazia ou omitida significa manter a configuração atual.
+                          }
+                          else if (validateHex(pwd, 8))
+                          {
+                              next_password = pwd;
                           }
                           else
                           {
@@ -1022,8 +1055,15 @@ public:
                           }
                       }
 
-                      reader_module.setup_reader();
-                      config_file_commands.request_save();
+                      protected_config_changed = next_enabled != protected_inventory_enabled ||
+                                                 next_password != protected_inventory_password;
+                      protected_inventory_enabled = next_enabled;
+                      protected_inventory_password = next_password;
+                      if (protected_config_changed)
+                      {
+                          reader_module.setup_reader();
+                          config_file_commands.request_save();
+                      }
                       send_status_ok(); });
 
         // Firmware update
