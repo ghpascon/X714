@@ -5,6 +5,7 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 REPO_ROOT="$(cd -- "$SCRIPT_DIR/.." && pwd -P)"
 CONFIG_FILE="$SCRIPT_DIR/build_config.json"
 VERBOSE=1
+BUILD_ONLY=0
 STAGING_DIR=""
 START_TIME="$(date +%s)"
 BUILD_COMPLETE=0
@@ -37,10 +38,12 @@ for arg in "$@"; do
     case "$arg" in
         -v|--verbose) VERBOSE=1 ;;
         -q|--quiet) VERBOSE=0 ;;
+        --build-only) BUILD_ONLY=1 ;;
         -h|--help)
-            printf 'Uso: %s [--verbose|-v|--quiet|-q]\n' "${0##*/}"
+            printf 'Uso: %s [--verbose|-v|--quiet|-q] [--build-only]\n' "${0##*/}"
             printf '  --verbose, -v  Mostra detalhes internos da compilação Arduino (padrão).\n'
             printf '  --quiet, -q    Desativa os detalhes internos do Arduino CLI.\n'
+            printf '  --build-only   Compila e prepara os artefatos, sem iniciar o uploader.\n'
             exit 0
             ;;
         *) fail "Opção desconhecida: $arg (use --help para ver as opções)" ;;
@@ -180,6 +183,11 @@ log "OK" "Build concluído: $artifact_count arquivos em $BUILD_OUTPUT."
 log "OK" "Pasta de dados sincronizada: $data_file_count arquivos em $UPLOADER_DATA."
 log "OK" "Tempo total: ${elapsed_seconds}s."
 BUILD_COMPLETE=1
+
+if (( BUILD_ONLY )); then
+    log "OK" "Modo build-only: uploader não iniciado."
+    exit 0
+fi
 
 log "INFO" "Entrando em $UPLOADER_DIR para iniciar o uploader..."
 pushd "$UPLOADER_DIR" >/dev/null

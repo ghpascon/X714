@@ -40,7 +40,7 @@ jobs:
       - name: Build firmware and package uploader
         run: |
           chmod +x ./scripts/build.sh
-          ./scripts/build.sh --quiet
+          ./scripts/build.sh --quiet --build-only
           built_uploader="$(basename "$(dirname "$(jq -er '.uploader_data' scripts/build_config.json)")")"
           uploader_dir="UPLOADER_${PROJECT_NAME}"
           if [ "$built_uploader" != "$uploader_dir" ]; then
