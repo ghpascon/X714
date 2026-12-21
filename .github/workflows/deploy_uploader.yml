@@ -35,7 +35,7 @@ jobs:
           arduino-cli lib install ArduinoJson@7.4.3 --config-file "$RUNNER_TEMP/arduino-cli.yaml"
           arduino-cli lib install "Adafruit NeoPixel@1.15.5" --config-file "$RUNNER_TEMP/arduino-cli.yaml"
           arduino-cli lib install --git-url "https://github.com/boblemaire/asyncHTTPrequest.git#d47d6034a5a4112accaa60d1f74788646991a958" --config-file "$RUNNER_TEMP/arduino-cli.yaml"
-          arduino-cli lib install "AsyncTCP@3.4.10" --config-file "$RUNNER_TEMP/arduino-cli.yaml"
+          arduino-cli lib install "Async TCP@3.4.10" --config-file "$RUNNER_TEMP/arduino-cli.yaml"
 
       - name: Build firmware and package uploader
         run: |
